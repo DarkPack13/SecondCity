@@ -1,6 +1,7 @@
 /mob/living/basic/frog
 	name = "frog"
 	desc = "They seem a little sad."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "frog"
 	icon_living = "frog"
 	icon_dead = "frog_dead"
@@ -60,6 +61,7 @@
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_FROG, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
 	AddElement(/datum/element/can_be_held)
+	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling) // DARKPACK EDIT ADD - Waddling :D
 	if (minion_type)
 		AddElement(/datum/element/regal_rat_minion, converted_path = minion_type, success_balloon = "ribbit", pet_commands = GLOB.regal_rat_minion_commands)
 
