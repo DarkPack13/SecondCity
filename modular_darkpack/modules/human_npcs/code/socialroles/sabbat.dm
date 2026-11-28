@@ -4,6 +4,7 @@
 		/datum/subsplat/vampire_clan/brujah,
 		/datum/subsplat/vampire_clan/malkavian,
 		/datum/subsplat/vampire_clan/gangrel
+		/datum/subsplat/vampire_clan/gangrel/city
 	)
 
 /mob/living/carbon/human/npc/sabbat/Initialize(mapload)
@@ -27,3 +28,5 @@
 	possible_clan = list(/datum/subsplat/vampire_clan/malkavian)
 /mob/living/carbon/human/npc/sabbat/shovelhead/gangrel
 	possible_clan = list(/datum/subsplat/vampire_clan/gangrel)
+/mob/living/carbon/human/npc/sabbat/shovelhead/city_gangrel
+	possible_clan = list(/datum/subsplat/vampire_clan/gangrel/city)
