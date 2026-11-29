@@ -27,6 +27,7 @@
 				continue
 			var/obj/item/stashed = stashed_ref.resolve()
 			if(!stashed || stashed.loc != owner) // skip if item was deleted or somehow not stashed on mob anymore, so it doesn't get teleported back
+				continue
 			if(!owner.equip_to_slot_if_possible(stashed, slot, disable_warning = TRUE, bypass_equip_delay_self = TRUE)) // puts back in original slot, ignores unequippable warnings and skips any equip delays, such as for armour
 				stashed.forceMove(owner.drop_location()) // failsafe to drop item on the ground if it can't be automatically re-equipped for some reason.
 	dedicated_items = null
