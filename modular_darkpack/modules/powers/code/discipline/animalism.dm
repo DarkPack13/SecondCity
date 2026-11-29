@@ -6,6 +6,7 @@
 ●●● Quell the Beast: Intimidate or soothe a target's inner Beast. Rolls manipulation + intimidation or empathy
 ●●●● Subsume the Spirit: Possess an animal, leaving your body behind. Rolls manipulation + animal ken
 ●●●●● Drawing Out the Beast: Loose your Beast upon another vampire or ghoul. Rolls manipulation + self-control or instinct"}
+	id = DISCIPLINE_ANIMALISM
 	icon_state = "animalism"
 	power_type = /datum/discipline_power/animalism
 	//lazylist
