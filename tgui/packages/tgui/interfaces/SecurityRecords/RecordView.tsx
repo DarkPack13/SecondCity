@@ -67,7 +67,7 @@ const RecordInfo = (props) => {
     gender,
     name,
     note,
-    recorded_rank, // CRIMSON KEEP EDIT START - Security console and records
+    recorded_rank, // DARKPACK EDIT START - Security console and records
     species,
     wanted_status,
     voice,
@@ -153,7 +153,7 @@ const RecordInfo = (props) => {
             <LabeledList.Item label="Name">
               <EditableText field="name" target_ref={crew_ref} text={name} />
             </LabeledList.Item>
-            {/* CRIMSON KEEP EDIT START - Security console and records */}
+            {/* DARKPACK EDIT START - Security console and records */}
             <LabeledList.Item label="Job">
               <EditableText
                 field="recorded_rank"
@@ -161,7 +161,7 @@ const RecordInfo = (props) => {
                 text={recorded_rank}
               />
             </LabeledList.Item>
-            {/* CRIMSON KEEP EDIT END */}
+            {/* DARKPACK EDIT END */}
             <LabeledList.Item label="Age">
               <RestrictedInput
                 minValue={min_age}
@@ -187,7 +187,7 @@ const RecordInfo = (props) => {
               />
             </LabeledList.Item> */}
             {/* DARKPACK EDIT REMOVAL END */}
-            {/* CRIMSON KEEP EDIT START - Security console and records */}
+            {/* DARKPACK EDIT START - Security console and records */}
             <LabeledList.Item label="Gender">
               {/* <EditableText
                 field="gender"
@@ -249,7 +249,7 @@ const RecordInfo = (props) => {
                 }
               />
             </LabeledList.Item>
-            {/* CRIMSON KEEP EDIT END */}
+            {/* DARKPACK EDIT END */}
             {/* DARKPACK EDIT START - Flavor Text */}
             <LabeledList.Item label="Past Criminal Records">
               <Box maxWidth="100%" preserveWhitespace>
