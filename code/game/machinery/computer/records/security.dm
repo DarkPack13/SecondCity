@@ -90,7 +90,7 @@
 	var/list/data = ..()
 
 	data["available_statuses"] = WANTED_STATUSES()
-	data["current_user"] = user.real_name // DARKPACK EDIT - Original: user
+	data["current_user"] = user.real_name // DARKPACK EDIT - Original: user.name
 	data["higher_access"] = has_armory_access(user)
 
 	var/list/records = list()
