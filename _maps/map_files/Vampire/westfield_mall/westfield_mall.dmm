@@ -16038,6 +16038,10 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/sewer)
+"cxQ" = (
+/obj/structure/bookcase/random/fiction,
+/turf/open/floor/city/plating_mono,
+/area/vtm/westfield_mall/interior)
 "cER" = (
 /obj/structure/closet/crate/bin{
 	pixel_x = 8
@@ -16075,6 +16079,10 @@
 /obj/effect/landmark/start/darkpack/camarilla/clerk,
 /turf/open/floor/wood/ornate,
 /area/vtm/westfield_mall/interior/camarilla)
+"deY" = (
+/obj/structure/bookcase/random/kindred,
+/turf/open/floor/city/plating_mono,
+/area/vtm/westfield_mall/interior)
 "dll" = (
 /obj/structure/railing/wooden_fence{
 	dir = 1;
@@ -17625,6 +17633,10 @@
 	},
 /turf/open/floor/carpet/darkpack/purplegold,
 /area/vtm/westfield_mall/interior/law_office)
+"oVD" = (
+/obj/structure/bookcase/random/lupine,
+/turf/open/floor/city/plating_mono,
+/area/vtm/westfield_mall/interior)
 "oWC" = (
 /obj/structure/fluff/tv{
 	pixel_y = 14;
@@ -18588,6 +18600,10 @@
 /obj/structure/vampdoor/glass{
 	dir = 8
 	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/westfield_mall/interior)
+"wKL" = (
+/obj/structure/bookcase/random/helios,
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
 "wKQ" = (
@@ -55617,7 +55633,7 @@ aws
 ahh
 ahh
 avF
-akW
+oVD
 aXr
 aXr
 aXr
@@ -55769,7 +55785,7 @@ aws
 aNP
 ahh
 avF
-akW
+wKL
 aXr
 aXr
 aXr
@@ -55921,7 +55937,7 @@ avF
 avF
 avF
 avF
-akW
+cxQ
 aXr
 aXr
 aXr
@@ -56073,7 +56089,7 @@ aJl
 aJl
 aJl
 aRw
-akW
+deY
 aXr
 aXr
 aXr

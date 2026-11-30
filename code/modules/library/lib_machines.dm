@@ -68,7 +68,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 /obj/machinery/computer/libraryconsole/ui_data(mob/user)
 	var/list/data = list()
 	data["can_db_request"] = can_db_request()
-	data["search_categories"] = SSlibrary.search_categories
+	data["search_categories"] = search_categories //DARKPACK EDIT - Custom Library stuff - ORIGINAL SSlibrary.search_categories
 	data["category"] = category
 	data["author"] = author
 	data["title"] = title
@@ -99,7 +99,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			return TRUE
 		if("set_search_category")
 			var/newcategory = params["category"]
-			if(!(newcategory in SSlibrary.search_categories)) //Nice try
+			if(!(newcategory in search_categories)) //Nice try //DARKPACK EDIT - Custom Library stuff - ORIGINAL SSlibrary.search_categories
 				newcategory = DEFAULT_SEARCH_CATAGORY
 			if(newcategory != category)
 				params_changed = TRUE
@@ -197,10 +197,9 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		return
 	sending_request = TRUE
 	search_page = clamp(search_page, 0, page_count)
-	// DARKPACK EDIT CHANGE START - LIBRARY - (Corax Library)
 	var/datum/db_query/query_library_list_books = SSdbcore.NewQuery({"
 		SELECT author, title, category, id
-		FROM [format_table_name(library_type)]
+		FROM [format_table_name("library")]
 		WHERE isnull(deleted)
 			AND author LIKE CONCAT('%',:author,'%')
 			AND title LIKE CONCAT('%',:title,'%')
@@ -217,6 +216,9 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		qdel(query_library_list_books)
 		return
 	while(query_library_list_books.NextRow())
+		// DARKPACK EDIT CHANGE START - Library has exclusive categories
+		if(!(query_library_list_books.item[3] in search_categories))
+			continue
 		page_content += list(list(
 			"author" = html_decode(query_library_list_books.item[1]),
 			"title" = html_decode(query_library_list_books.item[2]),
@@ -227,9 +229,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 
 /obj/machinery/computer/libraryconsole/proc/update_page_count()
 	var/bookcount = 0
-	// DARKPACK EDIT CHANGE START - LIBRARY - (Corax Library)
 	var/datum/db_query/query_library_count_books = SSdbcore.NewQuery({"
-		SELECT COUNT(id) FROM [format_table_name(library_type)]
+		SELECT COUNT(id) FROM [format_table_name("library")]
 		WHERE isnull(deleted)
 			AND author LIKE CONCAT('%',:author,'%')
 			AND title LIKE CONCAT('%',:title,'%')
@@ -381,8 +382,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 			data |= ..() //I am so sorry
 
 		if(LIBRARY_UPLOAD)
-			data["upload_categories"] = SSlibrary.upload_categories
-			data["default_category"] = DEFAULT_UPLOAD_CATAGORY
+			data["upload_categories"] = upload_categories //DARKPACK EDIT - Custom Library stuff - ORIGINAL SSlibrary.upload_categories
+			data["default_category"] = upload_categories[1] //DARKPACK EDIT - Custom Library stuff - ORIGINAL DEFAULT_UPLOAD_CATAGORY
 			var/obj/machinery/libraryscanner/scan = get_scanner()
 			data["has_scanner"] = !!(scan)
 			data["has_cache"] = !!(scan?.cache)
@@ -503,7 +504,7 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 				say("Database cables refreshing. Please wait a moment.")
 				return
 			var/upload_category = params["category"]
-			if(!(upload_category in SSlibrary.upload_categories)) //Nice try
+			if(!(upload_category in upload_categories)) //Nice try //DARKPACK EDIT - Custom Library stuff - ORIGINAL SSlibrary.upload_categories
 				upload_category = DEFAULT_UPLOAD_CATAGORY
 
 			INVOKE_ASYNC(src, PROC_REF(upload_from_scanner), upload_category)
@@ -616,9 +617,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		say("No content detected. Aborting")
 		return
 	var/msg = "has uploaded the book titled [book.title], [length(book.content)] signs"
-	// DARKPACK EDIT CHANGE START - LIBRARY - (Corax Library)
 	var/datum/db_query/query_library_upload = SSdbcore.NewQuery({"
-		INSERT INTO [format_table_name(library_type)] (author, title, content, category, ckey, datetime, round_id_created)
+		INSERT INTO [format_table_name("library")] (author, title, content, category, ckey, datetime, round_id_created)
 		VALUES (:author, :title, :content, :category, :ckey, Now(), :round_id)
 	"}, list("title" = book.title, "author" = book.author, "content" = book.content, "category" = upload_category, "ckey" = usr.ckey, "round_id" = GLOB.round_id))
 	if(!query_library_upload.Execute())
@@ -663,9 +663,8 @@ GLOBAL_VAR_INIT(library_table_modified, 0)
 		can_connect = FALSE
 		return
 
-	// DARKPACK EDIT CHANGE START - LIBRARY - (Corax Library)
 	var/datum/db_query/query_library_print = SSdbcore.NewQuery(
-		"SELECT * FROM [format_table_name(library_type)] WHERE id=:id AND isnull(deleted)",
+		"SELECT * FROM [format_table_name("library")] WHERE id=:id AND isnull(deleted)",
 		list("id" = id)
 	)
 	if(!query_library_print.Execute())
