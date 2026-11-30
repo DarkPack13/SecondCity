@@ -67,7 +67,7 @@ export const SecurityRecordTabs = (props) => {
               Create
             </Button>
           </Stack.Item>
-          {/* CRIMSON KEEP REMOVAL START - Security console and records */}
+          {/* DARKPACK KEEP REMOVAL START - Security console and records */}
           {/* <Stack.Item>
             <Button.Confirm
               content="Purge"
