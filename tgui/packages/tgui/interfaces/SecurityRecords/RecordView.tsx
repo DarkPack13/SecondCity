@@ -3,8 +3,10 @@ import { useBackend, useLocalState } from 'tgui/backend';
 import {
   Box,
   Button,
+//DARKPACK KEEP EDIT START - Security console and records
   Dropdown,
   Input,
+// DARKPACK KEEP EDIT END - Security console and records
   LabeledList,
   NoticeBox,
   RestrictedInput,
@@ -13,11 +15,11 @@ import {
   Table,
 } from 'tgui-core/components';
 
-import { capitalize } from 'tgui-core/string';
+import { capitalize } from 'tgui-core/string'; // DARKPACK KEEP EDIT START - Security console and records
 import { CharacterPreview } from '../common/CharacterPreview';
 import { EditableText } from '../common/EditableText';
 import { CrimeWatcher } from './CrimeWatcher';
-import { CRIMESTATUS2COLOR, CRIMESTATUS2DESC } from './constants';
+import { CRIMESTATUS2COLOR, CRIMESTATUS2DESC } from './constants'; // DARKPACK KEEP EDIT START - Security console and records
 import { getSecurityRecord } from './helpers';
 import { RecordPrint } from './RecordPrint';
 import type { SecurityRecordsData } from './types';
