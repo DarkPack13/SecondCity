@@ -57,15 +57,7 @@
 	difficulty = 6
 
 /mob/living/carbon/human/proc/attempt_abomination_embrace(mob/living/carbon/human/childe, second_party_embrace)
-	//if(!(childe.auspice?.level)) //here be Abominations
-	//	return
-
-	//if(childe.auspice.force_abomination)
-	//	to_chat(src, span_danger("Something terrible is happening."))
-	//	to_chat(childe, span_userdanger("Gaia has forsaken you."))
-	//	message_admins("[ADMIN_LOOKUPFLW(src)] has turned [ADMIN_LOOKUPFLW(childe)] into an Abomination through an admin setting the force_abomination var. [second_party_embrace ? "Using [second_party_embrace]'s vitae!" : null]")
-	//	log_game("[key_name(src)] has turned [key_name(childe)] into an Abomination through an admin setting the force_abomination var. [second_party_embrace ? "Using [second_party_embrace]'s vitae!" : null]")
-	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(childe)
+	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(childe) //here be Abominations
 	var/datum/storyteller_roll/roll_datum = new()
 	var/roll_result = roll_datum.st_roll(src, childe, shifter_splat.gnosis)
 	switch(roll_result)
@@ -79,7 +71,7 @@
 		if(ROLL_FAILURE)
 			childe.visible_message(span_warning("[childe.name] convulses in sheer agony!"))
 			childe.Shake(15, 15, 5 SECONDS)
-			//playsound(childe.loc, 'code/modules/wod13/sounds/vicissitude.ogg', 100, TRUE)
+			//playsound(childe.loc, 'code/modules/wod13/sounds/vicissitude.ogg', 100, TRUE)	//TODO, probably want to add a sound here.
 			childe.can_be_embraced = FALSE
 			return
 		if(ROLL_SUCCESS)
