@@ -1,7 +1,3 @@
-/obj/structure/bookcase/Initialize(mapload)
-	category_prob = 0
-	return ..()
-
 /obj/structure/bookcase/random/kindred
 	name = "bookcase (Kindred)"
 	random_category = BOOK_CATEGORY_KINDRED
