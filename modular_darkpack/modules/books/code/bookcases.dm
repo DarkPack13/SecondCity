@@ -41,19 +41,3 @@
 /obj/structure/bookcase/random/infernal
 	name = "bookcase (Infernal)"
 	random_category = BOOK_CATEGORY_INFERNAL
-
-/datum/controller/subsystem/library/New()
-	. = ..()
-	var/list/splat_categories = list(
-		BOOK_CATEGORY_KINDRED,
-		BOOK_CATEGORY_LUPINE,
-		BOOK_CATEGORY_KUEIJIN,
-		BOOK_CATEGORY_MAGI,
-		BOOK_CATEGORY_FAE,
-		BOOK_CATEGORY_SHADOWLANDS,
-		BOOK_CATEGORY_HUNTERS,
-		BOOK_CATEGORY_MUMMY,
-		BOOK_CATEGORY_INFERNAL,
-	)
-	search_categories += splat_categories
-	upload_categories += splat_categories
