@@ -34,12 +34,16 @@
 		return
 	log_message("exited frenzy.", LOG_ATTACK, color="red")
 
-	remove_status_effect(/datum/status_effect/frenzy)
+	var/static/list/frenzy_types
+	if(!frenzy_types)
+		frenzy_types = typecacheof(/datum/status_effect/frenzy)
+	for(var/frenzytype in frenzy_types)
+		remove_status_effect(frenzytype)
 
 /datum/storyteller_roll/frenzy
 	abstract_type = /datum/storyteller_roll/frenzy
 	bumper_text = "frenzy"
-	roll_output_type = ROLL_PRIVATE_AND_TARGET
+	roll_output_type = ROLL_FLAG_ROLLER|ROLL_FLAG_TARGET
 	numerical = TRUE
 
 /datum/storyteller_roll/frenzy/rotschreck
@@ -49,7 +53,7 @@
 /datum/storyteller_roll/frenzy/kindred
 
 // Specificly kindred as I dont really think brujah are meant to rotschreck easier.
-/datum/storyteller_roll/frenzy/kindred/calculate_used_difficulty(mob/living/roller)
+/datum/storyteller_roll/frenzy/kindred/using_difficulty(mob/living/roller, atom/target)
 	. = ..()
 	// V20 p.51
 	if(HAS_TRAIT(roller, TRAIT_DIFFICULT_FRENZY))
@@ -57,14 +61,14 @@
 	if(HAS_TRAIT(roller, TRAIT_UNCONTROLLABLE))
 		. = 10
 
-/datum/storyteller_roll/frenzy/kindred/calculate_used_dice(mob/living/roller, bonus)
+/datum/storyteller_roll/frenzy/kindred/using_bonus(mob/living/roller, atom/target, bonus_added)
 	. = ..()
 	if(HAS_TRAIT(roller, TRAIT_CALM_HEART))
 		. += 2
 
 /datum/storyteller_roll/frenzy/rage
 
-/datum/storyteller_roll/frenzy/rage/calculate_used_difficulty(mob/living/roller)
+/datum/storyteller_roll/frenzy/rage/using_difficulty(mob/living/roller, atom/target)
 	. = ..()
 	if(HAS_TRAIT(roller, TRAIT_DIFFICULT_RAGE))
 		. += 1

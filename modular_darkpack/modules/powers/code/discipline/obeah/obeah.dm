@@ -6,6 +6,7 @@
 ●●● Corpore Sano: No roll
 ●●●● Shepherd's Watch: No roll
 ●●●●● Unburden the Bestial Soul: Intelligence + Empathy (difficulty 8)"}
+	id = DISCIPLINE_OBEAH
 	icon_state = "obeah"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/obeah
@@ -293,7 +294,7 @@
 	bumper_text = "mens sana"
 	applicable_stats = list(STAT_INTELLIGENCE, STAT_EMPATHY)
 	difficulty = 8
-	roll_output_type = ROLL_PRIVATE_AND_TARGET
+	roll_output_type = ROLL_FLAG_ROLLER|ROLL_FLAG_TARGET
 
 /datum/discipline_power/obeah/mens_sana/activate(atom/target)
 	. = ..()
