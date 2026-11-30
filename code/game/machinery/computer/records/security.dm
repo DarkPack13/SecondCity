@@ -139,7 +139,7 @@
 		))
 
 	data["records"] = records
-	data["max_fine"] = CONFIG_GET(number/maxfine)
+	data["max_fine"] = CONFIG_GET(number/maxfine) // DARKPACK EDIT ADD - CLETS
 
 	return data
 
@@ -312,7 +312,7 @@
 		return FALSE
 
 	to_void.valid = FALSE
-	to_void.voider = user.real_name	// DARKPACK EDIT - Original: user
+	to_void.voider = user.real_name	// DARKPACK EDIT - Original: to_void.voider = user
 	investigate_log("[key_name(user)] has invalidated [target.name]'s crime: [to_void.name]", INVESTIGATE_RECORDS)
 
 	for(var/datum/crime/incident in target.crimes)
