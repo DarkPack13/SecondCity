@@ -81,6 +81,8 @@
 
 	. = ..()
 
+	living_owner.emote("sniff")
+
 	if(!roll_datum)
 		roll_datum = new()
 	var/roll_result = roll_datum.st_roll(living_owner, bonus_added = PRIMAL_URGE_PLACEHOLDER)
