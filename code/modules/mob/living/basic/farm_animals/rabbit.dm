@@ -9,7 +9,7 @@
 /mob/living/basic/rabbit
 	name = "rabbit"
 	desc = "The hippiest hop around."
-	icon = 'icons/mob/simple/rabbit.dmi'
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "rabbit_white"
 	icon_living = "rabbit_white"
 	icon_dead = "rabbit_white_dead"
@@ -52,9 +52,11 @@
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/pet_bonus, "hop")
-	AddElement(/datum/element/animal_variety, icon_prefix, pick("brown", "black", "white"), TRUE)
+	AddElement(/datum/element/animal_variety, icon_prefix, pick("brown", "black", "white", "bella,", "daisy"), TRUE)
 	AddElement(/datum/element/can_be_held)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_RABBIT, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
+	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling) // DARKPACK EDIT ADD - Waddling :D (will make jumping if and when upstreamed)
+	add_verb(src, /mob/living/proc/toggle_resting) // DARKPACK EDIT ADD - Loafing
 	if(prob(20)) // bunny
 		name = "bunny"
 
@@ -134,3 +136,13 @@
 			BB_SPEAK_CHANCE = 10,
 		),
 	)
+
+// DARKPACK EDIT START - Resting
+/mob/living/basic/rabbit/update_icon_state()
+	. = ..()
+	if(stat != DEAD)
+		if(resting)
+			icon_state = "[icon_living]_loaf"
+		else
+			icon_state = "[icon_living]"
+// DARKPACK EDIT END

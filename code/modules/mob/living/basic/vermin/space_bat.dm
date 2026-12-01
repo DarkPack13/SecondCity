@@ -1,8 +1,9 @@
 /mob/living/basic/bat
 	name = "Space Bat"
 	desc = "A rare breed of bat which roosts in spaceships, probably not vampiric."
-	icon_state = "bat"
-	icon_living = "bat"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	icon_state = "bat_ground"
+	icon_living = "bat_ground"
 	icon_dead = "bat_dead"
 	icon_gib = "bat_dead"
 
@@ -37,7 +38,7 @@
 	. = ..()
 	AddElement(/datum/element/simple_flying)
 	AddElement(/datum/element/ai_retaliate)
-	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
+	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION, TRAIT_MOVE_FLYING), INNATE_TRAIT) // DARKPACK EDIT ADD - TRAIT_MOVE_FLYING
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -48,3 +49,41 @@
 
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
+
+// DARKPACK EDIT START
+/mob/living/basic/corvid/update_icon_state()
+	. = ..()
+	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
+		icon_state = "bat"
+
+/datum/action/innate/togglecorvidflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
+	name = "Toggle Flight"
+	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
+	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
+	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
+	button_icon_state = "fly"
+
+/datum/action/innate/togglecorvidflight/Trigger(mob/clicker, trigger_flags)
+	. = ..()
+	if(!.)
+		return
+
+	var/mob/living/basic/bat/bat = owner
+	if(!istype(bat))
+		return
+	// Consider giving them instant do after for moving up and down z levels but require time to get into the air
+	// if(!do_after(src, 0.5 SECONDS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	// 	return
+	if (!(HAS_TRAIT(bat, TRAIT_MOVE_FLYING)))
+		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
+		bat.set_resting(FALSE, TRUE)
+		// sadly, "is flying animal" does not give us flying traits when life() is called, only during VV or upon Init. We're doing this the hard way.
+		// the corax sprites already animate up-and-down bobbing, no need to float
+		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+		// we set this while we wait for the icons to update, otherwise there is latency
+	else
+		to_chat(bat, span_notice("You settle gently back onto the ground..."))
+		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+
+	bat.update_icon(UPDATE_ICON)
+// DARKPACK EDIT END

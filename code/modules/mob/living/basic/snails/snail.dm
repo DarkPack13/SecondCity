@@ -1,6 +1,7 @@
 /mob/living/basic/snail
 	name = "snail"
 	desc = "Is petting this thing sanitary?"
+	//icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "snail"
 	icon_living = "snail"
 	icon_dead = "snail_dead"

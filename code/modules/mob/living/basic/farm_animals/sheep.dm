@@ -1,7 +1,7 @@
 /mob/living/basic/sheep
 	name = "sheep"
 	desc = "Known for their soft wool and use in sacrificial rituals. Big fan of grass."
-	icon = 'icons/mob/simple/sheep.dmi'
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "sheep"
 	icon_dead = "sheep_dead"
 	base_icon_state = "sheep"
@@ -45,6 +45,7 @@
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_SHEEP, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
 	RegisterSignal(src, COMSIG_LIVING_CULT_SACRIFICED, PROC_REF(on_sacrificed))
+	add_verb(src, /mob/living/proc/toggle_resting) // DARKPACK EDIT ADD - Resting
 
 /mob/living/basic/sheep/update_overlays()
 	. = ..()
@@ -94,3 +95,13 @@
 	)
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
+
+// DARKPACK EDIT START - Resting
+/mob/living/basic/rabbit/update_icon_state()
+	. = ..()
+	if(stat != DEAD)
+		if(resting)
+			icon_state = "[icon_living]_rest"
+		else
+			icon_state = "[icon_living]"
+// DARKPACK EDIT END
