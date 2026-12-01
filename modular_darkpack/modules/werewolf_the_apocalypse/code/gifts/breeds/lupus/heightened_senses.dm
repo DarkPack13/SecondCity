@@ -66,7 +66,7 @@
 	button_icon = /datum/action/cooldown/power/gift/heightened_senses::button_icon
 	button_icon_state = /datum/action/cooldown/power/gift/heightened_senses::button_icon_state
 	check_flags = AB_CHECK_CONSCIOUS
-	cooldown_time = 1 SCENES
+	cooldown_time = 1 TURNS
 
 	var/datum/storyteller_roll/gift/uncanny_tracking/roll_datum
 
