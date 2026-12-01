@@ -20,15 +20,11 @@
 		SEND_SIGNAL(src, COMSIG_SEEN_MASQUERADE_VIOLATION, speaker)
 	return TRUE
 
-/obj/item/radio/vampire/Initialize(mapload)
-	. = ..()
-	if(!istype(loc, /obj/item/smartphone))
-		stack_trace("Vampire phone ([src]) spawned at [ADMIN_COORDJMP(src)] outside of a phone. This shouldn't be happening!")
-		return INITIALIZE_HINT_QDEL
-
 /obj/item/radio/vampire/talk_into_impl(atom/movable/talking_movable, message, channel, list/spans, datum/language/language, list/message_mods)
 	. = ..()
 	var/obj/item/smartphone/phone_loc = loc
+	if(!istype(phone_loc))
+		return
 	if(!phone_loc.violation_observer) //(phone_loc.current_state == PHONE_IN_CALL) violation_observer is doing this for now, so no point unless someone wants breaches w/o a call (like voice recordings?)
 		return
 	SSmasquerade.log_phone_message("[talking_movable.name]: [message]", phone_loc)
