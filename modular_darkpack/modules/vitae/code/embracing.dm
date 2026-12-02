@@ -78,7 +78,7 @@
 		if(ROLL_FAILURE)
 			childe.visible_message(span_warning("[childe.name] convulses in sheer agony!"))
 			childe.Shake(15, 15, 5 SECONDS)
-			//playsound(childe.loc, 'code/modules/wod13/sounds/vicissitude.ogg', 100, TRUE)	//TODO, probably want to add a sound here.
+			childe.emote("scream")
 			childe.can_be_embraced = FALSE
 			return
 		if(ROLL_SUCCESS)
