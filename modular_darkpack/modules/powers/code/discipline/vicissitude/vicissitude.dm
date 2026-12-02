@@ -288,7 +288,7 @@
 	if(HAS_TRAIT(owner, TRAIT_PROMETHEAN_CLAY))
 		owner.set_species(mrace = /datum/species/human, icon_update = TRUE, pref_load = TRUE, replace_missing = FALSE)
 		return TRUE
-	#warn i dont think this works.
-	if(!do_after(owner, 1 FAST_TURNS, owner, interaction_key = disc_interaction_key))
+	// This doesnt acctually work very well. Since it lets you get the ability stuck in an off state despite it not being active anymore if we somehow get canceled
+	if(!do_after(owner, 1 FAST_TURNS, owner, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return FALSE
 	owner.set_species(mrace = /datum/species/human, icon_update = TRUE, pref_load = TRUE, replace_missing = FALSE)

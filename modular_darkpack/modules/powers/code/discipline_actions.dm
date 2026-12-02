@@ -45,7 +45,7 @@
 	if(dur_time)
 		time_left = dur_time
 		using_color = COLOR_GREEN
-	else if(cd_time && currnet_disc.active)
+	else if(cd_time && current_disc.active)
 		time_left = cd_time
 		using_color = COLOR_RED
 

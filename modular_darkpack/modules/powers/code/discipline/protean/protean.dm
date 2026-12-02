@@ -166,6 +166,7 @@
 	cancelable = TRUE
 	duration_length = 0
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
@@ -216,6 +217,7 @@
 	cancelable = TRUE
 	duration_length = 1 SCENES
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
@@ -261,7 +263,7 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	owner_has_control = TRUE
+	owner_has_control = FALSE
 
 // Prevent Gangrel from speaking while shapeshifted
 

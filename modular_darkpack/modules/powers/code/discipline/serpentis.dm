@@ -187,12 +187,12 @@
 	toggled = TRUE
 	duration_length = 0
 	cooldown_length = 30 SECONDS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 	var/datum/action/cooldown/spell/shapeshift/cobra/cobra_form
 
 /datum/discipline_power/serpentis/the_form_of_the_cobra/pre_activation_checks()
 	. = ..()
-	#warn "the change is automatic, but takes three turns" hrm...
-	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE, interaction_key = disc_interaction_key))
+	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
 		to_chat(owner, span_warning("You are unable to transform!"))
@@ -229,7 +229,7 @@
 	cooldown_time = 5 SECONDS
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
-	owner_has_control = TRUE
+	owner_has_control = FALSE
 	possible_shapes = list(
 		/mob/living/basic/cobra,
 		/mob/living/basic/cobra/typhon
