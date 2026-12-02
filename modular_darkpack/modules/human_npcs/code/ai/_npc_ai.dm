@@ -10,6 +10,10 @@
 		BB_TARGET_MINIMUM_STAT = SOFT_CRIT,
 		BB_FLEE_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_ITEMS_BLACKLISTED = list(),
+		BB_HUMAN_ATTRIBUTE_AGGRESSION = 50,
+		BB_HUMAN_ATTRIBUTE_CONFIDENCE = 50,
+		BB_HUMAN_ATTRIBUTE_ENERGY = 50,
+		BB_HUMAN_ATTRIBUTE_RESPONSIBILITY = 50,
 	)
 
 	COOLDOWN_DECLARE(car_dodge)
@@ -74,16 +78,6 @@
 	if(INCAPACITATED_IGNORING(living_pawn, INCAPABLE_RESTRAINTS|INCAPABLE_STASIS|INCAPABLE_GRAB))
 		return AI_UNABLE_TO_RUN
 	return ..()
-
-/*
-/mob/living/carbon/human/npc/proc/handle_attacked(datum/source, atom/attacker, attack_flags)
-	// Only aggro nearby npcs if its lethal.
-	if(!(attack_flags & (ATTACKER_STAMINA_ATTACK|ATTACKER_SHOVING)))
-		for(var/mob/living/carbon/human/npc/nearby_npcs in oviewers(DEFAULT_SIGHT_DISTANCE, src))
-			nearby_npcs.aggro_npc(attacker)
-		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, CRIME_FIREFIGHT, get_turf(src))
-	aggro_npc(attacker, TRUE)
-*/
 
 ///Reactive events to being hit
 /datum/ai_controller/npc/proc/retaliate(mob/living/living_mob)
@@ -187,24 +181,36 @@
 		. += 25
 
 	var/mob/living/carbon/human/human_target = astype(target)
-	if(human_target)
-		// Should add a check for if im a criminal..
+	// Im quite fond of the goverment...
+	if(human_target && (get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY) > NPC_RESPONSIBILITY_CRIMINAL))
 		if(human_target.wear_id && istype(human_target.wear_id, /obj/item/card/police))
 			. += 25
 		if(ismundane(pawn) && human_target.wear_id && istype(human_target.wear_id, /obj/item/card/clinic))
 			. += 25
 
+	var/highest_social_attribute = target.st_get_stat(STAT_CHARISMA)
+	if(target.st_get_stat(STAT_MANIPULATION) > highest_social_attribute)
+		highest_social_attribute = target.st_get_stat(STAT_MANIPULATION)
+	if(target.st_get_stat(STAT_APPEARANCE) > highest_social_attribute)
+		highest_social_attribute = target.st_get_stat(STAT_APPEARANCE)
+	if(highest_social_attribute)
+		. += highest_social_attribute * 5
+
+	var/social_ability = blackboard_key_exists(BB_FAVORED_SOCIAL_ABILITY) ? target.st_get_stat(BB_FAVORED_SOCIAL_ABILITY) : target.st_get_stat(STAT_EXPRESSION)
+	if(social_ability)
+		. += social_ability * 5
+
 	if(target_key in blackboard)
 		. += blackboard[target_key][target]
 	else
-		. += 50 // Average. Because we have no other opinion yet.
+		. += NPC_STARTING_REPUTATION // Average. Because we have no other opinion yet.
 
 /datum/ai_controller/proc/change_npc_reputation(mob/living/target, reputation_change, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
 	if(target == pawn)
 		return // Thats me..
 
 	if(!(target_key in blackboard))
-		set_blackboard_key_assoc_lazylist(target_key, target, 50 + reputation_change)
+		set_blackboard_key_assoc_lazylist(target_key, target, NPC_STARTING_REPUTATION + reputation_change)
 		return
 
 	add_blackboard_key_assoc_lazylist(target_key, target, reputation_change)

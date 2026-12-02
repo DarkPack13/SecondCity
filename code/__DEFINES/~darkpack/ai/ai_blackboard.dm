@@ -13,9 +13,6 @@
 #define BB_ITEM_PICKUP_TARGET "BB_item_pickup_target"
 #define BB_BEST_WEAPON_STATS "BB_best_weapon_stats"
 
-/// Causes us to target any valid combat target rather then just retaliating
-#define BB_TARGETING_USE_HOSTILE "targeting_use_hostile"
-
 #define BB_INCOMING_CAR "BB_coming_car"
 
 #define BB_WITNESSED_CRIME "BB_witnessed_crime"
@@ -25,3 +22,6 @@
 #define BB_HUMAN_ATTRIBUTE_ENERGY "BB_human_attribute_energy"
 #define BB_HUMAN_ATTRIBUTE_RESPONSIBILITY "BB_human_attribute_responsibility"
 #define BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION "BB_human_assoc_attribute_reputation"
+
+/// If set, the st_stat we favor in determining reputation.
+#define BB_FAVORED_SOCIAL_ABILITY "BB_favored_social_ability"

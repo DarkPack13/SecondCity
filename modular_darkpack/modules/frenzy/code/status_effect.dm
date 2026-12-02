@@ -54,7 +54,7 @@
 /datum/status_effect/frenzy/tick(seconds_between_ticks)
 	. = ..()
 
-	if(HAS_TRAIT(src, TRAIT_PERMENANT_FRENZY))
+	if(HAS_TRAIT(src, TRAIT_PERMANENT_FRENZY))
 		return .
 
 	// If left alone for an extended time, frenzies can end on their own

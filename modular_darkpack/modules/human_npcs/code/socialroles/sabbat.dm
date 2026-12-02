@@ -27,7 +27,7 @@
 	. = ..()
 	SSpoints_of_interest.make_point_of_interest(src)
 	/// Raaaagh
-	ADD_TRAIT(src, TRAIT_PERMENANT_FRENZY, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_PERMANENT_FRENZY, INNATE_TRAIT)
 	enter_frenzy_mode(source = "Shovelhead")
 
 /mob/living/carbon/human/npc/sabbat/shovelhead/toreador

@@ -30,7 +30,7 @@
 	addtimer(CALLBACK(src, PROC_REF(exit_frenzy_mode)), 1 SCENES)
 
 /mob/living/proc/exit_frenzy_mode()
-	if(HAS_TRAIT(src, TRAIT_PERMENANT_FRENZY))
+	if(HAS_TRAIT(src, TRAIT_PERMANENT_FRENZY))
 		return
 	if(!HAS_TRAIT(src, TRAIT_IN_FRENZY))
 		return

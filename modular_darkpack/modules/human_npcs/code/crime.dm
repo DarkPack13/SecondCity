@@ -1,16 +1,37 @@
-// COMSIG_GLOB_REPORT_CRIME
 /mob/living/carbon/human/npc/proc/witness_crime(datum/crime_report/report)
 	if(!ai_controller)
 		return
 
-	var/chance_to_report = ai_controller.get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY)
-	if(report.victim?.resolve() == src)	// THATS ME. HELP!!
-		chance_to_report += 50
+	var/mob/living/criminal = report.criminal?.resolve()
+	var/mob/living/victim = report.victim?.resolve()
 
-	if(!prob(chance_to_report))
-		return
+	var/ai_responsibility = ai_controller.get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY)
 
-	ai_controller.set_blackboard_key(BB_WITNESSED_CRIME, report)
+	var/should_report = TRUE
+
+	if(ai_responsibility <= NPC_RESPONSIBILITY_CRIMINAL)
+		should_report = FALSE
+
+	var/ai_reputation = criminal ? ai_controller.get_npc_reputation(criminal) : 0
+	if(ai_responsibility <= 90)
+		if(ai_reputation < ai_responsibility)
+			should_report = FALSE // We can let you slide because your our friend.
+
+		var/chance_to_report = ai_responsibility
+		if(victim == src) // THATS ME. HELP!!
+			chance_to_report *= 2
+
+		if(!prob(chance_to_report))
+			should_report = FALSE
+
+	if(criminal)
+		if(victim == src)
+			ai_controller.change_npc_reputation(criminal, -10)
+		else if(should_report)
+			ai_controller.change_npc_reputation(criminal, -5)
+
+	if(should_report)
+		ai_controller.set_blackboard_key(BB_WITNESSED_CRIME, report)
 
 /proc/alert_crime_bystanders(crime_type, mob/living/victim, mob/living/criminal, search_range = DEFAULT_SIGHT_DISTANCE)
 	var/turf/location = get_turf(victim) || get_turf(criminal)

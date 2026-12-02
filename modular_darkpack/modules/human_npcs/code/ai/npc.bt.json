@@ -130,32 +130,41 @@
 					"behavior": "/datum/bt_node/ai_behavior/acquire_target/npc_flee_target"
 				},
 				{
-					"type": "selector",
-					"children": [
-						{
-							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
-							"vars": {
-								"target_key": "BB_CURRENT_TARGET",
-								"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
-							}
-						},
-						{
-							"type": "decorator",
-							"decorator": "/datum/bt_node/decorator/bb_key_true",
-							"vars": {
-								"key": "BB_TARGETING_USE_HOSTILE"
-							},
-							"child": {
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+					"vars": {
+						"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+						"minimum": 10
+					},
+					"child": {
+						"type": "selector",
+						"children": [
+							{
 								"type": "leaf",
-								"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
+								"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
 								"vars": {
 									"target_key": "BB_CURRENT_TARGET",
 									"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
 								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+								"vars": {
+									"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+									"minimum": 100
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
+									"vars": {
+										"target_key": "BB_CURRENT_TARGET",
+										"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+									}
+								}
 							}
-						}
-					]
+						]
+					}
 				}
 			]
 		}
