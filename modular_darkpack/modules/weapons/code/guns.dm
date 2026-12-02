@@ -46,6 +46,7 @@
 	desc = "Feelin' lucky, punk?"
 
 /obj/item/gun/ballistic/revolver/darkpack/magnum/Initialize(mapload)
+	. = ..()
 	if(prob(15))
 		brand = "herculean"
 
@@ -68,6 +69,7 @@
 	max_ammo = 6
 
 /obj/item/gun/ballistic/revolver/darkpack/snub/Initialize(mapload)
+	. = ..()
 	if(prob(40))
 		brand = "herculean"
 
@@ -145,6 +147,7 @@
 	serial_type = "CM"
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/m1911/Initialize(mapload)
+	. = ..()
 	if(prob(5))
 		brand = "herculean"
 
@@ -174,6 +177,7 @@
 	serial_type = "GG"
 
 /obj/item/gun/ballistic/automatic/pistol/darkpack/glock19/Initialize(mapload)
+	. = ..()
 	if(prob(20))
 		brand = "herculean"
 
