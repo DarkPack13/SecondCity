@@ -1,10 +1,9 @@
 /datum/socialrole/bouncer
-	is_criminal = TRUE
+	abstract_type = /datum/socialrole/bouncer
+	// is_criminal = TRUE
 
 	min_age = 18
 	max_age = 85
-	male_names = null
-	surnames = null
 
 	hair_colors = list(
 		"#040404",	//Black
@@ -103,12 +102,12 @@
 		"Poofy",
 		"Short Hair Rosa",
 		"Shoulder-length Hair",
-		"Volaju")
+		"Volaju"
+	)
 
 	shoes = list(/obj/item/clothing/shoes/vampire/jackboots)
 	uniforms = list(/obj/item/clothing/under/vampire/guard)
-	pockets = list(/obj/item/vamp/keys/npc, /obj/item/stack/dollar/rand)
-	backpacks = list()
+	pockets = list(/obj/item/vamp/keys/npc, /obj/item/smartphone)
 
 	//Voice Lines
 	neutral_phrases = list(
@@ -119,7 +118,6 @@
 	random_phrases = list(
 		"Real quiet night tonight."
 	)
-
 	answer_phrases = list("Shit, man.")
 	help_phrases = list(
 		"It's time you walked out.",
@@ -127,35 +125,4 @@
 		"We were having a peaceful night, till you showed up.",
 		"This is gonna hurt me more than it hurts you."
 	)
-
-
-	//Phrase said when someone is denied entry
-	var/denial_phrases = list(
-		"You aren't on the list.",
-		"No entry. Not for you.",
-		"It's a private gathering, past here."
-	)
-
-
-	var/entry_phrases = list(
-		"Good to see you again.",
-		"Welcome to the dark side.",
-		"We've been expecting you.",
-		"A pleasure, as always."
-	)
-
-	var/police_block_phrases = list(
-		"Fuck Twelve.",
-		"Oh yeah? Why don't you come back with a warrant?",
-		"You aren't getting in without a warrant.",
-		"I know my rights. You stay the hell out."
-	)
-
-	var/block_phrases = list(
-		"I thought we told you to piss off.",
-		"For the last time, you aren't getting in.",
-		"Nice story, bucko. Now scram."
-	)
-
-	var/bouncer_weapon_type = /obj/item/gun/ballistic/shotgun/vampire
-	var/bouncer_backup_weapon_type = /obj/item/claymore/machete
+\

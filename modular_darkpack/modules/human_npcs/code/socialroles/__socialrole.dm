@@ -7,20 +7,9 @@
 	var/min_age = 18
 	var/max_age = 85
 	var/preferred_gender
-	var/list/male_names = list(
-		"Jack",
-		"Robert",
-		"Cornelius",
-		"Tyler"
-	)
-	var/list/female_names = list(
-		"Marla"
-	)
-	var/list/surnames = list(
-		"Durden",
-		"Polson",
-		"Singer"
-	)
+	var/list/male_names
+	var/list/female_names
+	var/list/surnames
 
 	//Hair shit
 	var/list/hair_colors = list(
@@ -137,6 +126,28 @@
 		"Holy crap, someone call the cops! That psycho has a weapon!"
 	)
 
+	//Phrase said when someone is denied entry to a building
+	var/denial_phrases = list(
+		"You aren't on the list.",
+		"No entry. Not for you.",
+		"It's a private gathering, past here."
+	)
+	var/entry_phrases = list(
+		"Good to see you again.",
+		"Welcome to the dark side.",
+		"We've been expecting you.",
+		"A pleasure, as always."
+	)
+	var/police_block_phrases = list(
+		"Oh yeah? Why don't you come back with a warrant?",
+		"You aren't getting in without a warrant.",
+		"I know my rights. You stay the hell out."
+	)
+	var/block_phrases = list(
+		"I thought we told you to piss off.",
+		"For the last time, you aren't getting in.",
+		"Nice story, bucko. Now scram."
+	)
 
 	// var/is_criminal = FALSE
 
@@ -157,20 +168,13 @@
 	socialrole = GLOB.npc_social_roles[social_role_type]
 
 	fully_replace_character_name(name, real_name)
-
-
-	// maxHealth = round(initial(maxHealth)+(initial(maxHealth)/3)*(st_get_stat(STAT_STAMINA)))
-	// health = round(initial(health)+(initial(health)/3)*(st_get_stat(STAT_STAMINA)))
-	// last_health = health
-
 	// is_criminal = socialrole.is_criminal
 
 	if(!dont_random)
 		if(socialrole.preferred_gender)
 			gender = socialrole.preferred_gender
-		else
-			gender = pick(MALE, FEMALE) // Dont we already do this..?
-		physique = gender // Dont we already do this..?
+			if(gender_has_physique(socialrole.preferred_gender))
+				physique = gender
 		var/list/m_names = list()
 		var/list/f_names = list()
 		var/list/s_names = list()
@@ -205,13 +209,12 @@
 				set_facial_hairstyle("Shaved")
 			random_name = "[pick(m_names)] [pick(s_names)]"
 			fully_replace_character_name(newname = random_name)
-		else
+		else if(gender == FEMALE)
 			set_hairstyle(pick(socialrole.female_hair))
 			set_facial_hairstyle("Shaved")
 			random_name = "[pick(f_names)] [pick(s_names)]"
 			fully_replace_character_name(newname = random_name)
 
-		set_eye_color(random_eye_color())
 		update_visible_name()
 		underwear = random_underwear(gender)
 		if (prob(50))
@@ -269,7 +272,7 @@
 		O.id = socialrole.id_type
 	if(O.uniform && length(socialrole.pockets))
 		O.l_pocket = pick(socialrole.pockets)
-		if(length(socialrole.pockets) > 1 && prob(75))
+		if(length(socialrole.pockets) > 1 && prob(25))
 			var/list/another_pocket = socialrole.pockets.Copy()
 			another_pocket -= O.l_pocket
 			O.r_pocket = pick(another_pocket)

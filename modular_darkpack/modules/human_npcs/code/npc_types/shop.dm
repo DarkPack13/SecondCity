@@ -41,3 +41,8 @@
 /mob/living/carbon/human/npc/illegal
 	ai_controller = /datum/ai_controller/npc/stand_still
 	socialrole_type = /datum/socialrole/shop/illegal
+	supernatural_knower = TRUE
+
+/mob/living/carbon/human/npc/illegal/Initialize(mapload)
+	. = ..()
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, 0)

@@ -1,8 +1,6 @@
-/datum/socialrole/endronsecurity
+/datum/socialrole/bouncer/endron
 	min_age = 18
 	max_age = 55
-	male_names = null
-	surnames = null
 
 	hair_colors = list(
 		"#040404",	//Black
@@ -97,14 +95,14 @@
 		"Not just a mall cop, you know!"
 	)
 
-/datum/socialrole/endronsecurity/lab
+/datum/socialrole/bouncer/endron/lab
 	uniforms = list(/obj/item/clothing/under/vampire/pentex_janitor)
 	gloves = list(/obj/item/clothing/gloves/vampire/latex)
 	glasses = list(/obj/item/clothing/glasses/vampire/sun)
 	hats = list(/obj/item/clothing/head/beret/black)
 	masks = list(/obj/item/clothing/mask/gas/explorer)
 
-/datum/socialrole/endronsecurity/exec
+/datum/socialrole/bouncer/endron/exec
 	uniforms = list(/obj/item/clothing/under/vampire/pentex_suit)
 	hats = list(/obj/item/clothing/head/vampire/pentex_beret)
 	masks = list(/obj/item/clothing/mask/gas/sechailer)

@@ -5,7 +5,8 @@
 /mob/living/carbon/human/npc/bandit/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 2))
-
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, 0)
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)
 
 /mob/living/carbon/human/npc/rich
 	bloodquality = BLOOD_QUALITY_HIGH
@@ -55,6 +56,10 @@
 /mob/living/carbon/human/npc/police/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 3))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_AGGRESSION, rand(75, 100)) // Google 40% of Cops for more information.
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, rand(75, 100))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, rand(75, 100))
+
 
 #warn cleanup
 /mob/living/carbon/human/npc/police/Life()
@@ -72,8 +77,7 @@
 		if (!H.warrant)
 			continue
 
-		#warn crime
-		// aggro_npc(H, FALSE)
+		ai_controller?.set_blackboard_key(BB_CURRENT_TARGET, H)
 
 /mob/living/carbon/human/npc/police/standing
 	ai_controller = /datum/ai_controller/npc/stand_still
@@ -86,3 +90,4 @@
 /mob/living/carbon/human/npc/guard/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 2))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)

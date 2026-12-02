@@ -9,9 +9,8 @@ SUBSYSTEM_DEF(bouncer_barriers)
 
 
 /datum/controller/subsystem/bouncer_barriers/Initialize()
-	for(var/barrier in subtypesof(/obj/effect/vip_barrier))
-		var/obj/effect/vip_barrier/test_barrier = new barrier
-		if(!vip_barrier_perms?[test_barrier.protected_zone_id])
-			vip_barrier_perms[test_barrier.protected_zone_id] = new /datum/vip_barrier_perm(test_barrier.protected_zone_id)
-		qdel(test_barrier)
+	for(var/obj/effect/vip_barrier/barrier as anything in subtypesof(/obj/effect/vip_barrier))
+		var/barrier_id = barrier::protected_zone_id
+		if(!vip_barrier_perms?[barrier_id])
+			vip_barrier_perms[barrier_id] = new /datum/vip_barrier_perm(barrier_id)
 	return SS_INIT_SUCCESS

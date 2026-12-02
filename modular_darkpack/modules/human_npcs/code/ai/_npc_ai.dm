@@ -43,6 +43,8 @@
 
 	RegisterSignal(new_pawn, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 
+	RegisterSignal(new_pawn, COMSIG_CAR_NEAR_IMPACT, PROC_REF(car_near_impact))
+
 	return ..() //Run parent at end
 
 /datum/ai_controller/npc/UnpossessPawn(destroy)
@@ -55,6 +57,7 @@
 		COMSIG_CARBON_CUFF_ATTEMPTED,
 		COMSIG_LIVING_MOB_BUMPED,
 		COMSIG_CARBON_HELP_ACT,
+		COMSIG_CAR_NEAR_IMPACT,
 	))
 
 	return ..() //Run parent at end
@@ -210,7 +213,6 @@
 	else
 		. += 50 // Average. Because we have no other opinion yet.
 
-
 /datum/ai_controller/proc/change_npc_reputation(mob/living/target, reputation_change, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
 	if(target == pawn)
 		return // Thats me..
@@ -222,15 +224,8 @@
 	add_blackboard_key_assoc_lazylist(target_key, target, reputation_change)
 
 
-/datum/bt_node/subtree/npc_combat
-	behavior_tree_json = "modular_darkpack/modules/human_npcs/code/ai/npc_combat.bt.json"
+/datum/ai_controller/npc/proc/car_near_impact(atom/source, atom/car)
+	SIGNAL_HANDLER
 
-
-#warn do
-/*
-/datum/ai_controller/npc/PossessPawn(atom/new_pawn)
-	RegisterSignal(new_pawn, COMSIG_MOB_CAR_NEAR_IMPACT, PROC_REF(car_near_impact))
-
-/datum/ai_controller/npc/proc/car_near_impact()
-	handle_npc_dodge_or_some_shit()
-*/
+	#warn write behavoir to react
+	set_blackboard_key(BB_INCOMING_CAR, car)

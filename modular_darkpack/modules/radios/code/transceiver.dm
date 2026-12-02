@@ -109,6 +109,11 @@
 	var/area/vtm/crime_area = astype(get_area(location))
 	if(!crime_area || crime_area.zone_type == ZONE_ELYSIUM) // No thunderdome or places the cammie or dogs would try and block messages getting out.
 		return
+
+	if(crime.reported)
+		return
+	crime.reported = TRUE
+
 	COOLDOWN_START(src, crime_reporting_cooldown, 5 SECONDS)
 	var/gps = "<a href='byond://?src=[REF(crime)];navigate_to=1'>\[GPS\]</a>"
 	var/description = crime.clothing_desc ? "Suspect last seen wearing [crime.clothing_desc]. " : ""

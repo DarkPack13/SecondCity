@@ -1,3 +1,4 @@
+// I'd like to expand this to walk to a station/phone if you dont own one.
 /datum/bt_node/ai_behavior/human_report_crime
 	time_between_perform = 5 SECONDS
 	var/crime_key = BB_WITNESSED_CRIME
@@ -75,9 +76,10 @@
 	if(!async_still_valid())
 		return
 
-	if(clothing_desc)
-		crime.clothing_desc = clothing_desc
-	SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, crime)
+	if(!crime.reported)
+		if(clothing_desc)
+			crime.clothing_desc = clothing_desc
+		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, crime)
 
 	controller.clear_blackboard_key(crime_key)
 	finish_async(AI_BEHAVIOR_SUCCEEDED)

@@ -17,6 +17,18 @@
 					"type": "decorator",
 					"decorator": "/datum/bt_node/decorator/bb_key_set",
 					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"key": "BB_INCOMING_CAR"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/dodge_car"
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
 						"observer_abort": "BT_ABORT_BOTH",
 						"key": "BB_CURRENT_FLEE_TARGET"
 					},

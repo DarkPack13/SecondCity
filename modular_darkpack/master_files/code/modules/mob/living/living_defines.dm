@@ -27,6 +27,8 @@
 	var/masquerade_score = 5
 
 	var/killed_count = 0
+
+	/// Cops will beat the shit out of you.
 	var/warrant = FALSE
 	var/ignores_warrant = FALSE
 

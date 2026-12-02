@@ -2,8 +2,6 @@
 	min_age = 18
 	max_age = 30
 	preferred_gender = FEMALE
-	female_names = null
-	surnames = null
 
 	hair_colors = list(
 		"#040404",	//Black

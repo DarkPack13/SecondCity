@@ -1,7 +1,6 @@
 #warn move life to ai controller
 /datum/ai_controller/npc/stand_still/club
 
-
 /mob/living/carbon/human/npc/average/club/Life(seconds_per_tick)
 	. = ..()
 

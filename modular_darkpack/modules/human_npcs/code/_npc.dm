@@ -13,6 +13,9 @@
 	/// Default path to use for social role
 	var/datum/socialrole/socialrole_type
 
+	// Either they dont care to report vioaltions or are activly supressing them.
+	var/supernatural_knower = FALSE
+
 /mob/living/carbon/human/npc/Initialize(mapload)
 	. = ..()
 	GLOB.human_npc_list += src
@@ -24,8 +27,9 @@
 
 	AddElement(/datum/element/ai_retaliate)
 
-	// all npcs are masquerade violators by default so flip it to true
-	toggle_masquerade_sensitivity(TRUE)
+	if(!supernatural_knower)
+		// all npcs are masquerade violators by default so flip it to true
+		toggle_masquerade_sensitivity(TRUE)
 
 	#warn put somewhere else..
 	var/datum/preference/preference = GLOB.preference_entries[/datum/preference/choiced/country_of_origin]

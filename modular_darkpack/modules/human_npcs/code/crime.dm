@@ -12,10 +12,10 @@
 
 	ai_controller.set_blackboard_key(BB_WITNESSED_CRIME, report)
 
-/proc/alert_crime_bystanders(crime_type, mob/living/victim, mob/living/criminal)
+/proc/alert_crime_bystanders(crime_type, mob/living/victim, mob/living/criminal, search_range = DEFAULT_SIGHT_DISTANCE)
 	var/turf/location = get_turf(victim) || get_turf(criminal)
 	var/datum/crime_report/crime = new(crime_type, location, criminal, victim)
-	for(var/mob/living/carbon/human/npc/nearby_npc in oviewers(DEFAULT_SIGHT_DISTANCE, victim || criminal))
+	for(var/mob/living/carbon/human/npc/nearby_npc in oviewers(search_range, victim || criminal))
 		nearby_npc.witness_crime(crime)
 
 
@@ -27,6 +27,9 @@
 	var/creation_time
 	/// If an NPC reports this, what clothing they saw.
 	var/clothing_desc
+
+	/// Report has hit the police already.
+	var/reported = FALSE
 
 /datum/crime_report/New(crime_type, crime_location, criminal, victim)
 	. = ..()

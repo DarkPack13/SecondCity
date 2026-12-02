@@ -7,6 +7,6 @@
 /mob/living/carbon/human/npc/incel : /mob/living/carbon/human/npc/average/standing/incel {@OLD}
 /mob/living/carbon/human/npc/business: /mob/living/carbon/human/npc/rich {@OLD}
 /mob/living/carbon/human/npc/police/static : /mob/living/carbon/human/npc/police/standing {@OLD}
-/mob/living/carbon/human/npc/endronexecsecurity : /mob/living/carbon/human/npc/endron/standing {@OLD}
-/mob/living/carbon/human/npc/endronlabsecurity : /mob/living/carbon/human/npc/endron/standing {@OLD}
-/mob/living/carbon/human/npc/endronsecurity : /mob/living/carbon/human/npc/endron/standing {@OLD}
+/mob/living/carbon/human/npc/endronexecsecurity : /mob/living/carbon/human/npc/bouncer/endron/exec {@OLD}
+/mob/living/carbon/human/npc/endronlabsecurity : /mob/living/carbon/human/npc/bouncer/endron/lab {@OLD}
+/mob/living/carbon/human/npc/endronsecurity : /mob/living/carbon/human/npc/bouncer/endron {@OLD}

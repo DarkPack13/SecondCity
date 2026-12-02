@@ -6,6 +6,8 @@
 #define BB_CURRENT_FLEE_TARGET "BB_current_flee_target"
 #define BB_HUMAN_STALE_BEACONS "BB_human_stale_beacons"
 
+#define BB_INCOMING_CAR "BB_coming_car"
+
 #define BB_WITNESSED_CRIME "BB_witnessed_crime"
 
 #define BB_HUMAN_ATTRIBUTE_AGGRESSION "BB_human_attribute_aggression"

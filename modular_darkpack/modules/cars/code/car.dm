@@ -712,27 +712,8 @@
 	for(var/turf/line_turf in get_line(src, get_turf_in_angle(angle, loc, 3)))
 		if(debug_car)
 			new /obj/effect/temp_visual/telegraphing/car(line_turf)
-		for(var/mob/living/carbon/human/npc/dodger in line_turf)
-			if(!dodger.density || !COOLDOWN_FINISHED(dodger, car_dodge) || HAS_TRAIT(dodger, TRAIT_INCAPACITATED))
-				continue
-			var/list/dodge_direction = list(
-				SIMPLIFY_DEGREES(angle + 45),
-				SIMPLIFY_DEGREES(angle - 45),
-				SIMPLIFY_DEGREES(angle + 90),
-				SIMPLIFY_DEGREES(angle - 90),
-			)
-			for(var/dir_angle in dodge_direction)
-				if(get_step(dodger, angle2dir(dir_angle)).density)
-					dodge_direction.Remove(dir_angle)
-			if(!length(dodge_direction))
-				continue
-			step(dodger, angle2dir(pick(dodge_direction)), dodger.cached_multiplicative_slowdown)
-			COOLDOWN_START(dodger, car_dodge, 2 SECONDS)
-			if(prob(50))
-				dodger.realistic_say(pick(dodger.socialrole.car_dodged_phrases))
-
-			#warn do
-			// SEND_SIGNAL(dodger, COMSIG_MOB_CAR_NEAR_IMPACT, src)
+		for(var/mob/living/dodger in line_turf)
+			SEND_SIGNAL(dodger, COMSIG_CAR_NEAR_IMPACT, src)
 
 /// Animates the riders' cameras to follow the car, a little ahead of it. from_x/from_y is where the camera was heading last tick, in this tick's tile frame.
 /obj/darkpack_car/proc/update_rider_cameras(seconds, from_x, from_y)

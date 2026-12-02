@@ -1,8 +1,6 @@
 /datum/socialrole/police
 	min_age = 18
 	max_age = 45
-	male_names = null
-	surnames = null
 
 	hair_colors = list(
 		"#040404",	//Black
@@ -38,7 +36,6 @@
 		"Oxton",
 		"Volaju",
 	)
-
 	female_hair = list(
 		"Ahoge",
 		"Bob Hair",
@@ -63,8 +60,6 @@
 		"Shoulder-length Hair",
 		"Volaju"
 	)
-
-
 	male_facial = list(
 		"Beard (Abraham Lincoln)",
 		"Beard (Chinstrap)",

@@ -1,9 +1,11 @@
 /mob/living/carbon/human/npc/sabbat
+	supernatural_knower = TRUE
+	
 	var/list/possible_clan = list(
 		/datum/subsplat/vampire_clan/toreador,
 		/datum/subsplat/vampire_clan/brujah,
 		/datum/subsplat/vampire_clan/malkavian,
-		/datum/subsplat/vampire_clan/gangrel
+		/datum/subsplat/vampire_clan/gangrel,
 		/datum/subsplat/vampire_clan/gangrel/city
 	)
 

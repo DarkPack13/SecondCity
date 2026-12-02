@@ -33,6 +33,9 @@
 	if(mapload && src.type == /obj/effect/vip_barrier)
 		CRASH("VIP Barrier created using default type, please use a child of this type in mapping.")
 
+	if(!SSbouncer_barriers.vip_barrier_perms?[protected_zone_id])
+		SSbouncer_barriers.vip_barrier_perms[protected_zone_id] = new /datum/vip_barrier_perm(protected_zone_id)
+
 	//we do this in an initialize so mappers do not have to code as much
 	if(SSbouncer_barriers.vip_barrier_perms?[protected_zone_id])
 		linked_perm = SSbouncer_barriers.vip_barrier_perms[protected_zone_id]

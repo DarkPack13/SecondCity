@@ -1,8 +1,10 @@
 /datum/bt_node/ai_behavior/acquire_target/npc_flee_target
 	target_key = BB_CURRENT_FLEE_TARGET
-	target_source = /datum/target_source/oview
 	targeting_strategy = /datum/targeting_strategy/find_flee_target
 	time_between_perform = 1 SECONDS
+
+
+/datum/targeting_strategy/find_flee_target
 
 /datum/targeting_strategy/find_flee_target/is_valid_target(mob/living/living_mob, atom/target, vision_range, datum/ai_controller/controller = null)
 	. = ..()
