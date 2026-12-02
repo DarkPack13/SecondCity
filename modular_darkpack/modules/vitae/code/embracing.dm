@@ -57,6 +57,12 @@
 	difficulty = 6
 
 /mob/living/carbon/human/proc/attempt_abomination_embrace(mob/living/carbon/human/childe, second_party_embrace)
+	if(!childe.can_be_embraced)
+		to_chat(src, span_notice("[childe.name] does not respond to your Vitae..."))
+		return
+	if(!((childe.timeofdeath + 7.5 MINUTES) > world.time))	//Takes longer for fera bodies to go cold because they big and whatnot.
+		to_chat(chat_message_receiver, span_notice("[childe] is totally <b>DEAD</b>!"))
+		return FALSE
 	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(childe) //here be Abominations
 	var/datum/storyteller_roll/roll_datum = new()
 	var/roll_result = roll_datum.st_roll(src, childe, shifter_splat.gnosis)
