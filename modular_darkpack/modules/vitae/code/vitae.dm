@@ -17,35 +17,32 @@
 			//100u of vitae = 1bp, keeping consistent w/ give vitae action. 200u of normal blood = 1 bp
 			victim.adjust_blood_pool(reac_volume * 0.01)
 
-	if(get_shifter_splat(victim))
-		if(victim.stat == DEAD)
-			if(!embracer)
-				return
-			embracer.attempt_abomination_embrace(victim, (usr == embracer) ? null : usr)
-			victim.trigger_kindred_frenzy()
-		else if(get_ghoul_splat(victim))
-			victim.send_ghoul_vitae_consumption_message(embracer)
-		else
-			victim.attempt_fera_ghoul(embracer, reac_volume)
+	if(get_kindred_splat(victim)) //Are we a kindred species?
+		if(embracer && embracer != victim)
+			victim.blood_bond(embracer)
 		return
 
-	if(ismundane(victim) || get_ghoul_splat(victim))
+	if(ismundane(victim) || get_ghoul_splat(victim) || get_shifter_splat(victim))
 		if(victim.stat == DEAD)
 			if(!embracer)
 				return
-
-			embracer.attempt_embrace_target(victim, (usr == embracer) ? null : usr)
+			if(get_shifter_splat(victim))
+				embracer.attempt_abomination_embrace(victim, (usr == embracer) ? null : usr)
+				victim.trigger_kindred_frenzy()
+			else
+				embracer.attempt_embrace_target(victim, (usr == embracer) ? null : usr)
 			return
 		else if (get_ghoul_splat(victim))
 			victim.send_ghoul_vitae_consumption_message(embracer)
 		else
-			victim.ghoulificate(embracer)
-			victim.prompt_permanent_ghouling()
+			if(get_shifter_splat(victim))
+				victim.attempt_fera_ghoul(embracer, reac_volume)
+			else
+				victim.ghoulificate(embracer)
+				victim.prompt_permanent_ghouling()
 			return
 
-	if(get_kindred_splat(victim)) //Are we a kindred species?
-		if(embracer && embracer != victim)
-			victim.blood_bond(embracer)
+
 
 /datum/reagent/blood/vitae/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
 	. = ..()

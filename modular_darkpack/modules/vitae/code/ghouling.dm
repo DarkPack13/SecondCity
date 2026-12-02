@@ -20,19 +20,19 @@
 		if(ROLL_BOTCH)
 			to_chat(owner, span_danger("Something terrible is happening."))
 			to_chat(src, span_userdanger("Gaia has forsaken you."))
-			message_admins("[ADMIN_LOOKUPFLW(src)] has turned [ADMIN_LOOKUPFLW(childe)] into an Abomination ghoul.")
+			message_admins("[ADMIN_LOOKUPFLW(owner)] has turned [ADMIN_LOOKUPFLW(src)] into an Abomination ghoul.")
 			log_game("[key_name(owner)] has turned [key_name(src)] into an Abomination ghoul.")
 			ghoulificate(owner)
 			return
 		if(ROLL_FAILURE)
-			to_chat(victim, span_warning("You feel your throat start to itch."))	//Fera are allergic to vitae.
-			victim.add_mood_event("allergic_food", /datum/mood_event/allergic_food)
-			victim.reagents.add_reagent(/datum/reagent/toxin/histamine, reac_volume)
+			to_chat(src, span_warning("You feel your throat start to itch."))	//Fera are allergic to vitae.
+			add_mood_event("allergic_food", /datum/mood_event/allergic_food)
+			reagents.add_reagent(/datum/reagent/toxin/histamine, reac_volume)
 			return
 		if(ROLL_SUCCESS)
 			to_chat(src, span_warning("You feel your throat start to itch."))	//Fera are allergic to vitae.
-			victim.add_mood_event("allergic_food", /datum/mood_event/allergic_food)
-			victim.reagents.add_reagent(/datum/reagent/toxin/histamine, reac_volume * 0.5)
+			add_mood_event("allergic_food", /datum/mood_event/allergic_food)
+			reagents.add_reagent(/datum/reagent/toxin/histamine, reac_volume * 0.5)
 			return
 
 /mob/living/carbon/human/proc/send_ghoul_vitae_consumption_message(mob/living/carbon/human/owner)
