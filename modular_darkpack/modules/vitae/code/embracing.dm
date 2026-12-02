@@ -67,6 +67,7 @@
 			message_admins("[ADMIN_LOOKUPFLW(src)] has turned [ADMIN_LOOKUPFLW(childe)] into an Abomination. [second_party_embrace ? "Using [second_party_embrace]'s vitae!" : null]")
 			log_game("[key_name(src)] has turned [key_name(childe)] into an Abomination. [second_party_embrace ? "Using [second_party_embrace]'s vitae!" : null]")
 			embrace_target(childe)
+			ADD_TRAIT(childe, TRAIT_WYRMTAINTED_SPRITE, TRAIT_WYRMTAINTED_SPRITE)	//Vampirism gives you wyrm taint.
 			return
 		if(ROLL_FAILURE)
 			childe.visible_message(span_warning("[childe.name] convulses in sheer agony!"))
