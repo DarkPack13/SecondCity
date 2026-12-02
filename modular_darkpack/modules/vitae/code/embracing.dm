@@ -68,6 +68,12 @@
 			log_game("[key_name(src)] has turned [key_name(childe)] into an Abomination. [second_party_embrace ? "Using [second_party_embrace]'s vitae!" : null]")
 			embrace_target(childe)
 			ADD_TRAIT(childe, TRAIT_WYRMTAINTED_SPRITE, TRAIT_WYRMTAINTED_SPRITE)	//Vampirism gives you wyrm taint.
+			notify_ghosts(
+				"[src.real_name] has been turned into an abomination!",
+				source = src,
+				header = "Abomination!",
+				notify_flags = NOTIFY_CATEGORY_NOFLASH,
+				)
 			return
 		if(ROLL_FAILURE)
 			childe.visible_message(span_warning("[childe.name] convulses in sheer agony!"))

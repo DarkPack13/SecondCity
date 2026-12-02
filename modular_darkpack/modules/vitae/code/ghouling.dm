@@ -23,6 +23,13 @@
 			message_admins("[ADMIN_LOOKUPFLW(owner)] has turned [ADMIN_LOOKUPFLW(src)] into an Abomination ghoul.")
 			log_game("[key_name(owner)] has turned [key_name(src)] into an Abomination ghoul.")
 			ghoulificate(owner)
+			ADD_TRAIT(src, TRAIT_WYRMTAINTED_SPRITE, TRAIT_WYRMTAINTED_SPRITE)
+			notify_ghosts(
+				"[src.real_name] has been turned into an abomination!",
+				source = src,
+				header = "Abomination!",
+				notify_flags = NOTIFY_CATEGORY_NOFLASH,
+				)
 			return
 		if(ROLL_FAILURE)
 			to_chat(src, span_warning("You feel your throat start to itch."))	//Fera are allergic to vitae.
