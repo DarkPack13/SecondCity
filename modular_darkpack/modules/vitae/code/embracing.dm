@@ -69,7 +69,7 @@
 			embrace_target(childe)
 			ADD_TRAIT(childe, TRAIT_WYRMTAINTED_SPRITE, TRAIT_WYRMTAINTED_SPRITE)	//Vampirism gives you wyrm taint.
 			notify_ghosts(
-				"[src.real_name] has been turned into an abomination!",
+				"[src.real_name] has been turned into an abomination ghoul!",
 				source = src,
 				header = "Abomination!",
 				notify_flags = NOTIFY_CATEGORY_NOFLASH,
