@@ -54,6 +54,9 @@
 /datum/status_effect/frenzy/tick(seconds_between_ticks)
 	. = ..()
 
+	if(HAS_TRAIT(src, TRAIT_PERMENANT_FRENZY))
+		return .
+
 	// If left alone for an extended time, frenzies can end on their own
 	if(locate(/mob/living/carbon/human) in oview(DEFAULT_SIGHT_DISTANCE, owner))
 		seconds_alone = 0

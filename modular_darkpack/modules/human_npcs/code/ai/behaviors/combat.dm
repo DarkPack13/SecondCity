@@ -32,7 +32,7 @@
 	var/mob/living/target = controller.blackboard[target_key]
 	var/seconds_per_tick = attack_seconds_per_tick
 	var/obj/item/holding_weapon = attack_holding_weapon
-	var/attack_results = human_attack(controller, target, seconds_per_tick, holding_weapon && SPT_PROB(MONKEY_ATTACK_DISARM_PROB, seconds_per_tick), holding_weapon)
+	var/attack_results = human_attack(controller, target, seconds_per_tick, holding_weapon && SPT_PROB(NPC_ATTACK_DISARM_PROB, seconds_per_tick), holding_weapon)
 	if(!async_still_valid())
 		return
 	finish_async(attack_results ? AI_BEHAVIOR_SUCCEEDED : AI_BEHAVIOR_FAILED)
@@ -56,8 +56,8 @@
 	if(target.IsReachableBy(living_pawn, potential_weapon?.reach))
 		if(isnull(potential_weapon))
 			controller.ai_interact(target = target, modifiers = disarm ? list(RIGHT_CLICK = TRUE) : null, combat_mode = TRUE)
-			if(disarm && !isnull(holding_weapon) && controller.blackboard[BB_MONKEY_BLACKLISTITEMS][holding_weapon])
-				controller.remove_thing_from_blackboard_key(BB_MONKEY_BLACKLISTITEMS, holding_weapon)
+			if(disarm && !isnull(holding_weapon) && controller.blackboard[BB_ITEMS_BLACKLISTED][holding_weapon])
+				controller.remove_thing_from_blackboard_key(BB_ITEMS_BLACKLISTED, holding_weapon)
 		else
 			if(potential_weapon != living_pawn.get_active_held_item())
 				living_pawn.swap_hand(living_pawn.get_inactive_hand_index())
@@ -195,7 +195,7 @@
 
 // Were holding something? DO something with it if we dont need it.
 /datum/bt_node/ai_behavior/human_stow_weapon
-	var/owned_items_key = BB_HUMAN_OWNED_WEAPONS
+	var/owned_items_key = BB_ITEMS_OWNED
 
 /datum/bt_node/ai_behavior/human_stow_weapon/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
@@ -206,7 +206,7 @@
 					return AI_BEHAVIOR_SUCCEEDED
 				return AI_BEHAVIOR_FAILED
 			else
-				controller.add_blackboard_key_lazylist(BB_HUMAN_OWNED_WEAPONS, held_item) // MINE now.
+				controller.add_blackboard_key_lazylist(owned_items_key, held_item) // MINE now.
 
 		var/datum/component/transforming/transforming = held_item.GetComponent(/datum/component/transforming)
 		if(transforming?.active)

@@ -30,6 +30,8 @@
 	addtimer(CALLBACK(src, PROC_REF(exit_frenzy_mode)), 1 SCENES)
 
 /mob/living/proc/exit_frenzy_mode()
+	if(HAS_TRAIT(src, TRAIT_PERMENANT_FRENZY))
+		return
 	if(!HAS_TRAIT(src, TRAIT_IN_FRENZY))
 		return
 	log_message("exited frenzy.", LOG_ATTACK, color="red")

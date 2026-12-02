@@ -5,21 +5,11 @@
 	ai_traits = parent_type::ai_traits | RUN_WHILE_UNWATCHED
 
 	behavior_tree_json = "modular_darkpack/modules/human_npcs/code/ai/npc.bt.json"
-	/*
-	planning_subtrees = list(
-		/datum/ai_planning_subtree/escape_captivity, // Resist out of cuffs or whatnot first.
-		/datum/ai_planning_subtree/find_nearest_thing_which_attacked_me_to_flee, // Then handle combat.
-		/datum/ai_planning_subtree/call_reinforcements,
-		/datum/ai_planning_subtree/flee_target, // End handling combat.
-		/datum/ai_planning_subtree/look_for_walk_target // Random walking behavior.
-	)
-	*/
 	blackboard = list(
 		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_TARGET_MINIMUM_STAT = SOFT_CRIT,
 		BB_FLEE_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
-		BB_REINFORCEMENTS_SAY = "HELP!!!",
-		BB_MONKEY_BLACKLISTITEMS = list(),
+		BB_ITEMS_BLACKLISTED = list(),
 	)
 
 	COOLDOWN_DECLARE(car_dodge)
@@ -102,7 +92,6 @@
 		return
 
 	change_npc_reputation(living_mob, -25)
-	// add_blackboard_key_assoc(BB_MONKEY_ENEMIES, living_mob, MONKEY_HATRED_AMOUNT)
 
 #warn move to setting bb key and reacting with behavoir node
 /datum/ai_controller/npc/proc/react_annoyed(mob/living/annoyer)
@@ -141,18 +130,15 @@
 	SIGNAL_HANDLER
 	if(get_npc_reputation(user) >= 100)
 		return
-	// chance of monkey retaliation
-	if(prob(MONKEY_SYRINGE_RETALIATION_PROB))
+	if(prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 1.5))
 		retaliate(user)
 	else
 		react_annoyed(user)
 
 /datum/ai_controller/npc/proc/on_attempt_cuff(datum/source, mob/user)
 	SIGNAL_HANDLER
-
 	if(get_npc_reputation(user) >= 100)
 		return
-	// chance of monkey retaliation
 	if(prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 1.5))
 		retaliate(user)
 	else
@@ -227,5 +213,4 @@
 /datum/ai_controller/npc/proc/car_near_impact(atom/source, atom/car)
 	SIGNAL_HANDLER
 
-	#warn write behavoir to react
-	set_blackboard_key(BB_INCOMING_CAR, car)
+	set_blackboard_key(BB_INCOMING_CAR, car) // Causes them to dodge via a behavoir node. Could maybe swap to a direct planning but i forgot the proc.

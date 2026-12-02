@@ -14,8 +14,7 @@
 		BB_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_TARGET_MINIMUM_STAT = SOFT_CRIT,
 		BB_FLEE_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
-		BB_REINFORCEMENTS_EMOTE = "presses their radio's emergency button.",
-		BB_MONKEY_BLACKLISTITEMS = list(),
+		BB_ITEMS_BLACKLISTED = list(),
 	)
 
 /datum/ai_controller/npc/stand_still/New(atom/new_pawn)

@@ -52,7 +52,7 @@
 						"decorator": "/datum/bt_node/decorator/bb_key_set",
 						"vars": {
 							"observer_abort": "BT_ABORT_BOTH",
-							"key": "BB_MONKEY_PICKUPTARGET"
+							"key": "BB_ITEM_PICKUP_TARGET"
 						},
 						"child": {
 							"type": "sequence",
@@ -61,7 +61,7 @@
 									"type": "leaf",
 									"behavior": "/datum/bt_node/ai_behavior/move_to_target",
 									"vars": {
-										"target_key": "BB_MONKEY_PICKUPTARGET",
+										"target_key": "BB_ITEM_PICKUP_TARGET",
 										"required_dist": 1,
 										"finish_on_arrival": true,
 										"movement_type": "/datum/ai_movement/jps"
@@ -74,7 +74,7 @@
 											"type": "leaf",
 											"behavior": "/datum/bt_node/ai_behavior/human_equip/ground_or_self",
 											"vars": {
-												"target_key": "BB_MONKEY_PICKUPTARGET"
+												"target_key": "BB_ITEM_PICKUP_TARGET"
 											}
 										}
 									]
@@ -174,7 +174,7 @@
 				"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon",
 				"vars": {
 					"time_between_perform": 0,
-					"target_key": "BB_MONKEY_PICKUPTARGET",
+					"target_key": "BB_ITEM_PICKUP_TARGET",
 					"vision_range": 5
 				}
 			}

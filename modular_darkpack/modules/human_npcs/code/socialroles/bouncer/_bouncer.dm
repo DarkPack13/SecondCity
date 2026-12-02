@@ -125,4 +125,3 @@
 		"We were having a peaceful night, till you showed up.",
 		"This is gonna hurt me more than it hurts you."
 	)
-\

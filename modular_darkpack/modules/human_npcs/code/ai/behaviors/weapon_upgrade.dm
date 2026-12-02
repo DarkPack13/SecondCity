@@ -27,10 +27,10 @@
 		return FALSE
 	var/obj/item/candidate = target
 	/*
-	if(HAS_TRAIT(candidate, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_MONKEY_BLACKLISTITEMS][candidate])
+	if(HAS_TRAIT(candidate, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_ITEMS_BLACKLISTED][candidate])
 		return FALSE
 	*/
-	if(controller.blackboard[BB_MONKEY_BLACKLISTITEMS][candidate])
+	if(controller.blackboard[BB_ITEMS_BLACKLISTED][candidate])
 		return FALSE
 
 	if(isgun(candidate) && (living_mob.st_get_stat(STAT_FIREARMS) > 0))
@@ -46,7 +46,7 @@
 	return TRUE
 
 
-/// Scans nearby items and mobs for a better weapon and sets BB_MONKEY_PICKUPTARGET
+/// Scans nearby items and mobs for a better weapon and sets BB_ITEM_PICKUP_TARGET
 /datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon
 	target_source = /datum/target_source/human_weapon_upgrade
 	targeting_strategy = /datum/targeting_strategy/human_weapon_upgrade
@@ -54,7 +54,7 @@
 /datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon/can_search(datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
 	if(!living_pawn.is_holding_items())
-		controller.set_blackboard_key(BB_MONKEY_BEST_FORCE_FOUND, 0)
+		controller.set_blackboard_key(BB_BEST_WEAPON_STATS, 0)
 	if((living_pawn.st_get_stat(STAT_FIREARMS) > 0) && living_pawn.is_holding_item_of_type(/obj/item/gun))
 		return FALSE // already have a gun
 	return ..()
@@ -71,10 +71,10 @@
 	var/top_force = 0
 	for(var/obj/item/held as anything in living_pawn.get_held_items())
 		/*
-		if(HAS_TRAIT(held, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_MONKEY_BLACKLISTITEMS][held])
+		if(HAS_TRAIT(held, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_ITEMS_BLACKLISTED][held])
 			continue
 		*/
-		if(controller.blackboard[BB_MONKEY_BLACKLISTITEMS][held])
+		if(controller.blackboard[BB_ITEMS_BLACKLISTED][held])
 			continue
 		top_force = max(top_force, held.rough_combat_value(living_pawn))
 

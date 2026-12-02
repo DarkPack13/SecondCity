@@ -1,6 +1,7 @@
 /mob/living/carbon/human/npc/sabbat
+	faction = list(FACTION_SABBAT)
 	supernatural_knower = TRUE
-	
+
 	var/list/possible_clan = list(
 		/datum/subsplat/vampire_clan/toreador,
 		/datum/subsplat/vampire_clan/brujah,
@@ -14,13 +15,20 @@
 	make_kindred(generation = 12)
 	set_clan(pick(possible_clan))
 
-	SSpoints_of_interest.make_point_of_interest(src)
-
 /mob/living/carbon/human/npc/sabbat/get_socialrole_type()
 	return pick(/datum/socialrole/usualmale, /datum/socialrole/usualfemale)
 
+
 /mob/living/carbon/human/npc/sabbat/shovelhead
 	name = "Shovelhead"
+	ai_controller = /datum/ai_controller/npc/shovelhead
+
+/mob/living/carbon/human/npc/sabbat/shovelhead/Initialize(mapload)
+	. = ..()
+	SSpoints_of_interest.make_point_of_interest(src)
+	/// Raaaagh
+	ADD_TRAIT(src, TRAIT_PERMENANT_FRENZY, INNATE_TRAIT)
+	enter_frenzy_mode(source = "Shovelhead")
 
 /mob/living/carbon/human/npc/sabbat/shovelhead/toreador
 	possible_clan = list(/datum/subsplat/vampire_clan/toreador)

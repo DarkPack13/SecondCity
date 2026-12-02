@@ -36,18 +36,18 @@
 		/obj/item/storage/backpack/satchel,
 		/obj/item/storage/backpack/satchel/leather
 	)
-	var/list/shoes = list()
-	var/list/uniforms = list()
-	var/list/belts = list()
-	var/list/suits = list()
-	var/list/hats = list()
-	var/list/gloves = list()
-	var/list/masks = list()
-	var/list/neck = list()
-	var/list/ears = list()
-	var/list/glasses = list()
-	var/list/inhand_items = list()
-	var/list/pockets = list()
+	var/list/shoes
+	var/list/uniforms
+	var/list/belts
+	var/list/suits
+	var/list/hats
+	var/list/gloves
+	var/list/masks
+	var/list/neck
+	var/list/ears
+	var/list/glasses
+	var/list/inhand_items
+	var/list/pockets
 
 	//For workers and police
 	var/obj/item/card/id/id_type
@@ -255,18 +255,18 @@
 
 	if (check_holidays(FESTIVE_SEASON))
 		if (!length(O.suit))
-			O.suit = list(
+			O.suit = pick(list(
 				/obj/item/clothing/suit/vampire/coat/winter,
 				/obj/item/clothing/suit/vampire/coat/winter/alt
-			)
+			))
 		if (!length(O.neck) && prob(50))
-			O.neck = list(
+			O.neck = pick(list(
 				/obj/item/clothing/neck/vampire/scarf/red,
 				/obj/item/clothing/neck/vampire/scarf,
 				/obj/item/clothing/neck/vampire/scarf/blue,
 				/obj/item/clothing/neck/vampire/scarf/green,
 				/obj/item/clothing/neck/vampire/scarf/white
-			)
+			))
 
 	if(socialrole.id_type)
 		O.id = socialrole.id_type
@@ -293,7 +293,7 @@
 	if(!src.put_in_hands(my_weapon))
 		my_weapon.equip_to_best_slot(src)
 
-	ai_controller.add_blackboard_key_lazylist(BB_HUMAN_OWNED_WEAPONS, my_weapon)
+	ai_controller.add_blackboard_key_lazylist(BB_ITEMS_OWNED, my_weapon)
 
 	var/obj/item/gun/ballistic/firearm = astype(my_weapon)
 	if(firearm)

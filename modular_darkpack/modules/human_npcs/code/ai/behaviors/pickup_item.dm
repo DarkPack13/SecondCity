@@ -7,9 +7,8 @@
 /datum/bt_node/ai_behavior/human_equip/finish_action(datum/ai_controller/controller, success)
 	. = ..()
 	if(!success) // Don't try to pick this item up again
-		controller.set_blackboard_key_assoc(BB_MONKEY_BLACKLISTITEMS, controller.blackboard[target_key], TRUE)
-	controller.clear_blackboard_key(BB_MONKEY_PICKUPTARGET)
-	// controller.clear_blackboard_key(BB_MONKEY_PICKUP_IS_PICKPOCKET)
+		controller.set_blackboard_key_assoc(BB_ITEMS_BLACKLISTED, controller.blackboard[target_key], TRUE)
+	controller.clear_blackboard_key(BB_ITEM_PICKUP_TARGET)
 
 /// Equip a weapon off the ground
 /datum/bt_node/ai_behavior/human_equip/ground_or_self
@@ -36,55 +35,11 @@
 		return
 	finish_async(result ? AI_BEHAVIOR_SUCCEEDED : AI_BEHAVIOR_FAILED)
 
-/*
-/// Pickpocket a weapon from a mob
-/datum/bt_node/ai_behavior/human_equip/pickpocket
-
-/datum/bt_node/ai_behavior/human_equip/pickpocket/setup(datum/ai_controller/controller)
-	var/obj/item/target = controller.blackboard[target_key]
-	return !QDELETED(target)
-
-/datum/bt_node/ai_behavior/human_equip/pickpocket/perform(seconds_per_tick, datum/ai_controller/controller)
-	if(controller.blackboard[BB_MONKEY_PICKPOCKETING]) // mid-snatch; wait
-		return AI_BEHAVIOR_DELAY
-	INVOKE_ASYNC(src, PROC_REF(attempt_pickpocket), controller)
-	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
-
-/datum/bt_node/ai_behavior/human_equip/pickpocket/proc/attempt_pickpocket(datum/ai_controller/controller)
-	var/obj/item/target = controller.blackboard[BB_MONKEY_PICKUPTARGET]
-	var/mob/living/victim = target?.loc
-	var/mob/living/living_pawn = controller.pawn
-
-	if(!istype(victim))
-		finish_action(controller, FALSE)
-		return
-
-	victim.visible_message(span_warning("[living_pawn] starts trying to take [target] from [victim]!"), span_danger("[living_pawn] tries to take [target]!"))
-	controller.set_blackboard_key(BB_MONKEY_PICKPOCKETING, TRUE)
-
-	var/success = FALSE
-
-	if(do_after(living_pawn, MONKEY_ITEM_SNATCH_DELAY, victim) && !QDELETED(target) && victim.IsReachableBy(living_pawn) && victim.is_holding(target))
-		if(!victim.temporarilyRemoveItemFromInventory(target))
-			victim.visible_message(span_danger("[living_pawn] tried to snatch [target] from [victim], but failed!"), span_userdanger("[living_pawn] tried to grab your [target.name]!"))
-		else
-			victim.visible_message(span_danger("[living_pawn] snatches [target] from [victim]."), span_userdanger("[living_pawn] snatched [target]!"))
-			success = TRUE
-			if(!equip_item(controller))
-				target.forceMove(living_pawn.drop_location())
-
-	finish_action(controller, success)
-
-/datum/bt_node/ai_behavior/human_equip/pickpocket/finish_action(datum/ai_controller/controller, success)
-	. = ..()
-	controller.set_blackboard_key(BB_MONKEY_PICKPOCKETING, FALSE)
-*/
-
 /// Shared item equip proc
 /datum/bt_node/ai_behavior/human_equip/proc/equip_item(datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
-	var/obj/item/target = controller.blackboard[BB_MONKEY_PICKUPTARGET]
-	var/best_force = controller.blackboard[BB_MONKEY_BEST_FORCE_FOUND]
+	var/obj/item/target = controller.blackboard[BB_ITEM_PICKUP_TARGET]
+	var/best_force = controller.blackboard[BB_BEST_WEAPON_STATS]
 
 	if(!isturf(living_pawn.loc))
 		return FALSE
@@ -97,7 +52,7 @@
 	if(our_force > best_force) // better weapon
 		living_pawn.drop_all_held_items()
 		living_pawn.put_in_hands(target)
-		controller.set_blackboard_key(BB_MONKEY_BEST_FORCE_FOUND, our_force)
+		controller.set_blackboard_key(BB_BEST_WEAPON_STATS, our_force)
 		return TRUE
 
 	if(living_pawn.put_in_hands(target))

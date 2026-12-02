@@ -1,0 +1,1 @@
+#define NPC_ATTACK_DISARM_PROB 10
