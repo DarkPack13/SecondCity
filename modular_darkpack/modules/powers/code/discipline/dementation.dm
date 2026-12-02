@@ -730,7 +730,7 @@ Methuselah.”
 						else if (target.has_status_effect(/datum/status_effect/dread_gaze))
 							message = "[target] has had an unnatural terror instilled deep within [target.p_them()]."
 					if (OPTION_IS_DOMINATED)
-						if (target.possessed == TRUE)
+						if (target.possessed)
 							message = "This individual is merely a puppet of flesh; their ego sealed away within by another."
 						else if (target.conditioner)
 							message = "A mind shattered into pieces then re-assembled to suit another; The agency of this poor thing is completely dominated by another"
