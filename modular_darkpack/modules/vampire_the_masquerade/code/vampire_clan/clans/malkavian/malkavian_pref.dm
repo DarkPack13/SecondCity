@@ -28,7 +28,7 @@ GLOBAL_LIST_INIT(malkavian_stages, list(
 	main_feature_name = "Malkavian Development"
 	can_randomize = FALSE
 	ttrpg_sources = list(
-		/datum/source_book/vtm20 = 137
+		/datum/source_book/vtm20/lotc = 137
 	)
 
 /datum/preference/choiced/malkavian_development/create_default_value()
