@@ -66,7 +66,7 @@ GLOBAL_LIST_INIT(malkavian_stages, list(
 	to_chat(user, span_notice("Stages of Malkavian Development are the varying stages of insanity that Malkavians go though. While the majority of Malkavians will stop at Maniac, \
 		those who proceed onto the later stages end up being the leaders of the Clan, unrelated to Primogen positions."))
 
-	to_chat(user, span_notice("<br>GLOB.malkavian_stages[value]"))
+	to_chat(user, span_notice("<br>[GLOB.malkavian_stages[value]]"))
 
 #undef STAGE_FOOL
 #undef STAGE_MADMAN
