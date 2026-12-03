@@ -69,6 +69,9 @@
 	cooldown_time = 1 TURNS
 
 	var/datum/storyteller_roll/gift/uncanny_tracking/roll_datum
+	// world.time of each successful / failed track respectively, keyed by tracker and target. Static so it doesn't get cleared.
+	var/static/list/tracked_time = list()
+	var/static/list/failed_time = list()
 
 /datum/action/cooldown/uncanny_tracking/Activate(atom/target)
 	var/mob/living/living_owner = astype(owner)
@@ -79,16 +82,24 @@
 	if(!istype(living_target))
 		return
 
+	var/track_key = "[REF(living_owner)]-[REF(living_target)]"
+
+	if(failed_time[track_key] && world.time < failed_time[track_key] + 1 SCENES)
+		to_chat(living_owner, span_warning("You have lost [living_target]'s scent..."))
+		return
+
 	. = ..()
 
 	living_owner.emote("sniff")
 
-	if(!roll_datum)
-		roll_datum = new()
-	var/roll_result = roll_datum.st_roll(living_owner, bonus_added = PRIMAL_URGE_PLACEHOLDER)
-
-	if(roll_result != ROLL_SUCCESS)
-		return
+	if(!tracked_time[track_key] || world.time >= tracked_time[track_key] + 1 SCENES)
+		if(!roll_datum)
+			roll_datum = new()
+		var/roll_result = roll_datum.st_roll(living_owner, bonus_added = PRIMAL_URGE_PLACEHOLDER)
+		if(roll_result != ROLL_SUCCESS)
+			failed_time[track_key] = world.time
+			return
+		tracked_time[track_key] = world.time
 
 	living_owner.create_navigation_line(living_target)
 
