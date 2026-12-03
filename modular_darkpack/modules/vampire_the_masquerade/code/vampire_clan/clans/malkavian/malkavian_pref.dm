@@ -46,8 +46,7 @@ GLOBAL_LIST_INIT(malkavian_stages, list(
 	if(!istype(malkavian_clan))
 		return FALSE
 
-	malkavian_clan.development_stage = value
-	if((malkavian_clan.development_stage == STAGE_LUNATIC) || (malkavian_clan.development_stage == STAGE_FOOL_AGAIN))
+	if((value == STAGE_LUNATIC) || (value == STAGE_FOOL_AGAIN))
 		var/datum/action/cooldown/malk_hivemind/hivemind = new(target)
 		hivemind.Grant(target)
 
