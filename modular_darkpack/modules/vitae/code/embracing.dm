@@ -6,7 +6,7 @@
 		to_chat(chat_message_receiver, span_notice("[childe.name] doesn't respond to the Vitae."))
 		return
 	// If they've been dead for more than 5 minutes, then nothing happens.
-	if(!((childe.timeofdeath + 5 MINUTES) > world.time))
+	if((childe.timeofdeath + 5 MINUTES) < world.time)
 		to_chat(chat_message_receiver, span_notice("[childe] is totally <b>DEAD</b>!"))
 		return FALSE
 
@@ -50,11 +50,12 @@
 
 	addtimer(CALLBACK(childe, PROC_REF(prompt_permanent_embrace)), 1 SECONDS)
 
-/datum/storyteller_roll/abomintation_attempt
-	abstract_type = /datum/storyteller_roll/abomintation_attempt
+/datum/storyteller_roll/abomination_attempt
+	abstract_type = /datum/storyteller_roll/abomination_attempt
 	bumper_text = "abomination attempt"
 	roll_output_type = ROLL_FLAG_ROLLER|ROLL_FLAG_TARGET
 	difficulty = 6
+	//No aplicable stats, because gnosis is not a stat in code.
 
 /mob/living/carbon/human/proc/attempt_abomination_embrace(mob/living/carbon/human/childe, second_party_embrace)
 	if(!childe.can_be_embraced)
@@ -64,7 +65,7 @@
 		to_chat(src, span_notice("[childe] is totally <b>DEAD</b>!"))
 		return FALSE
 	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(childe) //here be Abominations
-	var/datum/storyteller_roll/roll_datum = new()
+	var/datum/storyteller_roll/abomination_attempt/roll_datum = new()
 	var/roll_result = roll_datum.st_roll(src, childe, shifter_splat.gnosis)
 	switch(roll_result)
 		if(ROLL_BOTCH)

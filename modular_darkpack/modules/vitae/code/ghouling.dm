@@ -14,7 +14,7 @@
 
 /mob/living/carbon/human/proc/attempt_fera_ghoul(mob/living/carbon/human/owner, reac_volume)
 	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(src) //here be Abominations
-	var/datum/storyteller_roll/roll_datum = new()
+	var/datum/storyteller_roll/abomination_attempt/roll_datum = new()
 	var/roll_result = roll_datum.st_roll(owner, src, shifter_splat.gnosis)
 	switch(roll_result)
 		if(ROLL_BOTCH)
