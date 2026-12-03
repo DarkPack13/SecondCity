@@ -501,6 +501,9 @@
 	if(LAZYLEN(mob_parent.quirks))
 		msg += span_notice("You have these quirks: [mob_parent.get_quirk_string(FALSE, CAT_QUIRK_ALL)].")
 
+	//Darkpack edit - Let people know of the emotion feature.
+	msg += span_notice("<br/>You can also [EXAMINE_HINT("right-click")] to change your current emotion.")
+
 	to_chat(user, boxed_message(msg))
 
 /// Updates the mob's moodies, if the area provides a mood bonus

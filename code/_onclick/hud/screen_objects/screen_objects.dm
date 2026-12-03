@@ -1058,13 +1058,6 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen) // I hate this place
 	screen_loc = ui_mood
 	mouse_over_pointer = MOUSE_HAND_POINTER
 
-/atom/movable/screen/mood/Click(location, control, params)
-	var/list/modifiers = params2list(params)
-	if(LAZYACCESS(modifiers, RIGHT_CLICK))
-		if(hud.mymob?.change_emotions())
-			return
-	return ..()
-
 /atom/movable/screen/splash
 	icon = 'icons/blanks/blank_title.png'
 	icon_state = ""
