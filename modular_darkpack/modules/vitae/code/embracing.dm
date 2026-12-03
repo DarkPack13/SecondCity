@@ -45,7 +45,7 @@
 			else if(stat_morality_childe.morality_path.alignment == MORALITY_ENLIGHTENMENT) // just in case, but should be unreachable rn.
 				stat_morality_childe.set_score(clamp(stat_conviction.get_score(include_bonus = TRUE) + stat_instinct.get_score(include_bonus = TRUE), 0, 10))
 
-	if(get_shifter_splat(childe))	//There are no persistent abominations. Because 1: I dunno how to code that, and 2: It'd probably be completely unbalanced.
+	if(get_shifter_splat(childe))	//DARKPACK TODO: Multisplat Selection / Persistent Abominations
 		return
 
 	addtimer(CALLBACK(childe, PROC_REF(prompt_permanent_embrace)), 1 SECONDS)
@@ -60,7 +60,7 @@
 	if(!childe.can_be_embraced)
 		to_chat(src, span_notice("[childe.name] does not respond to your Vitae..."))
 		return
-	if(!((childe.timeofdeath + 7.5 MINUTES) > world.time))	//Takes longer for fera bodies to go cold because they big and whatnot.
+	if((childe.timeofdeath + 7.5 MINUTES) < world.time)	//Takes longer for fera bodies to go cold because they big and whatnot.
 		to_chat(src, span_notice("[childe] is totally <b>DEAD</b>!"))
 		return FALSE
 	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(childe) //here be Abominations
