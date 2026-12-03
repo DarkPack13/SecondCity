@@ -2,8 +2,8 @@
 	name = "Space Bat"
 	desc = "A rare breed of bat which roosts in spaceships, probably not vampiric."
 	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
-	icon_state = "bat_ground"
-	icon_living = "bat_ground"
+	icon_state = "bat_ground" // DARKPACK EDIT ADD - Icon Name Change
+	icon_living = "bat_ground" // DARKPACK EDIT ADD - Icon Name Change
 	icon_dead = "bat_dead"
 	icon_gib = "bat_dead"
 
@@ -36,9 +36,13 @@
 
 /mob/living/basic/bat/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/simple_flying)
+	//AddElement(/datum/element/simple_flying)
 	AddElement(/datum/element/ai_retaliate)
-	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION, TRAIT_MOVE_FLYING), INNATE_TRAIT) // DARKPACK EDIT ADD - TRAIT_MOVE_FLYING
+	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
+	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT) // DARKPACK EDIT ADD - Flying
+	//____register_verb_argupdate_icon(UPDATE_ICON)
+	icon_state = "bat" // DARKPACK EDIT ADD - Flying
+	GRANT_ACTION(/datum/action/innate/togglecorvidflight) // DARKPACK EDIT ADD - Flying
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -71,19 +75,15 @@
 	var/mob/living/basic/bat/bat = owner
 	if(!istype(bat))
 		return
-	// Consider giving them instant do after for moving up and down z levels but require time to get into the air
-	// if(!do_after(src, 0.5 SECONDS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
-	// 	return
-	if (!(HAS_TRAIT(bat, TRAIT_MOVE_FLYING)))
-		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
-		bat.set_resting(FALSE, TRUE)
+	if (HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
+		to_chat(bat, span_notice("You settle gently back onto the ground..."))
 		// sadly, "is flying animal" does not give us flying traits when life() is called, only during VV or upon Init. We're doing this the hard way.
 		// the corax sprites already animate up-and-down bobbing, no need to float
-		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-		// we set this while we wait for the icons to update, otherwise there is latency
-	else
-		to_chat(bat, span_notice("You settle gently back onto the ground..."))
 		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-
-	bat.update_icon(UPDATE_ICON)
+		// we set this while we wait for the icons to update, otherwise there is latency
+		bat.icon_state = "bat_ground" // DARKPACK EDIT ADD - Flying
+	else
+		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
+		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+		bat.icon_state = "bat" // DARKPACK EDIT ADD - Flying
 // DARKPACK EDIT END

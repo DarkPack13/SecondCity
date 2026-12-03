@@ -24,6 +24,7 @@
 	maxHealth = 50
 	gold_core_spawnable = FRIENDLY_SPAWN
 	default_blood_volume = BLOOD_VOLUME_NORMAL
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT // DARKPACK EDIT ADD - Resting
 	ai_controller = /datum/ai_controller/basic_controller/sheep
 
 	/// Were we sacrificed by cultists?
@@ -97,11 +98,18 @@
 	ai_movement = /datum/ai_movement/basic_avoidance
 
 // DARKPACK EDIT START - Resting
-/mob/living/basic/rabbit/update_icon_state()
+
+/mob/living/basic/sheep/update_resting()
+	. = ..()
+	if(stat == DEAD)
+		return
+	update_appearance(UPDATE_ICON_STATE)
+
+/mob/living/basic/sheep/update_icon_state()
 	. = ..()
 	if(stat != DEAD)
 		if(resting)
-			icon_state = "[icon_living]_rest"
+			icon_state = "[icon_state]_rest"
 		else
-			icon_state = "[icon_living]"
+			icon_state = "[icon_state]"
 // DARKPACK EDIT END
