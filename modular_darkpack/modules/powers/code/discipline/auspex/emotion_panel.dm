@@ -1,5 +1,8 @@
 ///Shows a tgui window with memories
 GAME_VERB_DESC(/mob, emotion_panel, "Emotion Panel", "Change your character's emotions.", "IC")
+	change_emotions()
+
+/mob/proc/change_emotions()
 	if(HAS_TRAIT(src, TRAIT_FORCED_EMOTION))
 		to_chat(src, span_warning("You cannot change emotions right now."))
 		return FALSE
@@ -9,6 +12,7 @@ GAME_VERB_DESC(/mob, emotion_panel, "Emotion Panel", "Change your character's em
 	if(isnull(new_emotion))
 		return FALSE
 	set_emotion(new_emotion)
+	return TRUE
 
 /mob/proc/set_emotion(new_emotion)
 	if(current_emotion == new_emotion)
