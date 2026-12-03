@@ -68,6 +68,9 @@
 	interact_with_atmos = FALSE
 	passive_loss = FALSE
 
+/obj/effect/abstract/turf_fire/thermobarbic
+	hex_color = "#FA644B"
+
 /obj/effect/abstract/turf_fire/Initialize(mapload, power, fire_color)
 	. = ..()
 	var/turf/open/open_turf = loc
