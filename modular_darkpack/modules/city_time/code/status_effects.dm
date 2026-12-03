@@ -39,7 +39,7 @@
 /datum/status_effect/sunlight_burning/tick(seconds_per_tick)
 	. = ..()
 	if(SScity_time.daytime_started)
-		if(owner.visible_to_sky() && get_kindred_splat(owner) || get_corax_splat(owner) && get_kindred_splat(owner))
+		if((owner.visible_to_sky() || get_corax_splat(owner)) && get_kindred_splat(owner))
 			owner.apply_damage(1 TTRPG_DAMAGE, BURN)
 			if(HAS_TRAIT(owner, TRAIT_LIGHT_WEAKNESS))
 				owner.apply_damage(2 TTRPG_DAMAGE, BURN)
