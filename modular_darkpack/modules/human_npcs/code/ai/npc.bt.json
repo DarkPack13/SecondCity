@@ -96,10 +96,6 @@
 							"clear_key_on_arrival": true
 						}
 					}
-				},
-				{
-					"type": "leaf",
-					"behavior": "/datum/bt_node/ai_behavior/idle_random_walk"
 				}
 			]
 		},
