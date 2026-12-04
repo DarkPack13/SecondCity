@@ -4,6 +4,7 @@
 	"failure_policy": "BT_PARALLEL_FAILURE_CHILD_ONE",
 	"success_policy": "BT_PARALLEL_SUCCESS_CHILD_ONE",
 	"repeat_secondary": true,
+	"repeat_secondary_delay": "BASIC_MOB_FIND_TARGET_RATE",
 	"finish_on_primary": false,
 	"children": [
 		{
@@ -66,8 +67,22 @@
 				},
 				{
 					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/override_id_set",
+					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+						"override_id": "SUBPLAN_ID_JOB"
+					},
+					"child": {
+						"type": "subtree",
+						"subtype": "/datum/bt_node/subtree",
+						"override_id": "SUBPLAN_ID_JOB"
+					}
+				},
+				{
+					"type": "decorator",
 					"decorator": "/datum/bt_node/decorator/bb_key_set",
 					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
 						"key": "BB_CURRENT_HOME"
 					},
 					"child": {
@@ -87,14 +102,36 @@
 						"key": "BB_TRAVEL_DESTINATION"
 					},
 					"child": {
-						"type": "leaf",
-						"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/bb_key_at_least",
 						"vars": {
-							"target_key": "BB_TRAVEL_DESTINATION",
-							"required_dist": 0,
-							"movement_type": "/datum/ai_movement/jps",
-							"clear_key_on_arrival": true
+							"invert": false,
+							"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
+							"minimum": 30
+						},
+						"child": {
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+							"vars": {
+								"target_key": "BB_TRAVEL_DESTINATION",
+								"required_dist": 0,
+								"movement_type": "/datum/ai_movement/jps",
+								"clear_key_on_arrival": true
+							}
 						}
+					}
+				},
+				{
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+					"vars": {
+						"invert": false,
+						"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
+						"minimum": 10
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/idle_random_walk"
 					}
 				}
 			]
@@ -106,6 +143,11 @@
 			"repeat_secondary": false,
 			"finish_on_primary": false,
 			"children": [
+				{
+					"type": "subtree",
+					"subtype": "/datum/bt_node/subtree",
+					"override_id": "SUBPLAN_ID_JOB_PARALLEL_SEARCH"
+				},
 				{
 					"type": "decorator",
 					"decorator": "/datum/bt_node/decorator/bb_key_set",
@@ -122,45 +164,67 @@
 					}
 				},
 				{
-					"type": "leaf",
-					"behavior": "/datum/bt_node/ai_behavior/acquire_target/npc_flee_target"
-				},
-				{
-					"type": "decorator",
-					"decorator": "/datum/bt_node/decorator/bb_key_at_least",
-					"vars": {
-						"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
-						"minimum": 10
-					},
-					"child": {
-						"type": "selector",
-						"children": [
-							{
+					"type": "selector",
+					"children": [
+						{
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/acquire_target/npc_flee_target"
+						},
+						{
+							"type": "decorator",
+							"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+							"vars": {
+								"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+								"minimum": 10
+							},
+							"child": {
+								"type": "selector",
+								"children": [
+									{
+										"type": "leaf",
+										"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
+										"vars": {
+											"target_key": "BB_CURRENT_TARGET",
+											"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+										}
+									},
+									{
+										"type": "decorator",
+										"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+										"vars": {
+											"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+											"minimum": 100
+										},
+										"child": {
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
+											"vars": {
+												"target_key": "BB_CURRENT_TARGET",
+												"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
+											}
+										}
+									}
+								]
+							}
+						},
+						{
+							"type": "decorator",
+							"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+							"vars": {
+								"invert": true,
+								"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+								"minimum": 10
+							},
+							"child": {
 								"type": "leaf",
 								"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
 								"vars": {
-									"target_key": "BB_CURRENT_TARGET",
+									"target_key": "BB_CURRENT_FLEE_TARGET",
 									"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
 								}
-							},
-							{
-								"type": "decorator",
-								"decorator": "/datum/bt_node/decorator/bb_key_at_least",
-								"vars": {
-									"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
-									"minimum": 100
-								},
-								"child": {
-									"type": "leaf",
-									"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
-									"vars": {
-										"target_key": "BB_CURRENT_TARGET",
-										"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
-									}
-								}
 							}
-						]
-					}
+						}
+					]
 				}
 			]
 		}

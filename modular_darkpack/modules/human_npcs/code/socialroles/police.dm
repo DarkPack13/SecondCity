@@ -1,4 +1,6 @@
 /datum/socialrole/police
+	job_parallel_search_subplan = /datum/bt_node/subtree/npc_job_parralel_search_police
+	
 	min_age = 18
 	max_age = 45
 

@@ -2,6 +2,9 @@
 	return socialrole_type
 
 /datum/socialrole
+	var/datum/bt_node/job_subplan
+	var/datum/bt_node/job_parallel_search_subplan
+
 	//For randomizing
 	var/list/s_tones
 	var/min_age = 18
@@ -284,6 +287,10 @@
 
 	dna.update_dna_identity()
 
+	if(socialrole.job_subplan)
+		ai_controller?.set_behavior_tree_override(SUBPLAN_ID_JOB, socialrole.job_subplan)
+	if(socialrole.job_parallel_search_subplan)
+		ai_controller?.set_behavior_tree_override(SUBPLAN_ID_JOB_PARALLEL_SEARCH, socialrole.job_parallel_search_subplan)
 
 /mob/living/carbon/human/npc/proc/bind_weapon(obj/item/weapon_type,	extra_loaded_rounds = 6, extra_mags = 2)
 	if(!ispath(weapon_type))

@@ -1,5 +1,4 @@
 /mob/living/carbon/human/npc/bandit
-	ai_controller = /datum/ai_controller/npc/bandit
 	socialrole_type = /datum/socialrole/bandit
 
 /mob/living/carbon/human/npc/bandit/Initialize(mapload)
@@ -49,8 +48,43 @@
 		return .
 	return pick(/datum/socialrole/poormale, /datum/socialrole/poorfemale)
 
+
+/mob/living/carbon/human/npc/janitor
+	socialrole_type = /datum/socialrole/janitor
+
+/mob/living/carbon/human/npc/janitor/Initialize(mapload)
+	. = ..()
+
+	var/static/list/cleanable
+	if(!cleanable)
+		cleanable = typecacheof(list(
+			/obj/effect/decal/cleanable/ants,
+			/obj/effect/decal/cleanable/ash,
+			/obj/effect/decal/cleanable/confetti,
+			/obj/effect/decal/cleanable/dirt,
+			/obj/effect/decal/cleanable/fuel_pool,
+			/obj/effect/decal/cleanable/generic,
+			/obj/effect/decal/cleanable/glitter,
+			/obj/effect/decal/cleanable/greenglow,
+			/obj/effect/decal/cleanable/insectguts,
+			/obj/effect/decal/cleanable/molten_object,
+			/obj/effect/decal/cleanable/blood/oil,
+			/obj/effect/decal/cleanable/food,
+			/obj/effect/decal/cleanable/blood/gibs/robot_debris,
+			/obj/effect/decal/cleanable/shreds,
+			/obj/effect/decal/cleanable/glass,
+			/obj/effect/decal/cleanable/vomit,
+			/obj/effect/decal/cleanable/wrapping,
+			/obj/effect/decal/cleanable/blood,
+		))
+	ai_controller?.set_blackboard_key(BB_CLEANABLE_TARGETS, cleanable)
+
+	// My hands are bars of soap c:
+	AddComponent(/datum/component/cleaner, \
+		base_cleaning_duration = 2 SECONDS, \
+	)
+
 /mob/living/carbon/human/npc/police
-	ai_controller = /datum/ai_controller/npc/police
 	socialrole_type = /datum/socialrole/police
 
 /mob/living/carbon/human/npc/police/Initialize(mapload)

@@ -21,19 +21,36 @@
 
 /obj/structure/retail/Initialize(mapload)
 	. = ..()
-	if(owner_needed == TRUE)
-		my_owner = locate(/mob/living/carbon/human/npc) in range(2, src)
-		if(my_owner)
-			RegisterSignal(my_owner, COMSIG_QDELETING, PROC_REF(cleanup_owner))
-	build_inventory()
-
 	if(take_area_name)
 		name = get_area_name(src, TRUE)
+
+	build_inventory()
+
+	if(owner_needed)
+		return INITIALIZE_HINT_LATELOAD
+
+/obj/structure/retail/LateInitialize()
+	if(!owner_needed)
+		return
+	
+	var/mob/nearby_mob = locate(/mob/living/carbon/human/npc) in range(2, src)
+	if(nearby_mob)
+		bind_owner(nearby_mob)
 
 /obj/structure/retail/proc/cleanup_owner()
 	SIGNAL_HANDLER
 
 	my_owner = null
+
+/obj/structure/retail/proc/bind_owner(mob/new_owner)
+	if(my_owner)
+		return
+
+	my_owner = new_owner
+
+	RegisterSignal(my_owner, COMSIG_QDELETING, PROC_REF(cleanup_owner))
+
+	new_owner.ai_controller?.set_blackboard_key(BB_NPC_JOB_STATION, src)
 
 //whether or not the user can shop at this store.
 /obj/structure/retail/proc/can_shop(mob/user)

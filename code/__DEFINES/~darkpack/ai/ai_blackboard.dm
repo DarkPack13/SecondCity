@@ -1,10 +1,19 @@
+#define SUBPLAN_ID_JOB "job"
+#define SUBPLAN_ID_JOB_PARALLEL_SEARCH "job_parallel_search"
+
 #define BB_ABYSS_TENTACLE_MODE "BB_abyss_tentacle_mode"
 #define BB_ABYSS_TENTACLE_GRABBED "BB_abyss_tentacle_grabbed"
 
 #define BB_CURRENT_ANNOYER "BB_current_annoyer"
 #define BB_LAST_ANNOYED "BB_last_annoyed"
 #define BB_CURRENT_FLEE_TARGET "BB_current_flee_target"
-#define BB_HUMAN_STALE_BEACONS "BB_human_stale_beacons"
+#define BB_STALE_PATROL_BEACONS "BB_stale_patrol_beacons"
+
+#define BB_CURRENT_CLEAN_TARGET "BB_current_clean_target"
+#define BB_CLEANABLE_TARGETS "BB_cleanable_targets"
+
+/// Current marked object for NPC interaction.
+#define BB_NPC_JOB_STATION "BB_npc_job_station"
 
 /// Items we have ruled as not worth picking up.
 #define BB_ITEMS_BLACKLISTED "BB_items_blacklisted"

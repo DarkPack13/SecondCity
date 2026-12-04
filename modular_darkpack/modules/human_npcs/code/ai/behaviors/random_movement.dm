@@ -50,7 +50,7 @@
 /datum/bt_node/ai_behavior/find_npcbeacon
 	/// Blackboard key to store the found landmark.
 	var/target_key = BB_TRAVEL_DESTINATION
-	var/stale_target_key = BB_HUMAN_STALE_BEACONS
+	var/stale_target_key = BB_STALE_PATROL_BEACONS
 
 /datum/bt_node/ai_behavior/find_npcbeacon/perform(seconds_per_tick, datum/ai_controller/controller)
 	/*

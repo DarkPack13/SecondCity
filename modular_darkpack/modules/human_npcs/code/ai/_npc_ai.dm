@@ -87,7 +87,6 @@
 
 	change_npc_reputation(living_mob, -25)
 
-#warn move to setting bb key and reacting with behavoir node
 /datum/ai_controller/npc/proc/react_annoyed(mob/living/annoyer)
 	if(!able_to_run)
 		return

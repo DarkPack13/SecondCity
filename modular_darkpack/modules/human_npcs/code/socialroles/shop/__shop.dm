@@ -1,4 +1,6 @@
 /datum/socialrole/shop
+	job_subplan = /datum/bt_node/subtree/npc_job_cashier
+
 	min_age = 18
 	max_age = 45
 	preferred_gender = MALE

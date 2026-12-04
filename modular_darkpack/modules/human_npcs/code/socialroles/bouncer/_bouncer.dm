@@ -1,5 +1,8 @@
 /datum/socialrole/bouncer
 	abstract_type = /datum/socialrole/bouncer
+
+	job_subplan = /datum/bt_node/subtree/npc_job_bouncer
+
 	// is_criminal = TRUE
 
 	min_age = 18
