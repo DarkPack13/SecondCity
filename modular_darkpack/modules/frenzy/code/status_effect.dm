@@ -10,7 +10,7 @@
 	var/datum/weakref/frenzy_target_ref
 	var/datum/weakref/frenzy_overlay_ref
 	var/seconds_alone = 0
-	var/frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE)
+	var/frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE, TRAIT_HARDENED_SOLES)
 
 /datum/status_effect/frenzy/on_apply()
 	owner.apply_status_effect(/datum/status_effect/grouped/see_no_names, TRAIT_STATUS_EFFECT(id))
@@ -68,11 +68,11 @@
 
 /datum/status_effect/frenzy/vampire_hunger
 	id = "hunger frenzy"
-	frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE, TRAIT_PERMAFANGS, TRAIT_STRONG_GRABBER)
+	frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE, TRAIT_PERMAFANGS, TRAIT_STRONG_GRABBER, TRAIT_HARDENED_SOLES)
 
 /datum/status_effect/frenzy/flee	//Generic fleeing frenzy
 	id = "fleeing frenzy"
-	frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE, TRAIT_PACIFISM)
+	frenzy_traits = list(TRAIT_IN_FRENZY, TRAIT_NOSOFTCRIT, TRAIT_ANALGESIA, TRAIT_CANNOT_FOCUS, TRAIT_ILLITERATE, TRAIT_PACIFISM, TRAIT_HARDENED_SOLES)
 
 /atom/movable/screen/alert/status_effect/frenzy
 	name = "Frenzy"
