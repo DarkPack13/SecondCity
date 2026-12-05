@@ -95,7 +95,7 @@ export const RecordPrint = (props) => {
             //   innocent ? ' (Requires crimes)' : ''
             // }`}
             // DARKPACK EDIT REMOVAL END - CLETS
-            tooltip={`Prints a standard paper with the record on it.`} // CRIMSON EDIT ADD - CLETS
+            tooltip={`Prints a standard paper with the record on it.`} // DARKPACK EDIT ADD - CLETS
             tooltipPosition="bottom"
           >
             Rapsheet
