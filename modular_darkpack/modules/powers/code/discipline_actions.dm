@@ -35,6 +35,8 @@
 	. = ..()
 	var/datum/discipline_power/current_disc = discipline?.current_power
 	if(!current_disc)
+		button.maptext = ""
+		STOP_PROCESSING(SSfastprocess, src)
 		return
 
 	var/dur_time = current_disc.get_duration()
@@ -67,6 +69,7 @@
 	register_to_availability_signals()
 
 /datum/action/discipline/Destroy()
+	STOP_PROCESSING(SSfastprocess, src)
 	. = ..()
 	QDEL_NULL(discipline)
 
