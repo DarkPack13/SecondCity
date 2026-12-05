@@ -31,7 +31,7 @@
 		// all npcs are masquerade violators by default so flip it to true
 		toggle_masquerade_sensitivity(TRUE)
 
-	#warn put somewhere else..
+	// Why is this here.
 	var/datum/preference/preference = GLOB.preference_entries[/datum/preference/choiced/country_of_origin]
 	preference.apply_to_human(src, preference.create_informed_default_value())
 	if(country_of_origin == "United States")

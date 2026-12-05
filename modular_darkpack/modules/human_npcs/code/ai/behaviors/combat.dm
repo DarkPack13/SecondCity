@@ -113,7 +113,6 @@
 
 	return AI_BEHAVIOR_FAILED
 
-#warn could use a refactor
 /datum/bt_node/ai_behavior/human_ready_weapon/proc/handle_gun(obj/item/gun/ballistic/weapon, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
 	if(weapon.can_shoot())
@@ -123,6 +122,7 @@
 		if(try_reload(weapon, controller))
 			return TRUE
 	else
+		// This is not fullproof, I think.
 		weapon.rack(living_pawn)
 		if(!weapon.chambered)
 			weapon.chamber_round()
