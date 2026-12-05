@@ -7467,6 +7467,7 @@
 #include "modular_darkpack\modules\blood_drinking\code\kiss_status_effect\status_effect_kiss.dm"
 #include "modular_darkpack\modules\blood_drinking\code\movable_screens\blood_hud.dm"
 #include "modular_darkpack\modules\blood_drinking\code\movable_screens\drinkblood_hud.dm"
+#include "modular_darkpack\modules\blood_drinking\code\movable_screens\emotion.dm"
 #include "modular_darkpack\modules\blood_drinking\code\overfeeding\check_can_drink_dry.dm"
 #include "modular_darkpack\modules\blood_drinking\code\overfeeding\handle_drink_dry.dm"
 #include "modular_darkpack\modules\blood_drinking\code\overfeeding\handle_overfeeding.dm"
