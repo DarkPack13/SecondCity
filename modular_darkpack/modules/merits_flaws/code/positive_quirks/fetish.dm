@@ -3,7 +3,7 @@ GLOBAL_LIST_INIT(vampire_artifact_merit_choice, generate_merit_artifact_choices(
 
 /proc/generate_merit_artifact_choices(valid_type)
 	var/list/choices = list()
-	for(var/obj/item/occult_artifact/werewolf/fetish as anything in valid_subtypesof(valid_type))
+	for(var/obj/item/occult_artifact/fetish as anything in valid_subtypesof(valid_type))
 		if(fetish::rank != 1)
 			continue
 		choices[fetish::true_name] = fetish
@@ -24,9 +24,13 @@ GLOBAL_LIST_INIT(vampire_artifact_merit_choice, generate_merit_artifact_choices(
 
 	var/list/choices = artifact_choices()
 
-	var/fetish_type = choices[client_source?.prefs?.read_preference(linked_pref)] || default_artifact
-	if(isnull(fetish_type))
+	var/chosen = client_source?.prefs?.read_preference(linked_pref)
+
+	var/fetish_type
+	if(chosen == "Random")
 		fetish_type = choices[pick(choices)]
+	else
+		fetish_type = choices[chosen] || default_artifact || choices[pick(choices)]
 	var/obj/item/occult_artifact/new_heirloom = new fetish_type(get_turf(fetish_owner))
 
 	give_item_to_holder(
@@ -67,6 +71,10 @@ GLOBAL_LIST_INIT(vampire_artifact_merit_choice, generate_merit_artifact_choices(
 	desc = "You own a weak kindred artifact. You may have inherited this item, received it as a gift, it should have an important value to you."
 	value = 3
 	allowed_splats = list(SPLAT_KINDRED, SPLAT_GHOUL)
+	ttrpg_sources = list(/datum/source_book/homebrew = WE_MADE_IT_UP)
+
+	default_artifact = /obj/item/occult_artifact/vampire/weekapaug_thistle
+	linked_pref = /datum/preference/choiced/vampire_artifact_merit
 
 /datum/quirk/darkpack/item_quirk/occult_artifact/vampire/artifact_choices()
 	return GLOB.vampire_artifact_merit_choice
