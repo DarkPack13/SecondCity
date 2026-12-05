@@ -207,7 +207,7 @@
 
 	if(DOING_INTERACTION(owner, disc_interaction_key))
 		if(alert)
-			to_chat(owner, span_warning("Your busy!"))
+			to_chat(owner, span_warning("You're busy!"))
 		return FALSE
 
 	if(!check_discipline_flags(alert))
