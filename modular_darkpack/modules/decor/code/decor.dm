@@ -415,11 +415,8 @@
 
 /obj/cargotrain/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	for(var/mob/living/L in get_step(src, movement_dir))
-		if(isnpc(L))
-			if(starter)
-				if(ishuman(starter))
-					var/mob/living/carbon/human/H = starter
-					SEND_SIGNAL(H, COMSIG_PATH_HIT, -1, 0, FALSE)
+		if(isnpc(L) && starter)
+			SEND_SIGNAL(starter, COMSIG_PATH_HIT, -1, 0, FALSE)
 		L.gib()
 	. = ..()
 

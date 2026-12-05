@@ -95,24 +95,6 @@
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, rand(75, 100))
 
 
-#warn cleanup
-/mob/living/carbon/human/npc/police/Life()
-	. = ..()
-
-	if (IS_UNCONSCIOUS_OR_CRIT(src))
-		return
-	if (!prob(10))
-		return
-
-	INVOKE_ASYNC(src, PROC_REF(check_for_criminals))
-
-/mob/living/carbon/human/npc/police/proc/check_for_criminals()
-	for (var/mob/living/carbon/human/H in oviewers(4, src))
-		if (!H.warrant)
-			continue
-
-		ai_controller?.set_blackboard_key(BB_CURRENT_TARGET, H)
-
 /mob/living/carbon/human/npc/police/standing
 	ai_controller = /datum/ai_controller/npc/stand_still
 

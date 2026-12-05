@@ -4,16 +4,27 @@
 #define BB_ABYSS_TENTACLE_MODE "BB_abyss_tentacle_mode"
 #define BB_ABYSS_TENTACLE_GRABBED "BB_abyss_tentacle_grabbed"
 
+#define BB_IN_COMBAT "BB_in_combat"
+#define BB_COMBAT_LEAVE_COOLDOWN "BB_combat_leave_cooldown"
+
 #define BB_CURRENT_ANNOYER "BB_current_annoyer"
 #define BB_LAST_ANNOYED "BB_last_annoyed"
+#define BB_LAST_ATTACKER "BB_last_attacker"
 #define BB_CURRENT_FLEE_TARGET "BB_current_flee_target"
 #define BB_STALE_PATROL_BEACONS "BB_stale_patrol_beacons"
 
-#define BB_CURRENT_CLEAN_TARGET "BB_current_clean_target"
-#define BB_CLEANABLE_TARGETS "BB_cleanable_targets"
+#define BB_INCOMING_CAR "BB_coming_car"
+
+#define BB_WITNESSED_CRIME "BB_witnessed_crime"
 
 /// Current marked object for NPC interaction.
 #define BB_NPC_JOB_STATION "BB_npc_job_station"
+
+#define BB_CURRENT_CLEAN_TARGET "BB_current_clean_target"
+#define BB_CLEANABLE_TARGETS "BB_cleanable_targets"
+#define BB_BOUNCER_IS_GUARDING "BB_bouncer_is_guarding"
+#define BB_BOUNCER_LINKED_PERMS "BB_bouncer_linked_perms"
+#define BB_YEARN_FOR_HOME_COOLDOWN "BB_YEARN_FOR_HOME_COOLDOWN"
 
 /// Items we have ruled as not worth picking up.
 #define BB_ITEMS_BLACKLISTED "BB_items_blacklisted"
@@ -21,10 +32,6 @@
 #define BB_ITEMS_OWNED "BB_items_owned"
 #define BB_ITEM_PICKUP_TARGET "BB_item_pickup_target"
 #define BB_BEST_WEAPON_STATS "BB_best_weapon_stats"
-
-#define BB_INCOMING_CAR "BB_coming_car"
-
-#define BB_WITNESSED_CRIME "BB_witnessed_crime"
 
 #define BB_HUMAN_ATTRIBUTE_AGGRESSION "BB_human_attribute_aggression"
 #define BB_HUMAN_ATTRIBUTE_CONFIDENCE "BB_human_attribute_confidence"

@@ -1,12 +1,13 @@
 /obj/effect/vip_barrier
-	name = "Basic Check Point"
+	abstract_type = /obj/effect/vip_barrier
+	name = "basic check point"
 	desc = "Not a real checkpoint."
-	icon = 'modular_darkpack/modules/vip_areas/icons/barrier.dmi'
-	icon_state = "camarilla_blocking"
+	icon = 'modular_darkpack/modules/human_npcs/icons/barrier.dmi'
+	icon_state = "barrier"
 
 	anchored = TRUE
 
-	var/block_sound = "modular_darkpack/modules/deprecated/sounds/bouncer_blocked.ogg"
+	var/block_sound = 'modular_darkpack/modules/human_npcs/sounds/bouncer_blocked.ogg'
 
 	//Social bypass numbers
 	var/social_bypass_allowed = TRUE
@@ -30,7 +31,7 @@
 /obj/effect/vip_barrier/Initialize(mapload)
 	. = ..()
 
-	if(mapload && src.type == /obj/effect/vip_barrier)
+	if(mapload && src.type == abstract_type)
 		CRASH("VIP Barrier created using default type, please use a child of this type in mapping.")
 
 	if(!SSbouncer_barriers.vip_barrier_perms?[protected_zone_id])
@@ -42,7 +43,7 @@
 		linked_perm.add_barrier(src)
 		//spessman purity means I have to register a signal with myself, pain
 		RegisterSignal(src, COMSIG_BARRIER_NOTIFY_GUARD_BLOCKED, PROC_REF(playBlockSound))
-		update_icon()
+		update_appearance(UPDATE_ICON)
 	else if(mapload && SSbouncer_barriers.initialized)
 		CRASH("A VIP barrier was created for vip_barrier_perms that were not loaded!")
 
@@ -105,7 +106,6 @@
 	return TRUE
 
 /obj/effect/vip_barrier/proc/handle_social_bypass(mob/living/carbon/human/user, mob/bouncer, used_badge = FALSE, used_stat = STAT_EMPATHY)
-
 	if(user.get_face_name() == "Unknown")
 		to_chat(user, span_notice("They won't talk to someone they can't look in the eye."))
 		return
@@ -174,7 +174,7 @@
 
 /obj/effect/vip_barrier/proc/signal_update_icon()
 	SIGNAL_HANDLER
-	update_icon()
+	update_appearance(UPDATE_ICON)
 
 /obj/effect/vip_barrier/update_icon()
 	.=..()

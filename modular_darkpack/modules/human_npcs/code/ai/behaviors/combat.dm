@@ -203,7 +203,7 @@
 		if(!(held_item in controller.blackboard[owned_items_key]))
 			if(prob(controller.get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY)))
 				if(living_pawn.dropItemToGround(held_item)) // Not mine, i dont want it.
-					return AI_BEHAVIOR_SUCCEEDED
+					return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 				return AI_BEHAVIOR_FAILED
 			else
 				controller.add_blackboard_key_lazylist(owned_items_key, held_item) // MINE now.
@@ -211,9 +211,9 @@
 		var/datum/component/transforming/transforming = held_item.GetComponent(/datum/component/transforming)
 		if(transforming?.active)
 			transforming.set_inactive(held_item)
-			return AI_BEHAVIOR_SUCCEEDED
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 		if(held_item.equip_to_best_slot(living_pawn))
-			return AI_BEHAVIOR_SUCCEEDED
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 	return AI_BEHAVIOR_FAILED

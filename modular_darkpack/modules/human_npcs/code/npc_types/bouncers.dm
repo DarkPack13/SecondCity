@@ -12,6 +12,14 @@
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, rand(0, 50)) // Most of them are a bit of a sketchy hire
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)
 
+	if(SSbouncer_barriers.vip_barrier_perms?[protected_zone_id])
+		var/datum/vip_barrier_perm/linked_perm = SSbouncer_barriers.vip_barrier_perms[protected_zone_id]
+		linked_perm.add_bouncer(src)
+		ai_controller?.set_blackboard_key(BB_BOUNCER_LINKED_PERMS, linked_perm)
+
+/mob/living/carbon/human/npc/bouncer/Destroy()
+	. = ..()
+
 
 /mob/living/carbon/human/npc/bouncer/endron
 	socialrole_type = /datum/socialrole/bouncer/endron
@@ -21,19 +29,6 @@
 
 /mob/living/carbon/human/npc/bouncer/endron/exec
 	socialrole_type = /datum/socialrole/bouncer/endron/exec
-
-#warn updatepaths
-/mob/living/carbon/human/npc/bouncer/endron/endron_2
-	protected_zone_id = "endron_2"
-#warn updatepaths
-/mob/living/carbon/human/npc/bouncer/endron/endron_backdoor
-	protected_zone_id = "endron_backdoor"
-#warn updatepaths
-/mob/living/carbon/human/npc/bouncer/endron/endron_lab
-	protected_zone_id = "endron_lab"
-#warn updatepaths
-/mob/living/carbon/human/npc/bouncer/endron/endron_lab_2
-	protected_zone_id = "endron_lab_2"
 
 
 /mob/living/carbon/human/npc/bouncer/elysium

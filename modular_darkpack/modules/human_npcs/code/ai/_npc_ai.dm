@@ -39,6 +39,8 @@
 
 	RegisterSignal(new_pawn, COMSIG_CAR_NEAR_IMPACT, PROC_REF(car_near_impact))
 
+	RegisterSignal(new_pawn, COMSIG_LIVING_DEATH, PROC_REF(on_death))
+
 	return ..() //Run parent at end
 
 /datum/ai_controller/npc/UnpossessPawn(destroy)
@@ -52,6 +54,7 @@
 		COMSIG_LIVING_MOB_BUMPED,
 		COMSIG_CARBON_HELP_ACT,
 		COMSIG_CAR_NEAR_IMPACT,
+		COMSIG_LIVING_DEATH,
 	))
 
 	return ..() //Run parent at end
@@ -99,6 +102,7 @@
 	SIGNAL_HANDLER
 
 	if(attack_flags & ATTACKER_DAMAGING_ATTACK)
+		set_blackboard_key(BB_LAST_ATTACKER, attacker)
 		alert_crime_bystanders(CRIME_BATTERY, pawn, attacker)
 		if((get_npc_reputation(attacker) < 100) && prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 1.5))
 			retaliate(attacker)
@@ -161,12 +165,26 @@
 	SIGNAL_HANDLER
 	var/user_reputation = get_npc_reputation(user)
 	if(!isnull(user_reputation) && (user != source))
-		examine_list += span_notice("They think your [EXAMINE_HINT("[user_reputation]")]/100.")
+		var/opinion_string
+		switch(user_reputation)
+			if(-INFINITY to NPC_REPUTATION_LEVEL_TERRIBLE)
+				opinion_string = "horrible"
+			if(NPC_REPUTATION_LEVEL_TERRIBLE to NPC_REPUTATION_LEVEL_BAD-1)
+				opinion_string = "terrible"
+			if(NPC_REPUTATION_LEVEL_BAD to NPC_REPUTATION_LEVEL_NORMAL-1)
+				opinion_string = "bad"
+			if(NPC_REPUTATION_LEVEL_NORMAL to NPC_REPUTATION_LEVEL_GOOD-1)
+				opinion_string = "normal"
+			if(NPC_REPUTATION_LEVEL_GOOD to NPC_REPUTATION_LEVEL_GREAT-1)
+				opinion_string = "good"
+			if(NPC_REPUTATION_LEVEL_GREAT to INFINITY)
+				opinion_string = "great"
+		examine_list += span_notice("They think your [EXAMINE_HINT("[opinion_string]")].")
 
 
 /datum/ai_controller/proc/get_npc_attribute(target_key)
 	if(target_key in blackboard)
-		return blackboard[target_key]
+		return clamp(blackboard[target_key], 0, 100)
 	return 50 // Average.
 
 /datum/ai_controller/proc/get_npc_reputation(mob/living/target, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
@@ -204,6 +222,8 @@
 	else
 		. += NPC_STARTING_REPUTATION // Average. Because we have no other opinion yet.
 
+	. = clamp(., 0, 100)
+
 /datum/ai_controller/proc/change_npc_reputation(mob/living/target, reputation_change, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
 	if(target == pawn)
 		return // Thats me..
@@ -219,3 +239,30 @@
 	SIGNAL_HANDLER
 
 	set_blackboard_key(BB_INCOMING_CAR, car) // Causes them to dodge via a behavoir node. Could maybe swap to a direct planning but i forgot the proc.
+
+/datum/ai_controller/npc/proc/on_death(mob/living/target, gibbed)
+	SIGNAL_HANDLER
+
+	if(!blackboard_key_exists(BB_LAST_ATTACKER))
+		return
+
+	var/mob/living/last_attacker = blackboard[BB_LAST_ATTACKER]
+	if (!last_attacker || (get_dist(pawn, last_attacker) >= 10))
+		return
+
+	if(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) >= 75) // Im lowkey evil. Players and cops dont care if i bite it..
+		return
+
+	var/mob/living/carbon/human/last_attacker_human = astype(last_attacker)
+	if(last_attacker_human)
+		SEND_SIGNAL(last_attacker_human, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
+
+		last_attacker_human.killed_count += 1
+		if(!last_attacker_human.warrant && !last_attacker_human.ignores_warrant)
+			if(last_attacker_human.killed_count >= 5)
+				last_attacker_human.warrant = TRUE
+				SEND_SOUND(last_attacker_human, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
+				to_chat(last_attacker_human, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
+			else
+				SEND_SOUND(last_attacker_human, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
+				to_chat(last_attacker_human, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))

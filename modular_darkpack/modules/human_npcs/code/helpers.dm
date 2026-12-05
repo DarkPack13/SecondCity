@@ -2,7 +2,7 @@
 	for(var/mob/living/carbon/human/npc/police/P in oviewers(DEFAULT_SIGHT_DISTANCE, criminal))
 		P.ai_controller?.set_blackboard_key_assoc_lazylist(BB_BASIC_MOB_RETALIATE_LIST, criminal, world.time)
 
-#warn Idk i kinda hate this. this should prob extend beyond just humans. hrm.
+// This could definitly be done better.
 /proc/mass_forget_mob(target)
 	for(var/mob/living/carbon/human/npc/NPC in GLOB.human_npc_list)
 		NPC.ai_controller?.forget_target(target)

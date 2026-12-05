@@ -1,5 +1,5 @@
 /obj/effect/vip_barrier/giovanni
-	name = "Giovanni Checkpoint"
+	name = "Giovanni checkpoint"
 	desc = "This here's a family gathering, capice?"
 	protected_zone_id = "giovanni"
 	social_roll_difficulty = 7

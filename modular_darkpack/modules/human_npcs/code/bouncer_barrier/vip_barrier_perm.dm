@@ -18,8 +18,19 @@
 	name = protected_zone_id
 
 //registers bouncer with the perms
-/datum/vip_barrier_perm/proc/add_bouncer(target_bouncer)
+/datum/vip_barrier_perm/proc/add_bouncer(mob/living/carbon/human/target_bouncer)
 	linked_bouncers += target_bouncer
+	RegisterSignals(target_bouncer, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH), PROC_REF(remove_bouncer))
+
+/datum/vip_barrier_perm/proc/remove_bouncer(mob/living/carbon/human/target_bouncer)
+	SIGNAL_HANDLER
+
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_IS_GUARDING, FALSE)
+	linked_bouncers -= target_bouncer
+	UnregisterSignal(target_bouncer, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH))
+	if(!length(linked_bouncers))
+		for(var/obj/effect/vip_barrier/barrier in linked_barriers)
+			UnregisterSignal(barrier, list(COMSIG_BARRIER_NOTIFY_GUARD_BLOCKED, COMSIG_BARRIER_NOTIFY_GUARD_ENTRY))
 
 //registers barrier with the perms
 /datum/vip_barrier_perm/proc/add_barrier(target_barrier)
@@ -28,22 +39,11 @@
 	RegisterSignal(target_barrier, COMSIG_BARRIER_NOTIFY_GUARD_ENTRY, PROC_REF(notify_guard_entry))
 
 
-//handles bouncer death
-/datum/vip_barrier_perm/proc/process_dead_bouncer(mob/living/carbon/human/npc/bouncer/dead_bouncer)
-	dead_bouncer.is_guarding = FALSE
-	linked_bouncers -= dead_bouncer
-	if(!linked_bouncers)
-		for(var/obj/effect/vip_barrier/barrier in linked_barriers)
-			UnregisterSignal(barrier, COMSIG_BARRIER_NOTIFY_GUARD_BLOCKED)
-			UnregisterSignal(barrier, COMSIG_BARRIER_NOTIFY_GUARD_ENTRY)
-
-
-
 /datum/vip_barrier_perm/proc/check_barrier_guarded()
 	var/barrier_is_guarded = FALSE
 
-	for(var/mob/living/carbon/human/npc/bouncer/linked_bouncer in linked_bouncers)
-		if(!linked_bouncer.is_guarding)
+	for(var/mob/living/carbon/human/npc/linked_bouncer in linked_bouncers)
+		if(!linked_bouncer.ai_controller?.blackboard[BB_BOUNCER_IS_GUARDING])
 			continue
 		barrier_is_guarded = TRUE
 		break
@@ -64,8 +64,8 @@
 	SIGNAL_HANDLER
 	if(!linked_bouncers.len)
 		return
-	var/mob/living/carbon/human/npc/bouncer/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.entry_phrases), target_mob)
+	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
+	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.entry_phrases), target_mob)
 
 /datum/vip_barrier_perm/proc/notify_guard_blocked(datum/source, mob/target_mob)
 	SIGNAL_HANDLER
@@ -73,27 +73,23 @@
 		return
 	if(prob(80))
 		return
-	var/mob/living/carbon/human/npc/bouncer/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.denial_phrases), target_mob)
+	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
+	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.denial_phrases), target_mob)
 
 /datum/vip_barrier_perm/proc/notify_guard_police_denial(mob/target_mob)
 	if(!linked_bouncers.len)
 		return
-	var/mob/living/carbon/human/npc/bouncer/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.police_block_phrases), target_mob)
+	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
+	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.police_block_phrases), target_mob)
 
 /datum/vip_barrier_perm/proc/notify_guard_blocked_denial(mob/target_mob)
 	if(!linked_bouncers.len)
 		return
-	var/mob/living/carbon/human/npc/bouncer/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.block_phrases), target_mob)
+	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
+	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.block_phrases), target_mob)
 
 /datum/vip_barrier_perm/proc/notify_barrier_social_bypass(mob/user, mob/bouncer, used_badge, used_stat)
 	if(!length(linked_barriers) || !isliving(user))
 		return
 	var/obj/effect/vip_barrier/target_barrier = linked_barriers[1]
 	target_barrier.handle_social_bypass(user, bouncer, used_badge, used_stat)
-
-
-//=============================================================================
-

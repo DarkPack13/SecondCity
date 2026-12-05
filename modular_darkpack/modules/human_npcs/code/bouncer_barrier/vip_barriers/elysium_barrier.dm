@@ -1,5 +1,5 @@
 /obj/effect/vip_barrier/elysium
-	name = "Elysium Checkpoint"
+	name = "Elysium checkpoint"
 	desc = "The barrier between a moonlit night and a world of darkness."
 	protected_zone_id = "elysium"
 	social_roll_difficulty = 9

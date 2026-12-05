@@ -1,5 +1,5 @@
 /obj/effect/vip_barrier/stripclub
-	name = "VIP Area"
+	name = "\improper VIP area"
 	desc = "Marks the beginning of the city's neutral zone for nonhumans. Beyond, true freaks of the night may congregate safely."
 	protected_zone_id = "elysium_strip"
 	social_roll_difficulty = 9
