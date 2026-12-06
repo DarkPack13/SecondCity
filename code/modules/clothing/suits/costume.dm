@@ -627,15 +627,14 @@
 /obj/item/clothing/suit/costume/hawaiian
 	name = "hawaiian overshirt"
 	desc = "A cool shirt for chilling on the beach."
-	icon = 'modular_darkpack/modules/clothes/icons/clothing.dmi' // DARKPACK EDIT CHANGE - Icon
+	icon = 'icons/map_icons/clothing/suit/costume.dmi'
 	icon_state = "/obj/item/clothing/suit/costume/hawaiian"
 	post_init_icon_state = "hawaiian_shirt"
 	worn_icon = 'icons/map_icons/clothing/suit/costume.dmi'
-	//ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi') // DARKPACK EDIT ADD - Icon
 	inhand_icon_state = null
 	greyscale_config = /datum/greyscale_config/hawaiian_shirt
 	greyscale_config_worn = /datum/greyscale_config/hawaiian_shirt/worn
-	greyscale_config_onfloor = /datum/greyscale_config/hawaiian_shirt/onfloor // DARKPACK EDIT ADD - 'onfloor' Greyscale
+	greyscale_config_onfloor = /datum/greyscale_config/hawaiian_shirt/onfloor // DARKPACK EDIT ADD - ONFLOOR ICONS
 	greyscale_colors = "#313B82#CCCFF0"
 	flags_1 = IS_PLAYER_COLORABLE_1
 	species_exception = list(/datum/species/golem)
