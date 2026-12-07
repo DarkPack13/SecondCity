@@ -30,7 +30,9 @@
 	if(!kindred_owner)
 		return FALSE
 
-	if(CONFIG_GET(flag/humanity_sunlight_resistance) && HAS_TRAIT(kindred_owner, TRAIT_GOLCONDA))
+	//Humanity 10 Golconda vamps are immume to the light. atleast for the amount of time our day lasts.
+	//Helios hates corax abominations and burns them even if they have 10 humanity.
+	if(CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10) && !corax_owner && HAS_TRAIT(kindred_owner, TRAIT_GOLCONDA))
 		return FALSE
 
 	to_chat(owner, span_danger("THE SUN SEARS YOUR FLESH"))
