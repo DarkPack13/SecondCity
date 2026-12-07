@@ -33,6 +33,9 @@
 
 	//before going any further, roll either conscience or conviction to determine if we actually lose path/humanity
 	if(humanity_change < 0)
+		//Harder for someone in Golconda to rationalize intentional killing, you're supposed to use WP to prevent doing such actions. v20, p.300
+		if(HAS_TRAIT(owner, TRAIT_GOLCONDA))
+			difficulty++
 		var/stat_to_roll = is_enlightenment ? STAT_CONVICTION : STAT_CONSCIENCE
 		var/datum/storyteller_roll/degeneration_roll = new()
 		degeneration_roll.applicable_stats = list(stat_to_roll)
