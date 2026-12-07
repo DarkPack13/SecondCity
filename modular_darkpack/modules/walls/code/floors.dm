@@ -124,8 +124,6 @@
 
 /turf/open/floor/plating/roofwalk/cobblestones
 	name = "cobblestones"
-	icon_state =  "cobblestones"
-	base_icon_state = "cobblestones"
 
 //OTHER TURFS
 
