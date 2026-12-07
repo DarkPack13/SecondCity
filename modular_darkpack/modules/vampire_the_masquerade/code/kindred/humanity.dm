@@ -77,4 +77,4 @@
 			if (9)
 				to_chat(owner, span_warning("As you fall from your perfect [path], you feel the Beast [is_enlightenment ? "taking power over" : "reawakening in"] a dark corner of your soul."))
 
-	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change)
+	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change, new_humanity)
