@@ -93,7 +93,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 		"clan_names" = clan_names.Copy(),
 		"join_dates" = join_dates.Copy(),
 		"last_seen" = last_seen.Copy(),
-		"phone_numbers" = phone_numbers.Copy()
+		"phone_numbers" = phone_numbers.Copy(),
 	))
 	coterie_savefile.save()
 
@@ -292,7 +292,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 	coterie.join_dates[ckey] = server_timestamp("Month DD, YYYY", ic_time = TRUE)
 	coterie.last_seen[ckey] = server_timestamp("Month DD, YYYY", ic_time = TRUE)
 	coterie.phone_numbers[ckey] = client.prefs.persistent_phone_number
-	coterie.capture_portrait()
+	coterie.capture_portrait(src)
 	coterie.save_coterie()
 	client.prefs.coterie_key = coterie_key
 	client.prefs.save_character()
