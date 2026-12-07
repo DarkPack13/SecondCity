@@ -70,6 +70,13 @@
 						SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 						return
 
+			// Thirst Of Ages flaw.
+			if(HAS_TRAIT(src, TRAIT_THIRST_OF_AGES))
+				if(!bit_living.get_full_splat())
+					to_chat(src, span_warning("Their blood isn't potent enough!"))
+					SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
+					return
+
 			// Dulled Bite flaw, defanged kindred.
 			if(HAS_TRAIT(src, TRAIT_DULLFANGS))
 				var/has_open_wound = FALSE
@@ -81,6 +88,11 @@
 							break
 				if(has_open_wound)
 					playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/drinkblood1.ogg', 50, TRUE)
+					if(get_kindred_splat(src) && HAS_TRAIT(src, TRAIT_NEEDS_BLOOD))
+						trigger_kindred_frenzy(bit_living, 6, 0, "The taste of blood while hungry")
+					if(ishuman(bit_living))
+						var/mob/living/carbon/human/bit_human = bit_living
+						bit_human.add_bite_animation()
 					bit_living.visible_message(span_warning(span_bold("[src] bites down on [bit_living]'s open wound!")), span_warning(span_bold("[src] bites your open wound!")))
 					//No kiss here because you're not really biting into someone.
 					SEND_SIGNAL(src, COMSIG_MASQUERADE_VIOLATION)
@@ -89,13 +101,6 @@
 				to_chat(src, span_warning("Your fangs are too dull to pierce flesh!"))
 				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 				return
-
-			// Thirst Of Ages flaw.
-			if(HAS_TRAIT(src, TRAIT_THIRST_OF_AGES))
-				if(!bit_living.get_full_splat())
-					to_chat(src, span_warning("Their blood isn't potent enough!"))
-					SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
-					return
 
 			if(get_kindred_splat(src))
 				bit_living.emote("groan")
