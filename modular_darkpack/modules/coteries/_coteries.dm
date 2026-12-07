@@ -304,7 +304,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 
 	var/datum/coterie/coterie = get_coterie()
 	if(!coterie)
-		to_chat( span_warning("You are not in a coterie."))
+		to_chat(src, span_warning("You are not in a coterie."))
 		return
 	coterie.ui_interact(src)
 
