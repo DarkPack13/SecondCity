@@ -305,7 +305,7 @@ Methuselah.”
 	name = "Eyes of Chaos"
 	desc = "See the hidden patterns in the world and uncover people's true selves."
 	level = 3
-	check_flags = DISC_CHECK_CAPABLE | DISC_CHECK_SPEAK
+	check_flags = DISC_CHECK_CONSCIOUS | DISC_CHECK_CAPABLE
 	target_type = TARGET_HUMAN | TARGET_SELF
 	range = 7
 	multi_activate = TRUE
@@ -353,7 +353,8 @@ Methuselah.”
 	var/chosen_option = show_radial_menu(owner, target, choices, target, radius = 36, tooltips = TRUE)
 	if(!chosen_option)
 		return FALSE
-	if(!do_after(owner, 2 TURNS))
+	target.apply_status_effect(/datum/status_effect/question_emotion)
+	if(!do_after(owner, 2 TURNS, timed_action_flags = HIDE_INTERACTION))
 		return FALSE
 
 	// Add options to the master list if conditions are met. "Information" will draw from "available_options".
@@ -963,13 +964,19 @@ Methuselah.”
 #undef OPTION_STAKE_RESISTANCE
 #undef OPTION_FANGS
 
+/datum/storyteller_roll/eyes_of_chaos
+	difficulty = 7
+	roll_output_type = ROLL_FLAG_ROLLER
+	applicable_stats = list(STAT_PERCEPTION, STAT_OCCULT)
+	numerical = FALSE
+
 /datum/discipline_power/dementation/eyes_of_chaos/pre_activation_checks(mob/living/carbon/human/target)
 	if (target == owner)
 		return TRUE
 	if (HAS_TRAIT_FROM(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner)))
 		to_chat(owner, span_warning("[target]'s mind is still sealed off from you!"))
 		return FALSE
-	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)
+	var/mypower = SSroll.storyteller_roll_datum(owner, target, roll_datum = /datum/storyteller_roll/eyes_of_chaos)
 	switch (mypower)
 		if (ROLL_SUCCESS)
 			return TRUE
