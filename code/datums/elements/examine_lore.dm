@@ -7,13 +7,26 @@
 	var/lore_hint
 	/// Our lore. In order to match descriptions on items, this should be considered to be pre-italicized.
 	var/lore
+	// DARKPACK EDIT START - lore checks rolls
+	var/lore_extra
+	var/lore_extra_fail
+	var/list/lore_skills = list()
+	var/lore_diff = 5
+	var/list/won_rolls = list()
+	var/list/lost_rolls = list()
 
-/datum/element/examine_lore/Attach(datum/target, lore_hint, lore)
+/datum/element/examine_lore/Attach(datum/target, lore_hint, lore, lore_extra, lore_extra_fail, lore_skills, lore_diff)
+	// DARKPACK EDIT END
 	. = ..()
 
 	src.lore_hint = lore_hint || span_notice("You can [EXAMINE_HINT("look closer")] to learn a little more about [target].")
 	src.lore = lore
-
+	// DARKPACK EDIT START - lore checks rolls
+	src.lore_extra = lore_extra
+	src.lore_extra_fail = lore_extra_fail
+	src.lore_skills = lore_skills
+	src.lore_diff = lore_diff
+	// DARKPACK EDIT END
 	if(!lore)
 		stack_trace("[type] initialized without lore! Double-check element addition?")
 		return ELEMENT_INCOMPATIBLE
@@ -36,4 +49,29 @@
 
 /datum/element/examine_lore/proc/on_examine_more(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
+	// DARKPACK EDIT START - lore checks rolls
+	var/roll_result
+	if(won_rolls.Find(src) == 0 && lost_rolls.Find(src) == 0)
+		if(lore_skills.len > 0)
+			var/datum/storyteller_roll/generic_roll/lore_roll
+			lore_roll = new("lore roll",lore_skills,lore_diff)
+			roll_result = lore_roll.st_roll(user, user)
+	//DARKPACK EDIT END
 	examine_list += "<i>[lore]</i>"
+	// DARKPACK EDIT START - lore checks rolls
+	if(won_rolls.Find(src) == 0 && lost_rolls.Find(src) == 0)
+		if(roll_result)
+			switch(roll_result)
+				if(ROLL_SUCCESS)
+					examine_list += "<i>[lore_extra]</i>"
+					won_rolls.Add(src)
+				if(ROLL_FAILURE,ROLL_BOTCH)
+					examine_list += "<i>[lore_extra_fail]</i>"
+					lost_rolls.Add(src)
+		else
+			examine_list += "<i>[lore_extra]</i>"
+	else
+		if(won_rolls.Find(src) == 1) examine_list += "<i>[lore_extra]</i>"
+		if(lost_rolls.Find(src) == 1) examine_list += "<i>[lore_extra_fail]</i>"
+
+	//DARKPACK EDIT END
