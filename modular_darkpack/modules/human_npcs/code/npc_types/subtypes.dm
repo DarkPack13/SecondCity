@@ -63,28 +63,12 @@
 		return /datum/socialrole/strip/female
 	return /datum/socialrole/strip/male
 
-/mob/living/carbon/human/npc/stripper
+/mob/living/carbon/human/npc/stripper/female
 	socialrole_type = /datum/socialrole/strip/female
 
 // Male hookers and blackjack
 /mob/living/carbon/human/npc/stripper/male
 	socialrole_type = /datum/socialrole/strip/male
-
-#warn make an actual bt.
-/mob/living/carbon/human/npc/stripper/Life()
-	. = ..()
-
-	if (IS_UNCONSCIOUS(src))
-		return
-	if (!prob(20))
-		return
-
-	INVOKE_ASYNC(src, PROC_REF(pole_dance))
-
-/mob/living/carbon/human/npc/stripper/proc/pole_dance()
-	for (var/obj/structure/pole/pole in range(1, src))
-		drop_all_held_items()
-		ClickOn(pole)
 
 
 /mob/living/carbon/human/npc/janitor
