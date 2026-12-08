@@ -1350,7 +1350,7 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior/maintenance)
 "aeA" = (
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "aeB" = (
@@ -3014,7 +3014,7 @@
 /area/vtm/westfield_mall)
 "akh" = (
 /obj/effect/spawner/random/trash/hobo_squat,
-/mob/living/carbon/human/npc/hobo,
+/mob/living/carbon/human/npc/poor,
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "aki" = (
@@ -11668,7 +11668,7 @@
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior/maintenance/basement)
 "aMC" = (
-/obj/effect/landmark/npcwall,
+/obj/effect/landmark/ai_avoid_turf,
 /turf/open/misc/grass,
 /area/vtm/westfield_mall/interior)
 "aMD" = (

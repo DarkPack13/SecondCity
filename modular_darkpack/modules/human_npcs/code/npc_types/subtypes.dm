@@ -26,13 +26,16 @@
 	return pick(/datum/socialrole/usualmale, /datum/socialrole/usualfemale)
 
 /mob/living/carbon/human/npc/average/standing
-	ai_controller = /datum/ai_controller/npc/stand_still
+	standing_still = TRUE
 
 /mob/living/carbon/human/npc/average/standing/incel
 	socialrole_type = /datum/socialrole/usualmale
 
 /mob/living/carbon/human/npc/average/club
-	ai_controller = /datum/ai_controller/npc/stand_still/club
+	standing_still = TRUE
+
+/mob/living/carbon/human/npc/average/club/get_socialrole_type()
+	return pick(/datum/socialrole/usualmale/clubbing, /datum/socialrole/usualfemale/clubbing)
 
 
 /mob/living/carbon/human/npc/poor
@@ -46,7 +49,29 @@
 	. = ..()
 	if(.)
 		return .
-	return pick(/datum/socialrole/poormale, /datum/socialrole/poorfemale)
+	return pick(/datum/socialrole/poor/male, /datum/socialrole/poor/female)
+
+
+#warn add male  hookers...
+/mob/living/carbon/human/npc/stripper
+	standing_still = TRUE
+	socialrole_type = /datum/socialrole/stripfemale
+
+#warn make an actual bt.
+/mob/living/carbon/human/npc/stripper/Life()
+	. = ..()
+
+	if (IS_UNCONSCIOUS(src))
+		return
+	if (!prob(20))
+		return
+
+	INVOKE_ASYNC(src, PROC_REF(pole_dance))
+
+/mob/living/carbon/human/npc/stripper/proc/pole_dance()
+	for (var/obj/structure/pole/pole in range(1, src))
+		drop_all_held_items()
+		ClickOn(pole)
 
 
 /mob/living/carbon/human/npc/janitor
@@ -96,11 +121,11 @@
 
 
 /mob/living/carbon/human/npc/police/standing
-	ai_controller = /datum/ai_controller/npc/stand_still
+	standing_still = TRUE
 
 
 /mob/living/carbon/human/npc/guard
-	ai_controller = /datum/ai_controller/npc/stand_still
+	standing_still = TRUE
 	socialrole_type = /datum/socialrole/guard
 
 /mob/living/carbon/human/npc/guard/Initialize(mapload)

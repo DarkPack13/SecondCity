@@ -34,6 +34,10 @@
 	var/list/male_facial
 	var/list/female_hair
 
+	var/underwear
+	var/undershirt
+	var/socks
+
 	// TODO: refactor this into a premade outfit
 	var/list/backpacks = list(
 		/obj/item/storage/backpack/satchel,
@@ -51,6 +55,8 @@
 	var/list/glasses
 	var/list/inhand_items
 	var/list/pockets
+	/// If we spawn with some extra funny christmas clothing in the festive season.
+	var/christmas_outerwear = TRUE
 
 	//For workers and police
 	var/obj/item/card/id/id_type
@@ -198,15 +204,15 @@
 		if(length(socialrole.s_tones))
 			skin_tone = pick(socialrole.s_tones)
 
-		if (age >= 55)
+		if(age >= 55)
 			set_haircolor("#a2a2a2")
 			set_facial_haircolor(hair_color)
 		else
 			set_haircolor(pick(socialrole.hair_colors))
 			set_facial_haircolor(hair_color)
-		if (gender == MALE)
+		if(gender == MALE)
 			set_hairstyle(pick(socialrole.male_hair))
-			if (prob(25) || age >= 25)
+			if(prob(25) || age >= 25)
 				set_facial_hairstyle(pick(socialrole.male_facial))
 			else
 				set_facial_hairstyle("Shaved")
@@ -219,17 +225,28 @@
 			fully_replace_character_name(newname = random_name)
 
 		update_visible_name()
-		underwear = random_underwear(gender)
-		if (prob(50))
+		if(socialrole.underwear)
+			underwear = socialrole.underwear
+		else
+			underwear = random_underwear(gender)
+
+		if(prob(50))
 			underwear_color = eye_color_left
-		if (prob(50) || gender == FEMALE)
-			undershirt = random_undershirt(gender)
-		if (prob(25))
-			socks = random_socks()
+
+		if(socialrole.undershirt)
+			undershirt = socialrole.undershirt
+		else
+			if(prob(50) || gender == FEMALE)
+				undershirt = random_undershirt(gender)
+
+		if(socialrole.socks)
+			socks = socialrole.socks
+		else
+			if(prob(25))
+				socks = random_socks()
 
 		update_body()
 
-	// this should be refactored into just... applying a premade outfit
 	var/datum/outfit/O = new()
 	if(length(socialrole.backpacks))
 		O.back = pick(socialrole.backpacks)
@@ -256,13 +273,13 @@
 	if(length(socialrole.inhand_items))
 		O.r_hand = pick(socialrole.inhand_items)
 
-	if (check_holidays(FESTIVE_SEASON))
-		if (!length(O.suit))
+	if(check_holidays(FESTIVE_SEASON) && socialrole.christmas_outerwear)
+		if(!length(O.suit))
 			O.suit = pick(list(
 				/obj/item/clothing/suit/vampire/coat/winter,
 				/obj/item/clothing/suit/vampire/coat/winter/alt
 			))
-		if (!length(O.neck) && prob(50))
+		if(!length(O.neck) && prob(50))
 			O.neck = pick(list(
 				/obj/item/clothing/neck/vampire/scarf/red,
 				/obj/item/clothing/neck/vampire/scarf,

@@ -66,6 +66,10 @@
 		"Volaju"
 	)
 
+	underwear = "Nude"
+	undershirt = "Nude"
+	socks = "Nude"
+
 	shoes = list(/obj/item/clothing/shoes/vampire/heels)
 	uniforms = list(/obj/item/clothing/under/vampire/burlesque)
 	backpacks = list()

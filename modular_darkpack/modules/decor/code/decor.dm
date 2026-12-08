@@ -508,8 +508,12 @@
 		to_chat(user, "It's already in use - wait a bit.")
 		return
 
-	if(user.dancing)
+	if (user.loc != src.loc)
 		return
+
+	if(HAS_TRAIT_FROM(user, TRAIT_NO_TRANSFORM, REF(src)))
+		return
+	ADD_TRAIT(user, TRAIT_NO_TRANSFORM, REF(src))
 
 	pole_in_use = TRUE
 	user.setDir(SOUTH)
@@ -522,13 +526,9 @@
 	user.pixel_y = 0
 	icon_state = initial(icon_state)
 
+	REMOVE_TRAIT(user, TRAIT_NO_TRANSFORM, REF(src))
+
 /obj/structure/pole/proc/animatepole(mob/living/user)
-	return
-
-/obj/structure/pole/animatepole(mob/living/user)
-
-	if (user.loc != src.loc)
-		return
 	animate(user,pixel_x = -6, pixel_y = 0, time = 10)
 	sleep(20)
 	user.dir = 4

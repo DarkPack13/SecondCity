@@ -1,7 +1,6 @@
-/datum/socialrole/poorfemale
+/datum/socialrole/poor
 	min_age = 45
 	max_age = 85
-	preferred_gender = FEMALE
 
 	hair_colors = list(
 		"#040404",	//Black
@@ -17,6 +16,42 @@
 		"#650b0b",	//Punk Red
 		"#14350e",	//Punk Green
 		"#080918"	//Punk Blue
+	)
+	male_hair = list(
+		"Balding Hair",
+		"Bedhead",
+		"Bedhead 2",
+		"Bedhead 3",
+		"Boddicker",
+		"Business Hair",
+		"Business Hair 2",
+		"Business Hair 3",
+		"Business Hair 4",
+		"Coffee House",
+		"Combover",
+		"Crewcut",
+		"Father",
+		"Flat Top",
+		"Gelled Back",
+		"Joestar",
+		"Keanu Hair",
+		"Oxton",
+		"Volaju"
+	)
+	male_facial = list(
+		"Beard (Abraham Lincoln)",
+		"Beard (Chinstrap)",
+		"Beard (Full)",
+		"Beard (Cropped Fullbeard)",
+		"Beard (Hipster)",
+		"Beard (Neckbeard)",
+		"Beard (Three o Clock Shadow)",
+		"Beard (Five o Clock Shadow)",
+		"Beard (Seven o Clock Shadow)",
+		"Moustache (Hulk Hogan)",
+		"Moustache (Watson)",
+		"Sideburns (Elvis)",
+		"Sideburns"
 	)
 	female_hair = list(
 		"Ahoge",
@@ -66,16 +101,19 @@
 		"Volaju"
 	)
 
-	shoes = list(/obj/item/clothing/shoes/vampire/brown)
-	uniforms = list(/obj/item/clothing/under/vampire/homeless/female)
-	suits = list(/obj/item/clothing/suit/vampire/coat/alt)
-	hats = list(/obj/item/clothing/head/vampire/beanie/homeless)
-
 	pockets = list(
 		/obj/item/vamp/keys/hack,
 		/obj/item/smartphone
 	)
 
+
+	male_phrases = list(
+		"Fuck, shit, daa-amn...",
+		"We're fucked!",
+		"Grubrhggsmm...",
+		"Brrr.",
+		"Drunk..."
+	)
 	female_phrases = list(
 		"Fuck, shit, daa-amn...",
 		"We're fucked!",
@@ -112,3 +150,28 @@
 		"Ass!",
 		"Dick!"
 	)
+
+/datum/socialrole/poor/female
+	preferred_gender = FEMALE
+
+	shoes = list(/obj/item/clothing/shoes/vampire/brown)
+	uniforms = list(/obj/item/clothing/under/vampire/homeless/female)
+	suits = list(/obj/item/clothing/suit/vampire/coat/alt)
+	hats = list(/obj/item/clothing/head/vampire/beanie/homeless)
+
+/datum/socialrole/poor/male
+	preferred_gender = MALE
+
+	shoes = list(/obj/item/clothing/shoes/vampire/jackboots/work)
+	uniforms = list(/obj/item/clothing/under/vampire/homeless)
+	suits = list(/obj/item/clothing/suit/vampire/coat)
+	hats = list(/obj/item/clothing/head/vampire/beanie/black)
+	gloves = list(/obj/item/clothing/gloves/vampire/work)
+	neck = list(
+		/obj/item/clothing/neck/vampire/scarf/red,
+		/obj/item/clothing/neck/vampire/scarf,
+		/obj/item/clothing/neck/vampire/scarf/blue,
+		/obj/item/clothing/neck/vampire/scarf/green,
+		/obj/item/clothing/neck/vampire/scarf/white
+	)
+

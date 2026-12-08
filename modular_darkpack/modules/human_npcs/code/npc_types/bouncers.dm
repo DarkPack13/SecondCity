@@ -1,6 +1,6 @@
 /mob/living/carbon/human/npc/bouncer
 	abstract_type = /mob/living/carbon/human/npc/bouncer
-	ai_controller = /datum/ai_controller/npc/stand_still
+	standing_still = TRUE
 
 	supernatural_knower = TRUE
 

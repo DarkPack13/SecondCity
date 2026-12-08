@@ -2,6 +2,7 @@
 	abstract_type = /datum/socialrole/bouncer
 
 	job_subplan = /datum/bt_node/subtree/npc_job_bouncer
+	job_parallel_search_subplan = /datum/bt_node/subtree/npc_job_parralel_search_bouncer
 
 	// is_criminal = TRUE
 

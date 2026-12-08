@@ -41,9 +41,6 @@
 
 	var/resistant_to_disciplines = FALSE
 
-	// dogshit.
-	var/dancing = FALSE
-
 	//beastmaster
 	var/list/beastmaster_minions = list()
 	var/list/datum/component/obeys_commands/minion_command_components = list()

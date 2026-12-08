@@ -16,6 +16,8 @@
 	// Either they dont care to report vioaltions or are activly supressing them.
 	var/supernatural_knower = FALSE
 
+	var/standing_still = FALSE
+
 /mob/living/carbon/human/npc/Initialize(mapload)
 	. = ..()
 	GLOB.human_npc_list += src
@@ -30,6 +32,9 @@
 	if(!supernatural_knower)
 		// all npcs are masquerade violators by default so flip it to true
 		toggle_masquerade_sensitivity(TRUE)
+
+	if(standing_still)
+		ai_controller?.set_blackboard_key(BB_CURRENT_HOME, get_turf(src))
 
 	// Why is this here.
 	var/datum/preference/preference = GLOB.preference_entries[/datum/preference/choiced/country_of_origin]
