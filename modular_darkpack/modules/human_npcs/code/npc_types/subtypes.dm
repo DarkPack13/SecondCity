@@ -14,7 +14,7 @@
 	. = ..()
 	if(.)
 		return . // Here so vars edits or subtypes can override default pick.
-	return pick(/datum/socialrole/richmale, /datum/socialrole/richfemale)
+	return pick(/datum/socialrole/rich/male, /datum/socialrole/rich/female)
 
 
 /mob/living/carbon/human/npc/average
@@ -23,19 +23,19 @@
 	. = ..()
 	if(.)
 		return .
-	return pick(/datum/socialrole/usualmale, /datum/socialrole/usualfemale)
+	return pick(/datum/socialrole/average/male, /datum/socialrole/average/female)
 
 /mob/living/carbon/human/npc/average/standing
 	standing_still = TRUE
 
 /mob/living/carbon/human/npc/average/standing/incel
-	socialrole_type = /datum/socialrole/usualmale
+	socialrole_type = /datum/socialrole/average/male
 
 /mob/living/carbon/human/npc/average/club
 	standing_still = TRUE
 
 /mob/living/carbon/human/npc/average/club/get_socialrole_type()
-	return pick(/datum/socialrole/usualmale/clubbing, /datum/socialrole/usualfemale/clubbing)
+	return pick(/datum/socialrole/average/male/clubbing, /datum/socialrole/average/female/clubbing)
 
 
 /mob/living/carbon/human/npc/poor
@@ -52,10 +52,23 @@
 	return pick(/datum/socialrole/poor/male, /datum/socialrole/poor/female)
 
 
-#warn add male  hookers...
 /mob/living/carbon/human/npc/stripper
 	standing_still = TRUE
-	socialrole_type = /datum/socialrole/stripfemale
+
+/mob/living/carbon/human/npc/stripper/get_socialrole_type()
+	. = ..()
+	if(.)
+		return .
+	if(prob(90))
+		return /datum/socialrole/strip/female
+	return /datum/socialrole/strip/male
+
+/mob/living/carbon/human/npc/stripper
+	socialrole_type = /datum/socialrole/strip/female
+
+// Male hookers and blackjack
+/mob/living/carbon/human/npc/stripper/male
+	socialrole_type = /datum/socialrole/strip/male
 
 #warn make an actual bt.
 /mob/living/carbon/human/npc/stripper/Life()

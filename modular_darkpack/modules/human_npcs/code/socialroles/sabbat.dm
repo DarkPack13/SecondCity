@@ -16,7 +16,7 @@
 	set_clan(pick(possible_clan))
 
 /mob/living/carbon/human/npc/sabbat/get_socialrole_type()
-	return pick(/datum/socialrole/usualmale, /datum/socialrole/usualfemale)
+	return pick(/datum/socialrole/average/male, /datum/socialrole/average/female)
 
 
 /mob/living/carbon/human/npc/sabbat/shovelhead

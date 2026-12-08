@@ -1,7 +1,6 @@
-/datum/socialrole/stripfemale
+/datum/socialrole/strip
 	min_age = 18
 	max_age = 30
-	preferred_gender = FEMALE
 
 	hair_colors = list(
 		"#040404",	//Black
@@ -65,6 +64,26 @@
 		"Shoulder-length Hair",
 		"Volaju"
 	)
+	male_hair = list(
+		"Bedhead",
+		"Bedhead 2",
+		"Bedhead 3",
+		"Boddicker",
+		"Business Hair",
+		"Business Hair 2",
+		"Business Hair 3",
+		"Business Hair 4",
+		"Coffee House",
+		"Combover",
+		"Crewcut",
+		"Father",
+		"Flat Top",
+		"Gelled Back",
+		"Joestar",
+		"Keanu Hair",
+		"Oxton",
+		"Volaju"
+	)
 
 	underwear = "Nude"
 	undershirt = "Nude"
@@ -73,6 +92,7 @@
 	shoes = list(/obj/item/clothing/shoes/vampire/heels)
 	uniforms = list(/obj/item/clothing/under/vampire/burlesque)
 	backpacks = list()
+	christmas_outerwear = FALSE
 
 	female_phrases = list(
 		"No touching~.",
@@ -117,4 +137,14 @@
 		"Stop!",
 		"Help me!",
 		"Help!"
+	)
+
+/datum/socialrole/strip/female
+	preferred_gender = FEMALE
+
+/datum/socialrole/strip/male
+	preferred_gender = MALE
+	uniforms = list(
+		/obj/item/clothing/under/vampire/burlesque,
+		/obj/item/clothing/under/vampire/burlesque/daisyd // Men get to show a bit more chest...
 	)

@@ -1,4 +1,4 @@
-/datum/socialrole/usualfemale
+/datum/socialrole/average/female
 	min_age = 18
 	max_age = 85
 	preferred_gender = FEMALE
@@ -131,28 +131,34 @@
 		"Mommy!"
 	)
 
-/datum/socialrole/usualfemale/clubbing
+/datum/socialrole/average/female/clubbing
 	job_subplan = /datum/bt_node/subtree/npc_job_clubbing
 
 	min_age = 21
 	max_age = 35
 
-	undershirt = "Nude" // Gets in the way of my awesome scene clothing otherwise
+	undershirt = "Nude" // Looks bad with the scene clothing otherwise
 
 	uniforms = list(
+		/obj/item/clothing/under/vampire/black,
+		/obj/item/clothing/under/vampire/red,
+		/obj/item/clothing/under/vampire/gothic,
 		/obj/item/clothing/under/vampire/sceneleopard,
 		/obj/item/clothing/under/vampire/scenemoody,
 		/obj/item/clothing/under/vampire/scenezim,
 		/obj/item/clothing/under/vampire/scenepink,
 	)
 	shoes = list(
+		/obj/item/clothing/shoes/vampire/heels,
+		/obj/item/clothing/shoes/vampire/sneakers,
+		/obj/item/clothing/shoes/vampire/jackboots,
 		/obj/item/clothing/shoes/vampire/blackfur,
 		/obj/item/clothing/shoes/vampire/brownfur,
 		/obj/item/clothing/shoes/vampire/pumped,
 	)
 	christmas_outerwear = FALSE
 
-/datum/socialrole/usualmale
+/datum/socialrole/average/male
 	min_age = 18
 	max_age = 85
 	preferred_gender = MALE
@@ -280,10 +286,17 @@
 		"Mommy!"
 	)
 
-/datum/socialrole/usualmale/clubbing
+/datum/socialrole/average/male/clubbing
 	job_subplan = /datum/bt_node/subtree/npc_job_clubbing
 
 	min_age = 21
 	max_age = 35
 
+	uniforms = list(
+		/obj/item/clothing/under/vampire/sport,
+		/obj/item/clothing/under/vampire/office,
+		/obj/item/clothing/under/vampire/sexy,
+		/obj/item/clothing/under/vampire/slickback,
+		/obj/item/clothing/under/vampire/emo
+	)
 	christmas_outerwear = FALSE
