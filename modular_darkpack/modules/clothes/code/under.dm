@@ -521,18 +521,6 @@
 	icon_state = "pentex_executiveskirt"
 	brand = "endron"
 
-/obj/item/clothing/under/vampire/pentex_executive_suit
-	name = "Endron executive suit"
-	desc = "A  white designer suit with a green dress shirt. This one has an Endron International tag on it!"
-	icon_state = "pentex_executivesuit"
-	brand = "endron"
-
-/obj/item/clothing/under/vampire/pentex_executiveskirt
-	name = "Endron executive suitskirt"
-	desc = "A white designer suitskirt with a green dress shirt. This one has an Endron International tag on it!"
-	icon_state = "pentex_executiveskirt"
-	brand = "endron"
-
 /obj/item/clothing/under/vampire/gown_black
 	name = "black gown"
 	desc = "An expensive black gown."
