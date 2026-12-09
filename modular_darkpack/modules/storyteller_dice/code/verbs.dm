@@ -44,7 +44,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 	if(isnull(difficulty))
 		return
 
-	var/successes_needed = tgui_input_number(src, "Input successes required to pass.", "Successes Needed", 1, 5, 1)
+	var/successes_needed = tgui_input_number(usr, "Input successes required to pass.", "Successes Needed", 1, 5, 1)
 	if(isnull(successes_needed))
 		return
 
