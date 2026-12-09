@@ -36,7 +36,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 	if(!length(output_stats))
 		return
 
-	var/bonus_dice = tgui_input_number(src, "Input amount of bonus dice to roll.", "Dice", 0, 20, -20)
+	var/bonus_dice = tgui_input_number(usr, "Input amount of bonus dice to roll.", "Dice", 0, 20, -20)
 	if(isnull(bonus_dice))
 		return
 
