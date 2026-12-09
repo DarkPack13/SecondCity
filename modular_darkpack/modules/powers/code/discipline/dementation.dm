@@ -968,6 +968,7 @@ Methuselah.”
 #undef OPTION_VIRTUOSA
 #undef OPTION_STAKE_RESISTANCE
 #undef OPTION_FANGS
+#undef OPTIONS_GOLCONDA
 
 /datum/discipline_power/dementation/eyes_of_chaos/pre_activation_checks(mob/living/carbon/human/target)
 	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)
