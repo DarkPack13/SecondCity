@@ -77,6 +77,10 @@
 				to_chat(owner, span_danger("Your higher reason is eroding. The Beast is gaining control..."))
 			if (4)
 				to_chat(owner, span_danger("You feel the Beast gnawing at the edges of your mind..."))
+			if(6)
+				if(HAS_TRAIT(owner, TRAIT_GOLCONDA))
+					owner.write_preference_midround(/datum/preference/toggle/golconda, FALSE, owner)
+					REMOVE_TRAIT(owner, TRAIT_GOLCONDA, INNATE_TRAIT)
 			if (9)
 				to_chat(owner, span_warning("As you fall from your perfect [path], you feel the Beast [is_enlightenment ? "taking power over" : "reawakening in"] a dark corner of your soul."))
 
