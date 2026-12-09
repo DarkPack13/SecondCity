@@ -188,6 +188,8 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			if(reveal_response == "Yes" || isnull(displayed_clan))
 				var/chosen_name = tgui_input_list(target, "You have been invited to join a coterie. Your clan will be visible to other members. You may select a clan to display in place of your own, or cancel to decide whether to reveal your true clan.", "Disguise Clan", GLOB.vampire_clan_list)
 				if(!chosen_name)
+					to_chat(target, span_notice("Cancelled joining the Coterie. Ask for a re-invite?"))
+					to_chat(user, span_notice("[target.name] declined the invitation to join [name]."))
 					return FALSE
 				displayed_clan = get_vampire_clan(GLOB.vampire_clan_list[chosen_name])
 			if(isnull(displayed_clan))
