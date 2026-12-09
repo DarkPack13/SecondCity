@@ -200,13 +200,13 @@
 
 		if("toggle_golconda")
 			var/new_value = !target_prefs.read_preference(/datum/preference/toggle/golconda)
-			target_prefs.write_preference_midround(GLOB.preference_entries[/datum/preference/toggle/golconda], new_value, ui.user)
 			var/client/target_client = GLOB.directory[target_ckey]
-			if(target_client.mob)
-				if(new_value)
-					ADD_TRAIT(target_client.mob, TRAIT_GOLCONDA, INNATE_TRAIT)
-				else
-					REMOVE_TRAIT(target_client.mob, TRAIT_GOLCONDA, INNATE_TRAIT)
+			var/mob/living/living_target = target_client.mob
+			if(istype(living_target))
+				if(!living_target.can_set_golconda())
+					to_chat(ui.user, span_notice("Unable to set [living_target] to Golconda as they are missing Humanity/Conscience score."))
+					return TRUE
+				living_target.set_golconda(new_value, target_prefs)
 			return TRUE
 
 		if("set_generation")

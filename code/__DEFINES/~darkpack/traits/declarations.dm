@@ -56,6 +56,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 #define TRAIT_HIDDEN_WYRMTAINT "hidden_wyrmtaint"
 #define TRAIT_BLUSH_OF_HEALTH "blush_of_health"
+#define TRAIT_FRENZY_IMMUNE "frenzy_immune"
+#define TRAIT_GOLCONDA "golconda"
 /// The mob will automatically breach the Masquerade when seen by others, with no exceptions
 #define TRAIT_UNMASQUERADE "unmasquerade"
 /// The mob always dodges melee attacks
@@ -200,7 +202,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_ENCHANTING_VOICE "enchanting_voice"
 #define TRAIT_FAIR_GLABRO "fair_glabro"
 #define TRAIT_GLOWING_EYES "glowing_eyes"
-#define TRAIT_GOLCONDA "golconda"
 #define TRAIT_GRAVE_SMELL "grave_smell"
 #define TRAIT_GRIP_OF_THE_DAMNED "grip_of_the_damned"
 #define TRAIT_HORRIFIC_APPEARANCE "horrific_appearance"
