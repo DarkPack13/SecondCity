@@ -171,7 +171,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Who do you want to invite?", "Invite to Coterie", nearby_mobs)
 			if(!target?.client || !do_after(user, 5 SECONDS, target))
 				return FALSE
-			var/datum/subsplat/vampire_clan/target_clan = get_vampire_splat(target)
+			var/datum/subsplat/vampire_clan/target_clan = get_vampire_splat(target) ? get_vampire_clan(target.client.prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan)) : null
 			var/datum/subsplat/vampire_clan/displayed_clan = target_clan
 			var/response = tgui_alert(target, "[user.name] is inviting you to join their coterie. Your character's full name, clan, phone number, and online status will be visible to other members if you accept.", "Coterie Invitation", list("Accept", "Decline"))
 			if(response != "Accept")
