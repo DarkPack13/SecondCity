@@ -10,6 +10,10 @@
 	/// Whether this player is whitelisted to bypass discipline sheet validation limits /// LEGACY
 	var/discipline_trusted = FALSE
 
+	var/persistent_phone_number = null
+	var/list/persistent_contacts = list()
+	var/coterie_key = null
+
 
 /datum/preferences/load_preferences()
 	discipline_trusted = savefile.get_entry("discipline_trusted", FALSE) // deserialization and its consequences
@@ -63,6 +67,9 @@
 	guestbook_names = SANITIZE_LIST(guestbook_names)
 	alt_job_titles = save_data?["alt_job_titles"] // ALTERNATIVE_JOB_TITLES
 	// discipline_levels is loaded in the parent proc, since validate_quirks() there depends on it.
+	coterie_key = save_data?["coterie_key"]
+	save_data["persistent_phone_number"] = persistent_phone_number
+	save_data["persistent_contacts"] = persistent_contacts
 
 /// Returns the ids of every discipline this character will spawn with.
 /datum/preferences/proc/get_discipline_ids()
@@ -94,4 +101,7 @@
 	save_data["guestbook_names"] = guestbook_names
 	save_data["alt_job_titles"] = alt_job_titles // ALTERNATIVE_JOB_TITLES
 	save_data["discipline_levels"] = discipline_levels
+	save_data["coterie_key"] = coterie_key
+	persistent_phone_number = save_data?["persistent_phone_number"]
+	persistent_contacts = save_data?["persistent_contacts"] || list()
 	savefile.save()

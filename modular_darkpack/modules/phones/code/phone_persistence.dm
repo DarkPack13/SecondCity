@@ -1,24 +1,3 @@
-/datum/preferences
-	var/persistent_phone_number = null
-	var/list/persistent_contacts = list()
-
-/datum/preferences/load_character(slot)
-	. = ..()
-	var/tree_key = "character[default_slot]"
-	var/list/save_data = savefile.get_entry(tree_key)
-	persistent_phone_number = save_data?["persistent_phone_number"]
-	persistent_contacts = save_data?["persistent_contacts"] || list()
-
-/datum/preferences/save_character()
-	. = ..()
-	var/tree_key = "character[default_slot]"
-	if(!(tree_key in savefile.get_entry()))
-		savefile.set_entry(tree_key, list())
-	var/save_data = savefile.get_entry(tree_key)
-	save_data["persistent_phone_number"] = persistent_phone_number
-	save_data["persistent_contacts"] = persistent_contacts
-	savefile.save()
-
 /obj/item/sim_card/proc/apply_persistent_number(new_number)
 	SSphones.assigned_phone_numbers.Remove(src)
 	phone_number = new_number

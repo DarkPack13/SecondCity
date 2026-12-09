@@ -44,24 +44,6 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 	new_coterie.save_coterie()
 	return new_coterie
 
-/datum/preferences
-	var/coterie_key = null
-
-/datum/preferences/load_character(slot)
-	. = ..()
-	var/tree_key = "character[default_slot]"
-	var/list/save_data = savefile.get_entry(tree_key)
-	coterie_key = save_data?["coterie_key"]
-
-/datum/preferences/save_character()
-	. = ..()
-	var/tree_key = "character[default_slot]"
-	if(!(tree_key in savefile.get_entry()))
-		savefile.set_entry(tree_key, list())
-	var/save_data = savefile.get_entry(tree_key)
-	save_data["coterie_key"] = coterie_key
-	savefile.save()
-
 /datum/coterie
 	var/key = null // acts as kinda a unique id
 	var/name = "Unnamed Coterie"
