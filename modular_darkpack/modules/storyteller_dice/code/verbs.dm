@@ -8,36 +8,48 @@ ADMIN_VERB_ONLY_CONTEXT_MENU(roll_storyteller_dice, R_FUN, "Roll storyteller dic
 GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 	roll_dice_custom()
 
+#define MANUAL_FRENZY "Manual Frenzy Roll"
+
 /mob/living/proc/roll_dice_custom(atom/movable/roll_target)
 	var/list/allowed_stats = list()
+	var/list/stat_names = list()
+	if(ishuman(src))
+		stat_names += MANUAL_FRENZY
 	for(var/stat_path, dots_in in storyteller_stats)
 		var/datum/st_stat/stat = stat_path
 		if(!ispath(stat))
 			continue
 		if(stat == stat::abstract_type)
 			continue
-		allowed_stats += stat
-		//allowed_stats[stat] = "[stat::name]: [dots_in]"
-	var/list/stats_to_use = tgui_input_checkboxes(usr, "Select stats to use for the roll.", "Choose Stats", allowed_stats, min_checked = 0, max_checked = 5)
+		allowed_stats[stat::name] += stat
+		stat_names += stat::name
+	var/list/stats_to_use = tgui_input_checkboxes(src, "Select stats to use for the roll.", "Choose Stats", stat_names, min_checked = 0, max_checked = 5)
 	var/list/output_stats = list()
 	if(length(stats_to_use))
 		for(var/list/stat as anything in stats_to_use)
-			output_stats += text2path(stat[1])
+			//Manual frenzy roll overwrites everything
+			if(stat[1] == MANUAL_FRENZY)
+				astype(src, /mob/living/carbon/human)?.manual_frenzy_roll()
+				return
+			output_stats += text2path("[allowed_stats[stat[1]]]")
 
-	var/bonus_dice = tgui_input_number(usr, "Input amount of bonus dice to roll.", "Dice", 0, 20, -20)
+	if(!length(output_stats))
+		return
+
+	var/bonus_dice = tgui_input_number(src, "Input amount of bonus dice to roll.", "Dice", 0, 20, -20)
 	if(isnull(bonus_dice))
 		return
 
-	var/difficulty = tgui_input_number(usr, "Input roll difficulty.", "Difficulty", 6, ROLL_DIFFICULTY_MAX, ROLL_DIFFICULTY_MIN)
+	var/difficulty = tgui_input_number(src, "Input roll difficulty.", "Difficulty", 6, ROLL_DIFFICULTY_MAX, ROLL_DIFFICULTY_MIN)
 	if(isnull(difficulty))
 		return
 
-	var/successes_needed = tgui_input_number(usr, "Input successes required to pass.", "Successes Needed", 1, 5, 1)
+	var/successes_needed = tgui_input_number(src, "Input successes required to pass.", "Successes Needed", 1, 5, 1)
 	if(isnull(successes_needed))
 		return
 
 	var/static/list/roll_choices = ROLL_OUTPUT_IC
-	var/list/roll_type_choice = tgui_input_checkboxes(usr, "Who do you want to roll to.", "Roll Type", roll_choices)
+	var/list/roll_type_choice = tgui_input_checkboxes(src, "Who do you want to roll to.", "Roll Type", roll_choices)
 	if(!roll_type_choice)
 		return
 	var/roll_type = NONE
@@ -52,6 +64,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 	custom_roll.roll_output_type = roll_type
 	return custom_roll.st_roll(src, roll_target, bonus_dice)
 
+#undef MANUAL_FRENZY
 
 /datum/storyteller_roll/custom_roll
 	bumper_text = "custom roll"
