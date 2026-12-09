@@ -49,7 +49,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 		return
 
 	var/static/list/roll_choices = ROLL_OUTPUT_IC
-	var/list/roll_type_choice = tgui_input_checkboxes(src, "Who do you want to roll to.", "Roll Type", roll_choices)
+	var/list/roll_type_choice = tgui_input_checkboxes(usr, "Who do you want to roll to.", "Roll Type", roll_choices)
 	if(!roll_type_choice)
 		return
 	var/roll_type = NONE
