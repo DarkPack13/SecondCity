@@ -12,6 +12,8 @@
 		target.set_golconda(value)
 
 /mob/living/proc/can_set_golconda()
+	if(is_enlightenment())
+		return FALSE
 	if((st_get_stat(STAT_MORALITY) >= 7) && (st_get_stat(STAT_CONSCIENCE) >= 4))
 		return TRUE
 	return FALSE
