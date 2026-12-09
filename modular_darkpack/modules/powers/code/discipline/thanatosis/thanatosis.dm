@@ -115,8 +115,8 @@
 
 //ASHES TO ASHES
 /mob/living/basic/samedi_ash_pile
-	name = "ash pile"
-	desc = "Ashes to ashes, dust to dust, and into space."
+	name = "ashes"
+	desc = "Ashes to ashes, dust to dust, and into the trash." // DARKPACK EDIT CHANGE - (spess removal)
 	icon = 'icons/obj/debris.dmi'
 	icon_state = "ash"
 	icon_living = "ash"

@@ -339,7 +339,7 @@
 
 /obj/structure/flora/tree/stump
 	name = "stump"
-	desc = "The remains of a once great tree. A deeply rooted stump." // DARKPACK EDIT CHANGE - (tg lore cruft)
+	desc = "The remains of a once great tree. A deeply rooted stump." // DARKPACK EDIT CHANGE - (spess removal)
 	icon = 'icons/obj/fluff/flora/pinetrees.dmi'
 	icon_state = "tree_stump"
 	density = FALSE

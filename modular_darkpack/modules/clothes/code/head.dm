@@ -343,11 +343,13 @@
 	name = "\improper " + MAIN_EVIL_COMPANY + " hardhat"
 	desc = "A yellow hardhat. This one has an " + MAIN_EVIL_COMPANY + "  logo on it!"
 	icon_state = "pentex_hardhat_yellow"
+	brand = "endron"
 
 /obj/item/clothing/head/vampire/hardhat/pentex_white
 	name = "\improper " + MAIN_EVIL_COMPANY + " hardhat"
 	desc = "A white hardhat. This one has an " + MAIN_EVIL_COMPANY + " logo on it!"
 	icon_state = "pentex_hardhat_white"
+	brand = "endron"
 
 /obj/item/clothing/head/vampire/pentex_beret
 	name = "First Team beret"
@@ -355,6 +357,7 @@
 	icon_state = "pentex_beret"
 	armor_type = /datum/armor/armored_hat
 	hair_mask = /datum/hair_mask/standard_hat_middle
+	brand = "pentex"
 
 /obj/item/clothing/head/vampire/blackbag
 	name = "black bag"
