@@ -419,6 +419,7 @@
 			new_contact.name = "[new_contact_name]"
 			contacts += new_contact
 			log_phone("[key_name(user)] added a new contact: [new_contact_name] ([stripped_number])")
+			save_contacts_to_prefs()
 			return TRUE
 
 		if("remove_contact")
@@ -430,6 +431,7 @@
 				if(contact.number == number)
 					contacts -= contact
 					log_phone("[key_name(user)] removed a contact with number: [number]")
+					save_contacts_to_prefs()
 					return TRUE
 			return FALSE
 
@@ -687,6 +689,21 @@
 	log_phone("[key_name(user)] [endpost_username ? "updated" : "registered"] their username as [new_username]")
 	endpost_username = new_username
 	return TRUE
+
+/obj/item/smartphone/proc/save_contacts_to_prefs()
+	var/mob/living/carbon/human/owner = owner_weakref?.resolve()
+	if(!owner?.client?.prefs)
+		return
+	var/list/network_numbers = list()
+	for(var/datum/contact_network/contact_network in contact_networks)
+		for(var/datum/contact/network_contact in contact_network.contacts)
+			network_numbers[network_contact.number] = TRUE
+	var/list/saved_contacts = list()
+	for(var/datum/phonecontact/contact in contacts)
+		if(!network_numbers[contact.number])
+			saved_contacts += list(list("name" = contact.name, "number" = contact.number))
+	owner.client.prefs.persistent_contacts = saved_contacts
+	owner.client.prefs.save_character()
 
 /proc/log_phone(text, list/data)
 	logger.Log(LOG_CATEGORY_PDA_CHAT, text, data)

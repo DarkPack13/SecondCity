@@ -4,7 +4,8 @@ import { useBackend } from 'tgui/backend';
 import { Box, Button, DmIcon, Section, Stack } from 'tgui-core/components';
 import { Window } from '../layouts';
 
-const CLAN_ICONS = 'modular_darkpack/modules/vampire_the_masquerade/icons/vampire_clans.dmi';
+const CLAN_ICONS =
+  'modular_darkpack/modules/vampire_the_masquerade/icons/vampire_clans.dmi';
 const DECORATIVE: React.CSSProperties = {
   fontFamily: "'Cinzel Decorative', serif",
   fontWeight: 'bold',
@@ -48,22 +49,36 @@ const OnlineCircle = (props: { online: boolean }) => (
 
 export const Coterie = (props) => {
   const { act, data } = useBackend<Data>();
-  const { name, leader_name, is_admin, is_leader, members = [], can_retake } = data;
+  const {
+    name,
+    leader_name,
+    is_admin,
+    is_leader,
+    members = [],
+    can_retake,
+  } = data;
   const windowTitle = is_admin ? `${name} (Admin View)` : name;
   const [selectedName, setSelectedName] = useState<string | null>(null);
-  const selected = selectedName ? (members.find((m) => m.name === selectedName) ?? null) : null;
+  const selected = selectedName
+    ? (members.find((m) => m.name === selectedName) ?? null)
+    : null;
 
   if (selected) {
     return (
       <Window title={windowTitle} width={300} height={420}>
-        <Window.Content style={{ background: 'linear-gradient(to bottom, #4a4a4a, #000000)' }}>
+        <Window.Content
+          style={{ background: 'linear-gradient(to bottom, #4a4a4a, #000000)' }}
+        >
           <Stack vertical fill>
             <Stack.Item>
               <Button icon="arrow-left" onClick={() => setSelectedName(null)}>
                 Back
               </Button>
             </Stack.Item>
-            <Stack.Item grow style={{ position: 'relative', overflow: 'hidden' }}>
+            <Stack.Item
+              grow
+              style={{ position: 'relative', overflow: 'hidden' }}
+            >
               <Box
                 style={{
                   position: 'absolute',
@@ -180,9 +195,6 @@ export const Coterie = (props) => {
         style={{ background: 'linear-gradient(to bottom, #4a4a4a, #000000)' }}
       >
         <Stack vertical fill>
-          <Stack.Item>
-            <Section title="Leader">{leader_name}</Section>
-          </Stack.Item>
           <Stack.Item grow>
             <Section title="Members" fill scrollable>
               {members.map((member) => (
@@ -205,7 +217,11 @@ export const Coterie = (props) => {
                         />
                       </Stack.Item>
                     )}
-                    <Stack.Item grow>{member.name}</Stack.Item>
+                    <Stack.Item grow>
+                      {member.name === leader_name
+                        ? `${member.name} (LEADER)`
+                        : member.name}
+                    </Stack.Item>
                     <Stack.Item>
                       <OnlineCircle online={member.is_online} />
                     </Stack.Item>

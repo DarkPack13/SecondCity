@@ -1,37 +1,3 @@
-#define PERSISTENT_PHONES_SAVE_PATH "data/tfn_data/persistent_phones.json"
-
-/datum/controller/subsystem/phones
-	var/list/persistent_phone_numbers = null
-
-/datum/controller/subsystem/phones/proc/load_persistent_numbers()
-	if(persistent_phone_numbers)
-		return
-	persistent_phone_numbers = list()
-	var/datum/json_savefile/phone_savefile = new /datum/json_savefile(PERSISTENT_PHONES_SAVE_PATH)
-	var/list/saved = phone_savefile.get_entry("taken")
-	if(saved)
-		for(var/number in saved)
-			persistent_phone_numbers[number] = TRUE
-
-/datum/controller/subsystem/phones/proc/reserve_persistent_number(number)
-	load_persistent_numbers()
-	persistent_phone_numbers[number] = TRUE
-	var/datum/json_savefile/phone_savefile = new /datum/json_savefile(PERSISTENT_PHONES_SAVE_PATH)
-	phone_savefile.set_entry("taken", persistent_phone_numbers)
-	phone_savefile.save()
-
-/datum/controller/subsystem/phones/proc/generate_persistent_number()
-	load_persistent_numbers()
-	for(var/attempt in 1 to 50)
-		var/candidate = random_number()
-		if(persistent_phone_numbers[candidate])
-			continue
-		if(candidate in assigned_phone_numbers)
-			continue
-		reserve_persistent_number(candidate)
-		return candidate
-	CRASH("Failed to generate a unique persistent phone number after 50 attempts.")
-
 /datum/preferences
 	var/persistent_phone_number = null
 	var/list/persistent_contacts = list()
@@ -79,25 +45,3 @@
 		contact.name = entry["name"]
 		contact.number = entry["number"]
 		phone.contacts += contact
-
-/obj/item/smartphone/proc/save_contacts_to_prefs()
-	var/mob/living/carbon/human/owner = owner_weakref?.resolve()
-	if(!owner?.client?.prefs)
-		return
-	var/list/network_numbers = list()
-	for(var/datum/contact_network/contact_network in contact_networks)
-		for(var/datum/contact/network_contact in contact_network.contacts)
-			network_numbers[network_contact.number] = TRUE
-	var/list/saved_contacts = list()
-	for(var/datum/phonecontact/contact in contacts)
-		if(!network_numbers[contact.number])
-			saved_contacts += list(list("name" = contact.name, "number" = contact.number))
-	owner.client.prefs.persistent_contacts = saved_contacts
-	owner.client.prefs.save_character()
-
-/obj/item/smartphone/ui_act(action, params, datum/tgui/ui)
-	. = ..()
-	if(. && (action == "add_contact" || action == "remove_contact"))
-		save_contacts_to_prefs()
-
-#undef PERSISTENT_PHONES_SAVE_PATH

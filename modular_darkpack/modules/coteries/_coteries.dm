@@ -1,5 +1,4 @@
-// the polycule feature
-#define COTERIES_SAVE_PATH "data/tfn_data/coteries.json"
+#define COTERIES_SAVE_PATH "data/coteries.json"
 
 GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 
@@ -271,16 +270,19 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			SStgui.close_user_uis(user, src)
 			return TRUE
 
-/mob/proc/create_coterie()
-	set name = "Create Coterie"
+/mob/proc/view_coterie()
+	set name = "View Coterie"
 	set category = "IC"
 
-	if(!get_vampire_splat(src))
-		to_chat(src, span_warning("Only kindred and ghouls may form a coterie."))
+	var/datum/coterie/coterie = get_coterie()
+	if(coterie)
+		coterie.ui_interact(src)
 		return
 
-	if(get_coterie())
-		to_chat(src, span_warning("You are already in a coterie."))
+	if(!get_vampire_splat(src) && !get_ghoul_splat(src))
+		to_chat(src, span_warning("Only kindred and ghouls may form a coterie."))
+		return
+	if(tgui_alert(src, "You are not part of a coterie. Would you like to create one?", "Create Coterie", list("Yes", "No")) != "Yes")
 		return
 
 	var/coterie_key = "[ckey]_[client.prefs.default_slot]"
@@ -296,16 +298,6 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 	coterie.save_coterie()
 	client.prefs.coterie_key = coterie_key
 	client.prefs.save_character()
-	coterie.ui_interact(src)
-
-/mob/proc/view_coterie()
-	set name = "View Coterie"
-	set category = "IC"
-
-	var/datum/coterie/coterie = get_coterie()
-	if(!coterie)
-		to_chat(src, span_warning("You are not in a coterie."))
-		return
 	coterie.ui_interact(src)
 
 /datum/coterie_admin_panel
@@ -351,9 +343,6 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 ADMIN_VERB(view_coteries, R_ADMIN, "View Coteries", "View all active coteries.", ADMIN_CATEGORY_SECOND_CITY)
 	var/datum/coterie_admin_panel/panel = new()
 	panel.ui_interact(user.mob)
-
-/mob
-	var/datum/coterie/coterie = null
 
 /mob/proc/get_coterie()
 	if(coterie)
