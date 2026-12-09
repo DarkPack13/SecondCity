@@ -68,8 +68,8 @@
 	alt_job_titles = save_data?["alt_job_titles"] // ALTERNATIVE_JOB_TITLES
 	// discipline_levels is loaded in the parent proc, since validate_quirks() there depends on it.
 	coterie_key = save_data?["coterie_key"]
-	save_data["persistent_phone_number"] = persistent_phone_number
-	save_data["persistent_contacts"] = persistent_contacts
+	persistent_phone_number = save_data?["persistent_phone_number"]
+	persistent_contacts = save_data?["persistent_contacts"] || list()
 
 /// Returns the ids of every discipline this character will spawn with.
 /datum/preferences/proc/get_discipline_ids()
@@ -102,6 +102,6 @@
 	save_data["alt_job_titles"] = alt_job_titles // ALTERNATIVE_JOB_TITLES
 	save_data["discipline_levels"] = discipline_levels
 	save_data["coterie_key"] = coterie_key
-	persistent_phone_number = save_data?["persistent_phone_number"]
-	persistent_contacts = save_data?["persistent_contacts"] || list()
+	save_data["persistent_phone_number"] = persistent_phone_number
+	save_data["persistent_contacts"] = persistent_contacts
 	savefile.save()
