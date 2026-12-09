@@ -247,13 +247,13 @@ export const Coterie = (props) => {
                 </>
               )}
               <Stack.Item>
-                <Button
+                <Button.Confirm
                   icon={is_leader ? 'skull' : 'right-from-bracket'}
                   color="bad"
                   onClick={() => act('leave')}
                 >
                   {is_leader ? 'Disband' : 'Leave'}
-                </Button>
+                </Button.Confirm>
               </Stack.Item>
             </Stack>
           </Stack.Item>

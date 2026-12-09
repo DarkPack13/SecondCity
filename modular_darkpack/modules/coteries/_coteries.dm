@@ -169,26 +169,27 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 				to_chat(user, span_warning("Noone nearby is eligible to join the coterie."))
 				return FALSE
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Who do you want to invite?", "Invite to Coterie", nearby_mobs)
-			if(!target?.client)
+			if(!target?.client || !do_after(user, 5 SECONDS, target))
 				return FALSE
 			var/datum/subsplat/vampire_clan/target_clan = get_vampire_clan(target.client.prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))
 			var/datum/subsplat/vampire_clan/displayed_clan = target_clan
-			var/list/clan_choices = list()
-			for(var/clan_name in GLOB.vampire_clan_list)
-				clan_choices += clan_name
-			var/chosen_name = tgui_input_list(target, "You have been invited to join a coterie. Your clan will be visible to other members. You may select a clan to display in place of your own, or cancel to decide whether to reveal your true clan.", "Disguise Clan", clan_choices)
-			if(!chosen_name)
-				var/reveal_response = tgui_alert(target, "You did not choose a disguise. Do you want other members to see that you are Baali?", "Reveal Clan?", list("Yes", "No"))
-				if(reveal_response != "Yes")
-					to_chat(target, span_notice("You declined the invitation to join [name]."))
-					to_chat(user, span_notice("[target.real_name] declined the invitation to join [name]."))
-					return FALSE
-			displayed_clan = get_vampire_clan(GLOB.vampire_clan_list[chosen_name])
 			var/response = tgui_alert(target, "[user.real_name] is inviting you to join their coterie. Your character's full name, clan, phone number, and online status will be visible to other members if you accept.", "Coterie Invitation", list("Accept", "Decline"))
 			if(response != "Accept")
 				to_chat(target, span_notice("You declined the invitation to join [name]."))
 				to_chat(user, span_notice("[target.real_name] declined the invitation to join [name]."))
 				return FALSE
+			if(target.coterie)
+				var/in_coterie = tgui_alert(target, "You are already in a coterie, would you like to leave it?.", "Coterie Conflict", list("Yes, Leave", "Nevermind, stay"))
+				if(in_coterie == "Yes, Leave")
+					leave_coterie(target)
+				else
+					return TRUE
+			var/reveal_response = tgui_alert(target, "Would you like to diguise your Clan to the coterie?", "Reveal Clan?", list("Yes", "No"))
+			if(reveal_response == "Yes")
+				var/chosen_name = tgui_input_list(target, "You have been invited to join a coterie. Your clan will be visible to other members. You may select a clan to display in place of your own, or cancel to decide whether to reveal your true clan.", "Disguise Clan", GLOB.vampire_clan_list)
+				if(!chosen_name)
+					return FALSE
+				displayed_clan = get_vampire_clan(GLOB.vampire_clan_list[chosen_name])
 			target.client.prefs.coterie_key = key
 			target.client.prefs.save_character()
 			target.coterie = src
@@ -226,31 +227,36 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			SStgui.update_uis(src)
 			return TRUE
 		if("leave")
-			if(leader == user.client?.ckey)
-				var/response = tgui_alert(user, "You are the leader. Leaving will disband [name] for all members. Are you sure?", "Disband Coterie", list("Disband", "Cancel"))
-				if(response != "Disband")
-					return FALSE
-				for(var/member_ckey in members)
-					var/client/member_client = GLOB.directory[member_ckey]
-					if(member_client)
-						to_chat(member_client.mob, span_warning("[name] has been disbanded."))
-						member_client.mob.coterie = null
-						member_client.prefs.coterie_key = null
-						member_client.prefs.save_character()
-				var/datum/json_savefile/coterie_savefile = GLOB.coterie_controller.get_savefile()
-				coterie_savefile.remove_entry(key)
-				coterie_savefile.save()
-				GLOB.coterie_controller.registry -= key
-				SStgui.close_uis(src)
+			if(leave_coterie(user))
+				SStgui.close_user_uis(user, src)
 				return TRUE
-			members -= user.client?.ckey
-			save_coterie()
-			user.coterie = null
-			user.client.prefs.coterie_key = null
-			user.client.prefs.save_character()
-			to_chat(user, span_notice("You have left [name]."))
-			SStgui.close_user_uis(user, src)
-			return TRUE
+			return FALSE
+
+/datum/coterie/proc/leave_coterie(mob/user)
+	if(leader == user.client?.ckey)
+		var/response = tgui_alert(user, "You are the leader. Leaving will disband [name] for all members. Are you sure?", "Disband Coterie", list("Disband", "Cancel"))
+		if(response != "Disband")
+			return FALSE
+		for(var/member_ckey in members)
+			var/client/member_client = GLOB.directory[member_ckey]
+			if(member_client)
+				to_chat(member_client.mob, span_warning("[name] has been disbanded."))
+				member_client.mob.coterie = null
+				member_client.prefs.coterie_key = null
+				member_client.prefs.save_character()
+		var/datum/json_savefile/coterie_savefile = GLOB.coterie_controller.get_savefile()
+		coterie_savefile.remove_entry(key)
+		coterie_savefile.save()
+		GLOB.coterie_controller.registry -= key
+		SStgui.close_uis(src)
+		return TRUE
+	members -= user.client?.ckey
+	save_coterie()
+	user.coterie = null
+	user.client.prefs.coterie_key = null
+	user.client.prefs.save_character()
+	to_chat(user, span_notice("You have left [name]."))
+	return TRUE
 
 /mob/proc/view_coterie()
 	set name = "View Coterie"
