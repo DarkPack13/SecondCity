@@ -3,7 +3,7 @@
 	desc = "An identification card allowing its holder to own and operate motor vehicles. Doubles as a valid form of identification."
 	icon_state = "drivers"
 
-	var/issuing_state = "California"
+	var/issuing_state = DEFAULT_STATE_NAME
 	var/organ_donor
 
 	var/additional_text = ""
@@ -20,7 +20,7 @@
 		issuing_state = user.dna.state_of_origin
 
 /obj/item/identification/drivers_license/get_owner_information(mob/user)
-	var/id_examine = span_slightly_larger(separator_hr("You examine [src]...</em>"))
+	var/id_examine = span_slightly_larger(separator_hr("You examine [src]..."))
 	id_examine += "<div class='img_by_text_container'>"
 	id_examine += "[icon2html(get_owner_id_photo(), user, extra_classes = "hugeicon")]"
 	id_examine += "<div class='img_text'>"
@@ -43,7 +43,7 @@
 
 /obj/item/identification/drivers_license/state_issued_id
 	name = "state issued identification"
-	desc = "An identification card issued by the state of California to serve as a valid form of identification. <b>Does NOT qualify as a license to drive!</b>"
+	desc = "An identification card issued by the state of " + DEFAULT_STATE_NAME + " to serve as a valid form of identification. <b>Does NOT qualify as a license to drive!</b>"
 	icon_state = "state_id"
 	additional_text = span_boldwarning("NOT APPROVED TO OPERATE MOTOR VEHICLES")
 
