@@ -88,7 +88,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 /datum/coterie/ui_state(mob/user)
 	return GLOB.always_state
 
-/datum/coterie/ui_data(mob/user)
+/datum/coterie/ui_static_data(mob/user)
 	var/list/data = list()
 	data["name"] = name
 	data["leader_name"] = members[leader] || "Unknown"
@@ -99,9 +99,9 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 	data["can_retake"] = COOLDOWN_FINISHED(src, portrait_cooldown)
 	var/list/member_list = list()
 	for(var/member_ckey in members)
-		var/is_online = !!(GLOB.directory[member_ckey])
+		var/client/member_client = GLOB.directory[member_ckey]
+		var/is_online = !!(member_client && (member_client.mob.real_name == members[member_ckey]))
 		if(is_online)
-			var/client/member_client = GLOB.directory[member_ckey]
 			var/needs_save = FALSE
 			var/phone = member_client?.prefs?.persistent_phone_number
 			if(phone && phone_numbers[member_ckey] != phone)
@@ -154,7 +154,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			var/new_name = tgui_input_text(user, "Enter a new name for your coterie.", "Rename Coterie", name, max_length = 64)
 			if(!new_name || !length(new_name))
 				return FALSE
-			name = new_name
+			name = permissive_sanitize_name(new_name)
 			save_coterie()
 			SStgui.update_uis(src)
 			return TRUE
@@ -163,20 +163,20 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 				return FALSE
 			var/list/nearby_mobs = list()
 			for(var/mob/living/carbon/human/nearby_mob in oview(7, user))
-				if(nearby_mob.client && nearby_mob != user && get_vampire_splat(nearby_mob))
+				if(nearby_mob.client && nearby_mob != user)
 					nearby_mobs += nearby_mob
 			if(!length(nearby_mobs))
-				to_chat(user, span_warning("Noone nearby is eligible to join the coterie."))
+				to_chat(user, span_warning("No one nearby is eligible to join the coterie."))
 				return FALSE
 			var/mob/living/carbon/human/target = tgui_input_list(user, "Who do you want to invite?", "Invite to Coterie", nearby_mobs)
 			if(!target?.client || !do_after(user, 5 SECONDS, target))
 				return FALSE
-			var/datum/subsplat/vampire_clan/target_clan = get_vampire_clan(target.client.prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))
+			var/datum/subsplat/vampire_clan/target_clan = get_vampire_splat(target)
 			var/datum/subsplat/vampire_clan/displayed_clan = target_clan
-			var/response = tgui_alert(target, "[user.real_name] is inviting you to join their coterie. Your character's full name, clan, phone number, and online status will be visible to other members if you accept.", "Coterie Invitation", list("Accept", "Decline"))
+			var/response = tgui_alert(target, "[user.name] is inviting you to join their coterie. Your character's full name, clan, phone number, and online status will be visible to other members if you accept.", "Coterie Invitation", list("Accept", "Decline"))
 			if(response != "Accept")
 				to_chat(target, span_notice("You declined the invitation to join [name]."))
-				to_chat(user, span_notice("[target.real_name] declined the invitation to join [name]."))
+				to_chat(user, span_notice("[target.name] declined the invitation to join [name]."))
 				return FALSE
 			if(target.coterie)
 				var/in_coterie = tgui_alert(target, "You are already in a coterie, would you like to leave it?.", "Coterie Conflict", list("Yes, Leave", "Nevermind, stay"))
@@ -185,11 +185,15 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 				else
 					return TRUE
 			var/reveal_response = tgui_alert(target, "Would you like to diguise your Clan to the coterie?", "Reveal Clan?", list("Yes", "No"))
-			if(reveal_response == "Yes")
+			if(reveal_response == "Yes" || isnull(displayed_clan))
 				var/chosen_name = tgui_input_list(target, "You have been invited to join a coterie. Your clan will be visible to other members. You may select a clan to display in place of your own, or cancel to decide whether to reveal your true clan.", "Disguise Clan", GLOB.vampire_clan_list)
 				if(!chosen_name)
 					return FALSE
 				displayed_clan = get_vampire_clan(GLOB.vampire_clan_list[chosen_name])
+			if(isnull(displayed_clan))
+				to_chat(target, span_notice("You can't join a Coterie without a Clan."))
+				to_chat(user, span_notice("[target.name] declined the invitation to join [name]."))
+				return FALSE
 			target.client.prefs.coterie_key = key
 			target.client.prefs.save_character()
 			target.coterie = src
@@ -201,7 +205,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 			phone_numbers[target.client.ckey] = target.client.prefs.persistent_phone_number
 			capture_portrait(target)
 			save_coterie()
-			to_chat(user, span_notice("[target.real_name] has joined [name]."))
+			to_chat(user, span_notice("[target.name] has joined [name]."))
 			to_chat(target, span_notice("You joined [name]."))
 			return TRUE
 		if("kick")
