@@ -3,7 +3,7 @@
 	desc = "An identification card allowing its holder to own and operate motor vehicles. Doubles as a valid form of identification."
 	icon_state = "drivers"
 
-	var/issuing_state = DEFAULT_STATE_NAME
+	var/issuing_state = "California"
 	var/organ_donor
 
 	var/additional_text = ""
@@ -19,12 +19,8 @@
 	if(user.dna.country_of_origin == "United States")
 		issuing_state = user.dna.state_of_origin
 
-/obj/item/identification/drivers_license/examine(mob/user)
-	. = ..()
-	if(!owner)
-		return
-
-	var/id_examine = span_slightly_larger(separator_hr("You examine [src]..."))
+/obj/item/identification/drivers_license/get_owner_information(mob/user)
+	var/id_examine = span_slightly_larger(separator_hr("You examine [src]...</em>"))
 	id_examine += "<div class='img_by_text_container'>"
 	id_examine += "[icon2html(get_owner_id_photo(), user, extra_classes = "hugeicon")]"
 	id_examine += "<div class='img_text'>"
@@ -43,18 +39,11 @@
 	id_examine += "</div>" // container
 	id_examine += "</div>" // text
 
-	. += boxed_message(id_examine)
-	if(our_human == user)
-		return
-
-	if(fake)
-		var/roll_result = examine_roll.st_roll(user, src)
-		if(roll_result == ROLL_SUCCESS)
-			. += span_boldwarning("It looks like a crude counterfeit; this document is forged!")
+	return boxed_message(id_examine)
 
 /obj/item/identification/drivers_license/state_issued_id
 	name = "state issued identification"
-	desc = "An identification card issued by the state of " + DEFAULT_STATE_NAME + " to serve as a valid form of identification. <b>Does NOT qualify as a license to drive!</b>"
+	desc = "An identification card issued by the state of California to serve as a valid form of identification. <b>Does NOT qualify as a license to drive!</b>"
 	icon_state = "state_id"
 	additional_text = span_boldwarning("NOT APPROVED TO OPERATE MOTOR VEHICLES")
 

@@ -1,8 +1,8 @@
 /obj/item/identification/passport
 	name = "passport"
 	desc = "A book with someone's license, photo, and identifying information. Don't lose it!"
-	icon_state = "passport1"
 	base_icon_state = "passport"
+	icon_state = "passport1"
 
 	/// Country of origin for the passport holder
 	var/country_of_origin = "United States"
@@ -11,14 +11,15 @@
 	. = ..()
 
 	country_of_origin = user.dna.country_of_origin
-	icon_state = pick(base_icon_state, "[base_icon_state]1")
+	if(country_of_origin == "United States")
+		country_of_origin = "[user.dna.state_of_origin], United States"
+	icon_state = pick("[base_icon_state]1", base_icon_state)
 
 /obj/item/identification/passport/examine(mob/user)
 	. = ..()
-	if(!owner)
-		return
-
 	flick("[base_icon_state]0", src)
+
+/obj/item/identification/passport/get_owner_information(mob/user)
 	var/id_examine = span_slightly_larger(separator_hr("You examine [src]...</em>"))
 	id_examine += "<div class='img_by_text_container'>"
 	id_examine += "[icon2html(get_owner_id_photo(), user, extra_classes = "hugeicon")]"
@@ -34,11 +35,4 @@
 	id_examine += "</div>" // container
 	id_examine += "</div>" // text
 
-	. += boxed_message(id_examine)
-	if(our_human == user)
-		return
-
-	if(fake)
-		var/roll_result = examine_roll.st_roll(user, src)
-		if(roll_result == ROLL_SUCCESS)
-			. += span_boldwarning("It looks like a crude counterfeit; this document is forged!")
+	return boxed_message(id_examine)
