@@ -280,7 +280,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 		return
 
 	var/coterie_key = "[ckey]_[client.prefs.default_slot]"
-	var/display_name = "[splittext(real_name, " ")[1]]'s Coterie"
+	var/display_name = "[first_name(real_name)]'s Coterie"
 	coterie = GLOB.coterie_controller.create(coterie_key, display_name, ckey, real_name)
 	var/datum/subsplat/vampire_clan/clan = get_vampire_clan(client.prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))
 	coterie.clan_icons[ckey] = clan?.icon
