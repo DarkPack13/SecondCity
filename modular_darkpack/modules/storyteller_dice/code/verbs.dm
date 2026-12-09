@@ -40,7 +40,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 	if(isnull(bonus_dice))
 		return
 
-	var/difficulty = tgui_input_number(src, "Input roll difficulty.", "Difficulty", 6, ROLL_DIFFICULTY_MAX, ROLL_DIFFICULTY_MIN)
+	var/difficulty = tgui_input_number(usr, "Input roll difficulty.", "Difficulty", 6, ROLL_DIFFICULTY_MAX, ROLL_DIFFICULTY_MIN)
 	if(isnull(difficulty))
 		return
 
