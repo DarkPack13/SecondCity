@@ -264,10 +264,7 @@ GLOBAL_DATUM_INIT(coterie_controller, /datum/coterie_controller, new())
 	to_chat(user, span_notice("You have left [name]."))
 	return TRUE
 
-/mob/proc/view_coterie()
-	set name = "View Coterie"
-	set category = "IC"
-
+GAME_VERB_PROC(/mob, view_coterie, "View Coterie", "IC")
 	var/datum/coterie/coterie = get_coterie()
 	if(coterie)
 		coterie.ui_interact(src)
