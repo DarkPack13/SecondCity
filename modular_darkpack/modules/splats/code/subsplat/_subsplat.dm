@@ -1,5 +1,3 @@
-// DARKPACK TODO - This should include clans.
-
 /**
  * # Subsplat
  *
@@ -12,19 +10,18 @@
 /datum/subsplat
 	abstract_type = /datum/subsplat
 
-	/// Name of the splat
+	/// Name of the subsplat
 	var/name
-	/// Description of what the splat is and what it does
+	/// Description of what the subsplat is and what it does
 	var/desc
 	/// If set, the roleplay level that is displayed in preferences as a guide to players.
 	var/roleplay_level
 	/// ID for trait sources and whatnot
 	var/id
 
-	/// List of traits that are applied to members of this subsplat.
-	/// Used for simple features that only need flags
+	/// Traits applied to members of this subsplat. Used for simple features that only need flags
 	var/list/subsplat_traits
-	/// List of quirk types that are applied to members of this subsplat on spawn. These cannot also be selected in preferences.
+	/// Quirk types applied to members of this subsplat. These cannot also be selected in preferences.
 	/// Used for complex features that may need to react to events and store variables, or if the feature is already a quirk
 	var/list/subsplat_quirks
 
@@ -56,6 +53,7 @@
  */
 /datum/subsplat/proc/on_lose(mob/living/carbon/human/losing_mob)
 	SHOULD_CALL_PARENT(TRUE)
+
 	UnregisterSignal(losing_mob, list(COMSIG_MOB_LOGIN, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED))
 
 	// Remove unique subsplat features
@@ -63,9 +61,6 @@
 		REMOVE_TRAIT(losing_mob, trait, SUBSPLAT_TRAIT)
 	for (var/quirk in subsplat_quirks)
 		losing_mob.remove_quirk(quirk)
-
-	return
-
 
 /**
  * Applies subsplat-specific effects when the

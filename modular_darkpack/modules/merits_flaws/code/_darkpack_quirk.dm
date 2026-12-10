@@ -1,17 +1,17 @@
 /datum/quirk/darkpack
 	abstract_type = /datum/quirk/darkpack
 	darkpack_allowed = TRUE
-	/// List of splats (vampire clans/types) this quirk is allowed for. Null = all allowed
+	/// IDs of splats this quirk is allowed for. Null = all allowed
 	var/list/allowed_splats
-	/// List of splats this quirk is explicitly forbidden for
+	/// IDs of splats this quirk is explicitly forbidden for
 	var/list/forbidden_splats
-	/// Excluded clans from this quirk (exclusive to vampire). E.g "Cappadocians cannot take this flaw"
-	var/list/excluded_clans
-	/// Included clans for this quirk (exclusive to vampire). E.g "Only Cappadocians can take this flaw"
-	var/list/included_clans
-	/// Included disciplines for this quirk (exclusive to vampire). E.g "Only those with atleast 1 point of Vicissitude can take this flaw"
+	/// IDs of subsplats allowed to take this quirk. E.g. "Only Cappadocians can take this flaw". Mutually exclusive with forbidden_subsplats.
+	var/list/allowed_subsplats
+	/// IDs of subsplats not allowed to take this quirk. E.g. "Cappadocians cannot take this flaw". Mutually exclusive with allowed_subsplats.
+	var/list/forbidden_subsplats
+	/// IDs of included disciplines for this quirk (exclusive to vampire). E.g "Only those with atleast 1 point of Vicissitude can take this flaw"
 	var/list/included_disciplines
-	/// Included disciplines for this quirk (exclusive to vampire). E.g "Only those without atleast 1 point of Vicissitude can take this flaw"
+	/// IDs of included disciplines for this quirk (exclusive to vampire). E.g "Only those without atleast 1 point of Vicissitude can take this flaw"
 	var/list/excluded_disciplines
 	/// Minimum Generation
 	var/minimum_generation
@@ -51,7 +51,7 @@
 	if(!..())
 		return FALSE
 
-	if(!forbidden_splats && !allowed_splats && !excluded_clans)
+	if(!forbidden_splats && !allowed_splats && !forbidden_subsplats)
 		return TRUE
 
 	var/datum/splat/splat_path = GLOB.splat_prototypes[mob_splat]
@@ -67,20 +67,20 @@
 	return TRUE
 
 /datum/quirk/darkpack/proc/is_clan_appropriate(datum/subsplat/vampire_clan/clan)
-	if(!excluded_clans && !included_clans)
-		return TRUE
-
 	if(!clan)
-		return TRUE
-
-	if(excluded_clans && (clan.id in excluded_clans))
-		return FALSE
+		return isnull(allowed_subsplats)
 
 	// Cannot select quirks which are automatically given by the Clan
 	if(type in clan.subsplat_quirks)
 		return FALSE
 
-	if(included_clans && !(clan.id in included_clans))
+	if(!forbidden_subsplats && !allowed_subsplats)
+		return TRUE
+
+	if(forbidden_subsplats && (clan.id in forbidden_subsplats))
+		return FALSE
+
+	if(allowed_subsplats && !(clan.id in allowed_subsplats))
 		return FALSE
 
 	return TRUE

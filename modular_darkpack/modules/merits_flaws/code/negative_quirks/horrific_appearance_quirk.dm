@@ -11,7 +11,7 @@
 	gain_text = span_notice("Your corpsely body shows signs of accelerated decay!")
 	lose_text = span_notice("The skin on your corpsely flesh returns to normal.")
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_CAPPADOCIAN)
+	allowed_subsplats = list(VAMPIRE_CLAN_CAPPADOCIAN)
 	icon = FA_ICON_SKULL
 	failure_message = "The skin on your corpsely flesh returns to normal."
 	quirk_flags = QUIRK_CHANGES_APPEARANCE

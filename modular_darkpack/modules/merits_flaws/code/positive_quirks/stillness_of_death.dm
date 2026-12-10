@@ -12,7 +12,7 @@
 	gain_text = span_notice("You feel brave enough to hide by pretending to be a statue.")
 	lose_text = span_notice("You don't want to hide as a statue anymore.")
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_GARGOYLE)
+	allowed_subsplats = list(VAMPIRE_CLAN_GARGOYLE)
 	icon = FA_ICON_MOUNTAIN
 	failure_message = "You don't want to hide as a statue anymore."
 

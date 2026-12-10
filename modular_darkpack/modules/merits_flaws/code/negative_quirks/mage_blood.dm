@@ -6,7 +6,7 @@
 	value = -5
 	icon = FA_ICON_MAGIC_WAND_SPARKLES
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_TREMERE)
+	allowed_subsplats = list(VAMPIRE_CLAN_TREMERE)
 
 /datum/quirk/darkpack/mage_blood/add(client/client_source)
 	var/datum/splat/vampire/kindred/kindred_splat = get_kindred_splat(quirk_holder)
