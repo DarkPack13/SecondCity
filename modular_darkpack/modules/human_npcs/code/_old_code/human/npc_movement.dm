@@ -1,5 +1,3 @@
-
-
 /obj/effect/landmark/npcbeacon
 	name = "NPC beacon"
 	var/directionwalk
@@ -48,28 +46,9 @@
 	if (istype(last_attacker, /mob/living/simple_animal/hostile))
 		var/mob/living/simple_animal/hostile/HS = last_attacker
 		if(HS.my_creator)
-			SEND_SIGNAL(HS.my_creator, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
-			HS.my_creator.killed_count += 1
-			if(!HS.my_creator.warrant && !HS.my_creator.ignores_warrant)
-				if(HS.my_creator.killed_count >= 5)
-					HS.my_creator.warrant = TRUE
-					SEND_SOUND(HS.my_creator, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
-					to_chat(HS.my_creator, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
-				else
-					SEND_SOUND(HS.my_creator, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
-					to_chat(HS.my_creator, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))
+			punish_killer(HS.my_creator)
 	else if (ishuman(last_attacker))
-		var/mob/living/carbon/human/HM = last_attacker
-		SEND_SIGNAL(HM, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
-		HM.killed_count += 1
-		if(!HM.warrant && !HM.ignores_warrant)
-			if(HM.killed_count >= 5)
-				HM.warrant = TRUE
-				SEND_SOUND(HM, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
-				to_chat(HM, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
-			else
-				SEND_SOUND(HM, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
-				to_chat(HM, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))
+		punish_killer(last_attacker)
 
 	. = ..()
 

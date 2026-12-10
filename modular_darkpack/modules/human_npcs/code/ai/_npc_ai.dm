@@ -255,14 +255,4 @@
 
 	var/mob/living/carbon/human/last_attacker_human = astype(last_attacker)
 	if(last_attacker_human)
-		SEND_SIGNAL(last_attacker_human, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
-
-		last_attacker_human.killed_count += 1
-		if(!last_attacker_human.warrant && !last_attacker_human.ignores_warrant)
-			if(last_attacker_human.killed_count >= 5)
-				last_attacker_human.warrant = TRUE
-				SEND_SOUND(last_attacker_human, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
-				to_chat(last_attacker_human, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
-			else
-				SEND_SOUND(last_attacker_human, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
-				to_chat(last_attacker_human, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))
+		punish_killer(last_attacker)

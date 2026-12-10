@@ -39,6 +39,20 @@
 	for(var/mob/living/carbon/human/npc/nearby_npc in oviewers(search_range, victim || criminal))
 		nearby_npc.witness_crime(crime)
 
+/mob/living/carbon/human/npc/proc/punish_killer(mob/living/carbon/human/killer)
+	if(!istype(killer))
+		return
+
+	SEND_SIGNAL(killer, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
+	killer.killed_count += 1
+	if(!killer.warrant && !killer.ignores_warrant)
+		if(killer.killed_count >= 5)
+			killer.warrant = TRUE
+			SEND_SOUND(killer, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
+			to_chat(killer, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
+		else
+			SEND_SOUND(killer, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
+			to_chat(killer, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))
 
 /datum/crime_report
 	var/crime_type
