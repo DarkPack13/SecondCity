@@ -1,7 +1,7 @@
 /datum/unit_test/clan_quirk_sanity
 
 /datum/unit_test/clan_quirk_sanity/Run()
-	for (var/datum/subsplat/vampire_clan/vampire_clan as anything in assoc_to_values(GLOB.vampire_clans))
+	for (var/datum/subsplat/vampire_clan/vampire_clan as anything in get_vampire_clans())
 		for (var/quirk_type as anything in vampire_clan.subsplat_quirks)
 			var/datum/quirk/darkpack/quirk = allocate(quirk_type)
 			// Prevents quirks from excluding clans that have them added in subsplat_quirks

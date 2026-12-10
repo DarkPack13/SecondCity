@@ -3,23 +3,20 @@
 
 	//var/tribe_trait
 
-/**
- * Gets the singleton of an tribe
- * from its name, typepath, or returns the
- * argument if given a tribe singleton.
- *
- * Arguments:
- * * tribe_identifier - Name, typepath, or singleton of the tribe being retrieved
- */
 /proc/get_fera_tribe(tribe_identifier)
 	RETURN_TYPE(/datum/subsplat/werewolf/tribe)
 
-	if (ispath(tribe_identifier))
-		return GLOB.fera_tribes[tribe_identifier]
-	else if (istext(tribe_identifier))
-		return GLOB.fera_tribes[GLOB.tribes_list[tribe_identifier]]
-	else
-		return tribe_identifier
+	return astype(get_subsplat(tribe_identifier), /datum/subsplat/werewolf/tribe)
+
+/proc/get_fera_tribes()
+	RETURN_TYPE(/list/datum/subsplat/werewolf/tribe)
+
+	return get_subsplat_group(/datum/subsplat/werewolf/tribe)
+
+/proc/get_fera_tribe_names()
+	RETURN_TYPE(/list)
+
+	return get_subsplat_group_names(/datum/subsplat/werewolf/tribe)
 
 /**
  * Gives the human a tribe, applying

@@ -15,23 +15,20 @@
 /datum/subsplat/werewolf/auspice/proc/rank_requirments(list/renown)
 	return 0
 
-/**
- * Gets the singleton of an Auspice
- * from its name, typepath, or returns the
- * argument if given a Auspice singleton.
- *
- * Arguments:
- * * auspice_identifier - Name, typepath, or singleton of the Auspice being retrieved
- */
 /proc/get_fera_auspice(auspice_identifier)
 	RETURN_TYPE(/datum/subsplat/werewolf/auspice)
 
-	if (ispath(auspice_identifier))
-		return GLOB.auspices[auspice_identifier]
-	else if (istext(auspice_identifier))
-		return GLOB.auspices[GLOB.auspices_list[auspice_identifier]]
-	else
-		return auspice_identifier
+	return astype(get_subsplat(auspice_identifier), /datum/subsplat/werewolf/auspice)
+
+/proc/get_fera_auspices()
+	RETURN_TYPE(/list/datum/subsplat/werewolf/auspice)
+
+	return get_subsplat_group(/datum/subsplat/werewolf/auspice)
+
+/proc/get_fera_auspice_names()
+	RETURN_TYPE(/list)
+
+	return get_subsplat_group_names(/datum/subsplat/werewolf/auspice)
 
 /**
  * Gives the human a Auspice, applying

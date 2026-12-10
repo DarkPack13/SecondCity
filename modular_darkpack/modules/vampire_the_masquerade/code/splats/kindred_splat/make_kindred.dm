@@ -24,7 +24,7 @@
 	var/datum/subsplat/vampire_clan/childe_clan = sire_splat.clan
 	// 5% chance of childer being Caitiff instead of their sire's Clan
 	if (!always_same_clan && prob(5))
-		childe_clan = GLOB.vampire_clans[/datum/subsplat/vampire_clan/caitiff]
+		childe_clan = get_vampire_clan(/datum/subsplat/vampire_clan/caitiff)
 
 	return make_kindred(sire_splat.generation + 1, childe_clan, sire)
 

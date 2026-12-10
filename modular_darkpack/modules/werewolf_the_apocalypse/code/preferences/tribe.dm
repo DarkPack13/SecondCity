@@ -7,7 +7,7 @@
 /datum/preference/choiced/subsplat/fera_tribe/init_possible_values()
 	var/list/pref_list = list()
 	// Key is type path not singleton
-	for(var/datum/subsplat/werewolf/tribe/key as anything in GLOB.fera_tribes)
+	for(var/datum/subsplat/werewolf/tribe/key as anything in get_fera_tribes())
 		if(key::fera_restriction != splat_id)
 			continue
 		UNTYPED_LIST_ADD(pref_list, key::name)

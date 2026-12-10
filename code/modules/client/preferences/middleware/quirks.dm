@@ -210,7 +210,7 @@
 	return total_cost
 
 /datum/preference_middleware/quirks/proc/get_subsplat_compatibility()
-	var/list/subsplat_blacklist= list()
+	var/list/subsplat_blacklist = list()
 	var/clan_name = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
 
 	if(!clan_name)
