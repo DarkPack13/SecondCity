@@ -33,6 +33,9 @@
 
 	//before going any further, roll either conscience or conviction to determine if we actually lose path/humanity
 	if(humanity_change < 0)
+		//Harder for someone in Golconda to rationalize intentional killing, you're supposed to use WP to prevent doing such actions. v20, p.300
+		if(HAS_TRAIT(owner, TRAIT_GOLCONDA))
+			difficulty++
 		var/stat_to_roll = is_enlightenment ? STAT_CONVICTION : STAT_CONSCIENCE
 		var/datum/storyteller_roll/degeneration_roll = new()
 		degeneration_roll.applicable_stats = list(stat_to_roll)
@@ -76,5 +79,7 @@
 				to_chat(owner, span_danger("You feel the Beast gnawing at the edges of your mind..."))
 			if (9)
 				to_chat(owner, span_warning("As you fall from your perfect [path], you feel the Beast [is_enlightenment ? "taking power over" : "reawakening in"] a dark corner of your soul."))
+	if(HAS_TRAIT(owner, TRAIT_GOLCONDA) && !owner.can_set_golconda())
+		owner.set_golconda(FALSE, owner.client.prefs)
 
-	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change)
+	SEND_SIGNAL(owner, COMSIG_LIVING_CHANGED_HUMANITY, humanity_change, new_humanity)

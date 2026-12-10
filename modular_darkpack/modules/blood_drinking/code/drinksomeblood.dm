@@ -18,6 +18,9 @@
 				remove_drinking_overlay(drunk_from)
 				return
 
+	if(HAS_TRAIT(src, TRAIT_GOLCONDA) && (drunk_from.blood_volume < BLOOD_VOLUME_SAFE))
+		remove_drinking_overlay(drunk_from)
+		return
 
 	if(HAS_TRAIT(src, TRAIT_BLOODY_SUCKER))
 		src.emote("moan")
@@ -35,7 +38,6 @@
 	if(drunk_from.bloodpool <= 0 && !check_can_drink_dry(drunk_from))
 		remove_drinking_overlay(drunk_from)
 		return
-
 
 	if(drunk_from.bloodpool <= 1 && drunk_from.maxbloodpool > 1)
 		to_chat(src, span_warning("You feel small amount of <b>BLOOD</b> in your victim."))
