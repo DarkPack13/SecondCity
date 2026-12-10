@@ -11,8 +11,8 @@
 		/datum/discipline/presence,
 		/datum/discipline/serpentis
 	)
-	subsplat_traits = list(
-		TRAIT_LIGHT_WEAKNESS
+	subsplat_quirks = list(
+		/datum/quirk/darkpack/light_sensitive
 	)
 	male_clothes = /obj/item/clothing/under/vampire/slickback
 	female_clothes = /obj/item/clothing/under/vampire/burlesque

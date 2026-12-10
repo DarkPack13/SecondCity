@@ -10,8 +10,8 @@
 		/datum/discipline/dominate,
 		/datum/discipline/necromancy
 	)
-	subsplat_traits = list(
-		TRAIT_PAINFUL_VAMPIRE_KISS
+	subsplat_quirks = list(
+		/datum/quirk/darkpack/grip_of_the_damned
 	)
 	male_clothes = /obj/item/clothing/under/vampire/suit
 	female_clothes = /obj/item/clothing/under/vampire/suit/female

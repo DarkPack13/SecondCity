@@ -7,6 +7,7 @@ GLOBAL_LIST_EMPTY(madness_network)
 	icon = "malkavian"
 	curse = "Insanity."
 	roleplay_level = "Advanced"
+	subsplat_quirks = list(/datum/quirk/darkpack/derangement)
 	sense_the_sin_text = "frightens people near them."
 	clan_disciplines = list(
 		/datum/discipline/auspex,
@@ -35,8 +36,6 @@ GLOBAL_LIST_EMPTY(madness_network)
 	var/datum/action/cooldown/malk_speech/malk_font = new(gaining_mob)
 	malk_font.Grant(gaining_mob)
 
-	gaining_mob.add_quirk(/datum/quirk/darkpack/derangement)
-
 	GLOB.madness_network += gaining_mob
 	RegisterSignal(gaining_mob, COMSIG_MOB_SAY, PROC_REF(handle_say))
 	RegisterSignal(gaining_mob, COMSIG_MOVABLE_HEAR, PROC_REF(handle_hear))
@@ -49,8 +48,6 @@ GLOBAL_LIST_EMPTY(madness_network)
 		if (!istype(malkavian_action, /datum/action/cooldown/malk_hivemind) && !istype(malkavian_action, /datum/action/cooldown/malk_speech))
 			continue
 		malkavian_action.Remove(losing_mob)
-
-	losing_mob.remove_quirk(/datum/quirk/darkpack/derangement)
 
 	GLOB.madness_network -= losing_mob
 	UnregisterSignal(losing_mob, COMSIG_MOB_SAY)

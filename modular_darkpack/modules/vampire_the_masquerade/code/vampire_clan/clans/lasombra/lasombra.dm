@@ -12,8 +12,10 @@
 	)
 	subsplat_traits = list(
 		TRAIT_REJECTED_BY_TECHNOLOGY,
-		TRAIT_NO_MIRROR_REFLECTION,
 		TRAIT_INVISIBLE_TO_CAMERA
+	)
+	subsplat_quirks = list(
+		/datum/quirk/darkpack/cast_no_reflection
 	)
 	male_clothes = /obj/item/clothing/under/vampire/emo
 	female_clothes = /obj/item/clothing/under/vampire/business

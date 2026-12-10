@@ -10,4 +10,3 @@
 	mob_trait = TRAIT_NO_MIRROR_REFLECTION
 	icon = FA_ICON_PERSON_THROUGH_WINDOW
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_LASOMBRA)

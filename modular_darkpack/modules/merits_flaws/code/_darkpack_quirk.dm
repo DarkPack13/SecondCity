@@ -76,6 +76,10 @@
 	if(excluded_clans && (clan.id in excluded_clans))
 		return FALSE
 
+	// Cannot select quirks which are automatically given by the Clan
+	if(type in clan.subsplat_quirks)
+		return FALSE
+
 	if(included_clans && !(clan.id in included_clans))
 		return FALSE
 
