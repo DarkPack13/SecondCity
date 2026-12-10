@@ -1,5 +1,8 @@
 /datum/subsplat/vampire_clan
 	abstract_type = /datum/subsplat/vampire_clan
+
+	preference = /datum/preference/choiced/subsplat/vampire_clan
+
 	/// The icon for this clan. Used in preferences.
 	var/icon
 	/// Description of the Clan's supernatural curse

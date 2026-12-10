@@ -24,6 +24,8 @@
 	/// Quirk types applied to members of this subsplat. These cannot also be selected in preferences.
 	/// Used for complex features that may need to react to events and store variables, or if the feature is already a quirk
 	var/list/subsplat_quirks
+	/// Type of the preference that decides this subsplat
+	var/preference
 
 	/// Typepath of keys for this subsplats's exclusive hideout
 	var/obj/item/vamp/keys/subsplat_keys

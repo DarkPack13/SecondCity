@@ -1,5 +1,6 @@
 /datum/subsplat/werewolf/breed_form/garou
 	abstract_type = /datum/subsplat/werewolf/breed_form/garou
+	preference = /datum/preference/choiced/subsplat/fera_breed/garou
 	fera_restriction = SPLAT_GAROU
 
 
