@@ -65,6 +65,8 @@
 	// DARKPACK TODO - reimplement this action maybe
 	// add_verb(new_kindred, TYPE_VERB_REF(/mob/living/carbon/human, teach_discipline))
 
+	add_verb(owner, /mob/proc/view_coterie)
+
 	owner.give_st_power(/datum/discipline/bloodheal, vitae_spending_rate)
 
 	//vampires die instantly upon having their heart removed
