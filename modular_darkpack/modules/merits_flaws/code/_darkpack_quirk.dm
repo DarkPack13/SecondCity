@@ -66,21 +66,17 @@
 
 	return TRUE
 
-/datum/quirk/darkpack/proc/is_clan_appropriate(datum/subsplat/vampire_clan/clan)
-	if(!clan)
+/datum/quirk/darkpack/proc/is_subsplat_appropriate(datum/subsplat/subsplat)
+	if(!subsplat)
 		return isnull(allowed_subsplats)
 
-	// Cannot select quirks which are automatically given by the Clan
-	if(type in clan.subsplat_quirks)
+	// Cannot select quirks which are automatically given by the subsplat
+	if(type in subsplat.subsplat_quirks)
 		return FALSE
 
-	if(!forbidden_subsplats && !allowed_subsplats)
-		return TRUE
-
-	if(forbidden_subsplats && (clan.id in forbidden_subsplats))
+	if(forbidden_subsplats && (subsplat.id in forbidden_subsplats))
 		return FALSE
-
-	if(allowed_subsplats && !(clan.id in allowed_subsplats))
+	if(allowed_subsplats && !(subsplat.id in allowed_subsplats))
 		return FALSE
 
 	return TRUE
@@ -89,7 +85,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(!is_clan_appropriate(get_vampire_clan(prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))))
+	if(!is_subsplat_appropriate(get_vampire_clan(prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))))
 		return FALSE
 	if(!is_discipline_appropriate(prefs.get_discipline_ids()))
 		return FALSE
