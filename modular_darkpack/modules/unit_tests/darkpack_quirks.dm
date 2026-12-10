@@ -1,8 +1,10 @@
-/// Catches a minor issue where a clan has a quirk in its subsplat_quirks but the quirk has the clan in its excluded_clans
-/datum/unit_test/redundant_quirk_restrictions
+/datum/unit_test/clan_quirk_sanity
 
-/datum/unit_test/redundant_quirk_restrictions/Run()
-	// Currently only clans have specific exclusions for quirks
-	for (var/datum/subsplat/vampire_clan in GLOB.vampire_clans)
-		for (var/datum/quirk/darkpack/quirk in vampire_clan.subsplat_quirks)
-			TEST_ASSERT_NULL(locate(vampire_clan.type) in quirk.excluded_clans, "Quirk [quirk.name] unnecessarily excludes vampire clan [vampire_clan] from selection while being in its subsplat_quirks.")
+/datum/unit_test/clan_quirk_sanity/Run()
+	for (var/datum/subsplat/vampire_clan/vampire_clan as anything in assoc_to_values(GLOB.vampire_clans))
+		for (var/quirk_type as anything in vampire_clan.subsplat_quirks)
+			var/datum/quirk/darkpack/quirk = allocate(quirk_type)
+			// Prevents quirks from excluding clans that have them added in subsplat_quirks
+			TEST_ASSERT(!(vampire_clan.id in quirk.excluded_clans), "[quirk.type] unnecessarily excludes [vampire_clan.type] from selection while being in its subsplat_quirks.")
+			// Prevents clans from accidentally having both a trait in subsplat_traits and its matching quirk in subsplat_quirks
+			TEST_ASSERT(!(quirk.mob_trait in vampire_clan.subsplat_traits), "[vampire_clan.type] both adds the trait [quirk.mob_trait] and the quirk [quirk.type] which adds the same trait.")
