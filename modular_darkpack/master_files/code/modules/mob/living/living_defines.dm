@@ -59,3 +59,7 @@
 
 	/// Lazy list of weakrefs for mobs the user has tasted the blood of
 	var/list/mobs_tasted_blood_of // WEREWOLF
+
+	// DEATHWATCH
+	///The last image the person saw before their death.
+	var/datum/picture/death_photo
