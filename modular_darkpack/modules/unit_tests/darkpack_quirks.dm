@@ -1,3 +1,4 @@
+/// Catches a minor issue where a clan has a quirk in its subsplat_quirks but the quirk has the clan in its excluded_clans
 /datum/unit_test/redundant_quirk_restrictions
 
 /datum/unit_test/redundant_quirk_restrictions/Run()
