@@ -30,8 +30,6 @@ GLOBAL_LIST_EMPTY(madness_network)
 
 /datum/subsplat/vampire_clan/malkavian/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()
-	var/datum/action/cooldown/malk_hivemind/hivemind = new(gaining_mob)
-	hivemind.Grant(gaining_mob)
 	var/datum/action/cooldown/malk_speech/malk_font = new(gaining_mob)
 	malk_font.Grant(gaining_mob)
 
