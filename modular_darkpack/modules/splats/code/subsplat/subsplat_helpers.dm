@@ -17,7 +17,7 @@
 	if (istype(identifier, /datum/subsplat))
 		return identifier
 
-	CRASH("Invalid identifier [identifier] given to get_subsplat()")
+	return null
 
 /**
  * Gets the singletons of a group of subsplats from its group base type.

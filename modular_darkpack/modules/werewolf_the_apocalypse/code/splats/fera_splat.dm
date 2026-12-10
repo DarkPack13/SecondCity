@@ -219,7 +219,7 @@
 /datum/splat/werewolf/shifter/garou
 	name = "Garou"
 	id = SPLAT_GAROU
-	subsplats = list(
+	subsplat_types = list(
 		/datum/subsplat/werewolf/auspice/garou,
 		/datum/subsplat/werewolf/tribe/garou,
 		/datum/subsplat/werewolf/breed_form/garou
@@ -267,7 +267,7 @@
 /datum/splat/werewolf/shifter/corax
 	name = "Corax"
 	id = SPLAT_CORAX
-	subsplats = list(
+	subsplat_types = list(
 		/datum/subsplat/werewolf/breed_form/corax
 	)
 	splat_traits = list(

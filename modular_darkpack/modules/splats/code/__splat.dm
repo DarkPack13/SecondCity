@@ -36,7 +36,7 @@
 	/// Base type of the powers that this splat has
 	var/power_type
 	/// Base types of subsplats members of this splat can have
-	var/list/subsplats
+	var/list/subsplat_types
 
 	/// If examining the pulled tooth of the splat can gain some indication of what it is.
 	var/tooth_fingerprint = FALSE

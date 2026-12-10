@@ -24,7 +24,7 @@
 		/datum/action/cooldown/blood_power,
 	)
 	splat_biotypes = MOB_UNDEAD
-	subsplats = list(
+	subsplat_types = list(
 		/datum/subsplat/vampire_clan
 	)
 	tooth_fingerprint = TRUE

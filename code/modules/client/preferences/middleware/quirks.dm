@@ -211,12 +211,11 @@
 
 /datum/preference_middleware/quirks/proc/get_subsplat_compatibility()
 	var/list/subsplat_blacklist = list()
-	var/clan_name = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
+	var/datum/subsplat/subsplats = preferences.get_active_subsplats()
 
-	if(!clan_name)
+	if(!subsplats)
 		return subsplat_blacklist
 
-	var/datum/subsplat/vampire_clan/clan = get_vampire_clan(clan_name)
 	for(var/quirk_path in SSquirks.quirk_prototypes)
 		var/datum/quirk/quirk_prototype = SSquirks.quirk_prototypes[quirk_path]
 
@@ -225,7 +224,7 @@
 			continue
 
 		var/datum/quirk/darkpack/darkpack_quirk = quirk_prototype
-		if(!darkpack_quirk.is_subsplat_appropriate(clan))
+		if(!darkpack_quirk.is_subsplat_appropriate(subsplats))
 			subsplat_blacklist += quirk_prototype.name
 
 	return subsplat_blacklist

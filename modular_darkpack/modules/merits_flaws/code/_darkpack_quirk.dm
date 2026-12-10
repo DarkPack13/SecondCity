@@ -66,17 +66,23 @@
 
 	return TRUE
 
-/datum/quirk/darkpack/proc/is_subsplat_appropriate(datum/subsplat/subsplat)
-	if(!subsplat)
+/datum/quirk/darkpack/proc/is_subsplat_appropriate(list/datum/subsplat/subsplats)
+	if(!length(subsplats))
 		return isnull(allowed_subsplats)
 
-	// Cannot select quirks which are automatically given by the subsplat
-	if(type in subsplat.subsplat_quirks)
+	var/list/subsplat_ids = list()
+
+	// Cannot select quirks which are automatically given by a subsplat
+	for (var/datum/subsplat/subsplat in subsplats)
+		if (type in subsplat.subsplat_traits)
+			return FALSE
+
+		subsplat_ids += subsplat.id
+
+	if(forbidden_subsplats && (subsplat_ids & forbidden_subsplats))
 		return FALSE
 
-	if(forbidden_subsplats && (subsplat.id in forbidden_subsplats))
-		return FALSE
-	if(allowed_subsplats && !(subsplat.id in allowed_subsplats))
+	if(allowed_subsplats && !(subsplat_ids & allowed_subsplats))
 		return FALSE
 
 	return TRUE
@@ -85,7 +91,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(!is_subsplat_appropriate(get_vampire_clan(prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))))
+	if(!is_subsplat_appropriate(prefs.get_active_subsplats()))
 		return FALSE
 	if(!is_discipline_appropriate(prefs.get_discipline_ids()))
 		return FALSE
