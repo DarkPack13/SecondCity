@@ -27,7 +27,7 @@
 #define islupus(A) (is_species(A, /datum/species/human/shifter/feral))
 
 /// Deterimes we are an NPC and thus not worth of the same type of interaction a player might have
-#define isnpc(A) (istype(A, /mob/living/carbon/human/npc) && !A.key)
+#define isnpc(A) (istype(A, /mob/living/carbon/human/npc))
 #define has_npc_controller(A) (istype(A?.ai_controller, /datum/ai_controller/npc))
 
 

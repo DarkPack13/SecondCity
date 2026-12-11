@@ -1,5 +1,5 @@
 /mob/living/carbon/human/npc/proc/witness_crime(datum/crime_report/report)
-	if(!ai_controller)
+	if(!has_npc_controller(src))
 		return
 
 	var/mob/living/criminal = report.criminal?.resolve()
