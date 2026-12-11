@@ -46,9 +46,6 @@
 /datum/splat/proc/set_subsplat(slot, setting_subsplat, joining_round)
 	RETURN_TYPE(/datum/subsplat)
 
-	if (!(slot in subsplat_slots))
-		return
-
 	var/datum/subsplat/previous_subsplat = get_subsplat(slot)
 
 	// Convert IDs and typepaths to singletons, or just directly assign if already singleton
