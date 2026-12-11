@@ -27,7 +27,7 @@
 /proc/get_fera_breed_form(breed_form_identifier)
 	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
-	return astype(get_subsplat(breed_form_identifier), /datum/subsplat/werewolf/breed_form)
+	return astype(get_subsplat_singleton(breed_form_identifier), /datum/subsplat/werewolf/breed_form)
 
 /proc/get_fera_breed_forms()
 	RETURN_TYPE(/list/datum/subsplat/werewolf/breed_form)
@@ -51,32 +51,15 @@
  * * setting_breed_form - Typepath or breed_form singleton to give to the human
  * * joining_round - If this breed_form is being given at roundstart and should call on_join_round
  */
-/mob/living/carbon/human/proc/set_breed_form(setting_breed_form, joining_round)
-	var/datum/subsplat/werewolf/breed_form/previous_breed_form = get_our_breed_form()
+/mob/living/carbon/human/proc/set_fera_breed_form(setting_breed_form, joining_round)
+	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
-	// Convert IDs and typepaths to singletons, or just directly assign if already singleton
-	var/datum/subsplat/werewolf/breed_form/new_breed_form = get_fera_breed_form(setting_breed_form)
-
-	// Handle losing breed_form
-	previous_breed_form?.on_lose(src)
-
-	var/datum/splat/werewolf/shifter/shifter = get_shifter_splat(src)
-	if (!shifter)
-		return
-
-	shifter.breed_form = new_breed_form
-
-	// breed_form's been cleared, don't apply effects
-	if (!new_breed_form)
-		return
-
-	// Gaining breed_form effects
-	new_breed_form.on_gain(src, shifter, joining_round)
+	return set_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form, setting_breed_form, joining_round)
 
 /mob/living/proc/get_our_breed_form()
 	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
-	return get_shifter_splat(src)?.breed_form
+	return get_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form)
 
 /mob/living/proc/is_breed_form(breed_form_type)
-	return istype(get_our_breed_form(), breed_form_type)
+	return is_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form, breed_form_type)

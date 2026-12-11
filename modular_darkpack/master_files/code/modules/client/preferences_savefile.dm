@@ -73,9 +73,9 @@
 	if (splat_id == SPLAT_NONE)
 		return subsplats
 
-	var/list/subsplat_types = GLOB.splat_prototypes[GLOB.splat_list[splat_id]].subsplat_types
-	for (var/subsplat_type in subsplat_types)
-		subsplats += get_subsplat(subsplat_type)
+	var/list/subsplat_slots = GLOB.splat_prototypes[GLOB.splat_list[splat_id]].subsplat_slots
+	for (var/subsplat_type in subsplat_slots)
+		subsplats += get_subsplat_singleton(subsplat_type)
 
 	return subsplats
 

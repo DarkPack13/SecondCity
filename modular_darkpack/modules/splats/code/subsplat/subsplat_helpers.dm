@@ -5,7 +5,7 @@
  * Arguments:
  * * identifier - Name, typepath, or singleton of the subsplat being retrieved
  */
-/proc/get_subsplat(identifier)
+/proc/get_subsplat_singleton(identifier)
 	RETURN_TYPE(/datum/subsplat)
 
 	if (ispath(identifier, /datum/subsplat))

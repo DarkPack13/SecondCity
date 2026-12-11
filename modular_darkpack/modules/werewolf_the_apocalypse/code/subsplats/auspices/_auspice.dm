@@ -18,14 +18,14 @@
 /proc/get_fera_auspice(auspice_identifier)
 	RETURN_TYPE(/datum/subsplat/werewolf/auspice)
 
-	return astype(get_subsplat(auspice_identifier), /datum/subsplat/werewolf/auspice)
+	return astype(get_subsplat_singleton(auspice_identifier), /datum/subsplat/werewolf/auspice)
 
-/proc/get_fera_auspices()
+/proc/get_auspices()
 	RETURN_TYPE(/list/datum/subsplat/werewolf/auspice)
 
 	return get_subsplat_group(/datum/subsplat/werewolf/auspice)
 
-/proc/get_fera_auspice_names()
+/proc/get_auspice_names()
 	RETURN_TYPE(/list)
 
 	return get_subsplat_group_names(/datum/subsplat/werewolf/auspice)
@@ -43,31 +43,14 @@
  * * joining_round - If this Auspice is being given at roundstart and should call on_join_round
  */
 /mob/living/carbon/human/proc/set_auspice(setting_auspice, joining_round)
-	var/datum/subsplat/werewolf/auspice/previous_auspice = get_our_auspice()
+	RETURN_TYPE(/datum/subsplat/werewolf/auspice)
 
-	// Convert IDs and typepaths to singletons, or just directly assign if already singleton
-	var/datum/subsplat/werewolf/auspice/new_auspice = get_fera_auspice(setting_auspice)
-
-	// Handle losing Auspice
-	previous_auspice?.on_lose(src)
-
-	var/datum/splat/werewolf/shifter/shifter = get_shifter_splat(src)
-	if (!shifter)
-		return
-
-	shifter.auspice = new_auspice
-
-	// Auspice's been cleared, don't apply effects
-	if (!new_auspice)
-		return
-
-	// Gaining Auspice effects
-	new_auspice.on_gain(src, shifter, joining_round)
+	return set_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/auspice, setting_auspice, joining_round)
 
 /mob/living/proc/get_our_auspice()
 	RETURN_TYPE(/datum/subsplat/werewolf/auspice)
 
-	return get_shifter_splat(src)?.auspice
+	return get_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/auspice)
 
 /mob/living/proc/is_auspice(auspice_type)
-	return istype(get_our_auspice(), auspice_type)
+	return is_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/auspice, auspice_type)
