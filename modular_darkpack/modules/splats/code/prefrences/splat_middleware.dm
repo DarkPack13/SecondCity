@@ -41,6 +41,6 @@
 	. = ..()
 
 	var/list/names_to_key = list()
-	for(var/datum/subsplat/vampire_clan/clan as anything in GLOB.vampire_clans)
+	for(var/datum/subsplat/vampire_clan/clan as anything in get_vampire_clans())
 		names_to_key[clan::name] = clan::id
 	.["clan_names_to_key"] = names_to_key

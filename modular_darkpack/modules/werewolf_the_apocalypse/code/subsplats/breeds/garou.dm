@@ -1,7 +1,5 @@
 /datum/subsplat/werewolf/breed_form/garou
 	abstract_type = /datum/subsplat/werewolf/breed_form/garou
-	fera_restriction = SPLAT_GAROU
-
 
 /datum/subsplat/werewolf/breed_form/garou/homid
 	name = BREED_GAROU_HOMID

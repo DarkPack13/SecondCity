@@ -8,4 +8,4 @@
 	mob_trait = TRAIT_BLOOD_SORCERY_PRODIGY
 	icon = FA_ICON_HAND_HOLDING_DROPLET
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_TREMERE)
+	allowed_subsplats = list(VAMPIRE_CLAN_TREMERE)

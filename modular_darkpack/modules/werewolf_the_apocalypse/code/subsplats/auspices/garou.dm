@@ -1,7 +1,5 @@
 /datum/subsplat/werewolf/auspice/garou
 	abstract_type = /datum/subsplat/werewolf/auspice/garou
-	fera_restriction = SPLAT_GAROU
-
 
 /datum/subsplat/werewolf/auspice/garou/ahroun
 	name = AUSPICE_AHROUN

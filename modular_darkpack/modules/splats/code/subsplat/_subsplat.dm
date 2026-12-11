@@ -1,5 +1,3 @@
-// DARKPACK TODO - This should include clans.
-
 /**
  * # Subsplat
  *
@@ -7,22 +5,25 @@
  * These are the "real" splats but we call them subsplats as we used that type path for what WW calls supernaturals
  * A more official term sometimes used, especially for games in the Chronicles of Darkness, is "character axis".
  *
- * These at present are only stored on splats as a var for a given subtype and requires mostly implementing its own handling for everything.
+ * Subsplats are only instantiated as singletons, these aren't supposed to be modified.
  */
 /datum/subsplat
 	abstract_type = /datum/subsplat
 
-	/// Name of the splat
+	/// Name of the subsplat
 	var/name
-	/// Description of what the splat is and what it does
+	/// Description of what the subsplat is and what it does
 	var/desc
 	/// If set, the roleplay level that is displayed in preferences as a guide to players.
 	var/roleplay_level
 	/// ID for trait sources and whatnot
 	var/id
 
-	/// List of traits that are applied to members of this subsplat
-	var/list/subsplat_traits = list()
+	/// Traits applied to members of this subsplat. Used for simple features that only need flags
+	var/list/subsplat_traits
+	/// Quirk types applied to members of this subsplat. These cannot also be selected in preferences.
+	/// Used for complex features that may need to react to events and store variables, or if the feature is already a quirk
+	var/list/subsplat_quirks
 
 	/// Typepath of keys for this subsplats's exclusive hideout
 	var/obj/item/vamp/keys/subsplat_keys
@@ -37,9 +38,11 @@
 		RegisterSignal(gaining_mob, COMSIG_MOB_LOGIN, PROC_REF(on_join_round))
 		RegisterSignal(gaining_mob, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED, PROC_REF(apply_after_setup))
 
-	// Add unique subsplat features as traits
+	// Add unique subsplat features
 	for (var/trait in subsplat_traits)
 		ADD_TRAIT(gaining_mob, trait, SUBSPLAT_TRAIT)
+	for (var/quirk in subsplat_quirks)
+		gaining_mob.add_quirk(quirk, announce = FALSE)
 
 /**
  * Undoes the effects of on_gain more or less
@@ -50,14 +53,14 @@
  */
 /datum/subsplat/proc/on_lose(mob/living/carbon/human/losing_mob)
 	SHOULD_CALL_PARENT(TRUE)
+
 	UnregisterSignal(losing_mob, list(COMSIG_MOB_LOGIN, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED))
 
-	// Remove unique subsplat feature traits
+	// Remove unique subsplat features
 	for (var/trait in subsplat_traits)
 		REMOVE_TRAIT(losing_mob, trait, SUBSPLAT_TRAIT)
-
-	return
-
+	for (var/quirk in subsplat_quirks)
+		losing_mob.remove_quirk(quirk)
 
 /**
  * Applies subsplat-specific effects when the

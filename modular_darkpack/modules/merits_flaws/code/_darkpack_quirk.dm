@@ -1,17 +1,17 @@
 /datum/quirk/darkpack
 	abstract_type = /datum/quirk/darkpack
 	darkpack_allowed = TRUE
-	/// List of splats (vampire clans/types) this quirk is allowed for. Null = all allowed
+	/// IDs of splats this quirk is allowed for. Null = all allowed
 	var/list/allowed_splats
-	/// List of splats this quirk is explicitly forbidden for
+	/// IDs of splats this quirk is explicitly forbidden for
 	var/list/forbidden_splats
-	/// Excluded clans from this quirk (exclusive to vampire). E.g "Cappadocians cannot take this flaw"
-	var/list/excluded_clans
-	/// Included clans for this quirk (exclusive to vampire). E.g "Only Cappadocians can take this flaw"
-	var/list/included_clans
-	/// Included disciplines for this quirk (exclusive to vampire). E.g "Only those with atleast 1 point of Vicissitude can take this flaw"
+	/// IDs of subsplats allowed to take this quirk. E.g. "Only Cappadocians can take this flaw". Mutually exclusive with forbidden_subsplats.
+	var/list/allowed_subsplats
+	/// IDs of subsplats not allowed to take this quirk. E.g. "Cappadocians cannot take this flaw". Mutually exclusive with allowed_subsplats.
+	var/list/forbidden_subsplats
+	/// IDs of included disciplines for this quirk (exclusive to vampire). E.g "Only those with atleast 1 point of Vicissitude can take this flaw"
 	var/list/included_disciplines
-	/// Included disciplines for this quirk (exclusive to vampire). E.g "Only those without atleast 1 point of Vicissitude can take this flaw"
+	/// IDs of included disciplines for this quirk (exclusive to vampire). E.g "Only those without atleast 1 point of Vicissitude can take this flaw"
 	var/list/excluded_disciplines
 	/// Minimum Generation
 	var/minimum_generation
@@ -51,7 +51,7 @@
 	if(!..())
 		return FALSE
 
-	if(!forbidden_splats && !allowed_splats && !excluded_clans)
+	if(!forbidden_splats && !allowed_splats && !forbidden_subsplats)
 		return TRUE
 
 	var/datum/splat/splat_path = GLOB.splat_prototypes[mob_splat]
@@ -66,17 +66,23 @@
 
 	return TRUE
 
-/datum/quirk/darkpack/proc/is_clan_appropriate(datum/subsplat/vampire_clan/clan)
-	if(!excluded_clans && !included_clans)
-		return TRUE
+/datum/quirk/darkpack/proc/is_subsplat_appropriate(list/datum/subsplat/subsplats)
+	if(!length(subsplats))
+		return isnull(allowed_subsplats)
 
-	if(!clan)
-		return TRUE
+	var/list/subsplat_ids = list()
 
-	if(excluded_clans && (clan.id in excluded_clans))
+	// Cannot select quirks which are automatically given by a subsplat
+	for (var/datum/subsplat/subsplat in subsplats)
+		if ((type in subsplat.subsplat_quirks) || (mob_trait in subsplat.subsplat_traits))
+			return FALSE
+
+		subsplat_ids += subsplat.id
+
+	if(forbidden_subsplats && (subsplat_ids & forbidden_subsplats))
 		return FALSE
 
-	if(included_clans && !(clan.id in included_clans))
+	if(allowed_subsplats && !(subsplat_ids & allowed_subsplats))
 		return FALSE
 
 	return TRUE
@@ -85,7 +91,7 @@
 	. = ..()
 	if(!.)
 		return
-	if(!is_clan_appropriate(get_vampire_clan(prefs.read_preference(/datum/preference/choiced/subsplat/vampire_clan))))
+	if(!is_subsplat_appropriate(prefs.get_active_subsplats()))
 		return FALSE
 	if(!is_discipline_appropriate(prefs.get_discipline_ids()))
 		return FALSE

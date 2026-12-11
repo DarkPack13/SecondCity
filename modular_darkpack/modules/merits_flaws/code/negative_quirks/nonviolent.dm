@@ -10,6 +10,6 @@
 	hardcore_value = /datum/quirk/nonviolent::hardcore_value
 	mail_goodies = /datum/quirk/nonviolent::mail_goodies
 
-	excluded_clans = list(VAMPIRE_CLAN_BRUJAH, VAMPIRE_CLAN_TRUE_BRUJAH)
+	forbidden_subsplats = list(VAMPIRE_CLAN_BRUJAH, VAMPIRE_CLAN_TRUE_BRUJAH)
 	ttrpg_sources = list(/datum/source_book/homebrew = WE_MADE_IT_UP)
 	darkpack_allowed = TRUE

@@ -9,4 +9,4 @@
 	gain_text = span_danger("Your teeth shift uncomfortably, taking more room in your mouth - it seems difficult to speak.")
 	lose_text = span_notice("Your teeth seemingly retract, leaving your voice louder than it was before.")
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_NAGARAJA)
+	allowed_subsplats = list(VAMPIRE_CLAN_NAGARAJA)

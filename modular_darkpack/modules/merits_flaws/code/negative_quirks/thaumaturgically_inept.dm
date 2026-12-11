@@ -5,7 +5,7 @@
 	value = -5
 	icon = FA_ICON_BAN
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_TREMERE)
+	allowed_subsplats = list(VAMPIRE_CLAN_TREMERE)
 
 /datum/quirk/darkpack/thaumaturgically_inept/add(client/client_source)
 	var/datum/splat/vampire/kindred/kindred_splat = get_kindred_splat(quirk_holder)

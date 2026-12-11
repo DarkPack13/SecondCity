@@ -3,8 +3,7 @@
 	value_mode = VALUE_MODE_FLAG
 
 /datum/config_entry/keyed_list/whitelisted_clans/ValidateListEntry(key_name, key_value)
-	for(var/clan_name in GLOB.vampire_clan_list)
-		var/datum/subsplat/vampire_clan/clan = get_vampire_clan(clan_name)
+	for(var/datum/subsplat/vampire_clan/clan in get_vampire_clans())
 		if(!clan)
 			continue
 		if(clan.id == key_name)

@@ -64,6 +64,21 @@
 	alt_job_titles = save_data?["alt_job_titles"] // ALTERNATIVE_JOB_TITLES
 	// discipline_levels is loaded in the parent proc, since validate_quirks() there depends on it.
 
+/datum/preferences/proc/get_active_subsplats()
+	RETURN_TYPE(/list/datum/subsplat)
+
+	var/list/datum/subsplat/subsplats = list()
+
+	var/splat = read_preference(/datum/preference/choiced/splats)
+	if (splat == SPLAT_NONE)
+		return subsplats
+
+	var/list/subsplat_slots = get_splat_prototype(splat).subsplat_slots
+	for (var/subsplat_type in subsplat_slots)
+		subsplats += get_subsplat_singleton(subsplat_type)
+
+	return subsplats
+
 /// Returns the ids of every discipline this character will spawn with.
 /datum/preferences/proc/get_discipline_ids()
 	var/list/discipline_ids = list()

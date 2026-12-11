@@ -8,4 +8,4 @@
 	mob_trait = TRAIT_CALM_HEART
 	icon = FA_ICON_HEART
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_BRUJAH)
+	forbidden_subsplats = list(VAMPIRE_CLAN_BRUJAH)

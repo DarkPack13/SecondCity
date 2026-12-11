@@ -1,17 +1,14 @@
-/**
- * Gets the singleton of a vampiric Clan
- * from its name, typepath, or returns the
- * argument if given a Clan singleton.
- *
- * Arguments:
- * * clan_identifier - Name, typepath, or singleton of the Clan being retrieved
- */
 /proc/get_vampire_clan(clan_identifier)
 	RETURN_TYPE(/datum/subsplat/vampire_clan)
 
-	if (ispath(clan_identifier))
-		return GLOB.vampire_clans[clan_identifier]
-	else if (istext(clan_identifier))
-		return GLOB.vampire_clans[GLOB.vampire_clan_list[clan_identifier]]
-	else
-		return clan_identifier
+	return astype(get_subsplat_singleton(clan_identifier), /datum/subsplat/vampire_clan)
+
+/proc/get_vampire_clans()
+	RETURN_TYPE(/list/datum/subsplat/vampire_clan)
+
+	return get_subsplat_group(/datum/subsplat/vampire_clan)
+
+/proc/get_vampire_clan_names()
+	RETURN_TYPE(/list)
+
+	return get_subsplat_group_names(/datum/subsplat/vampire_clan)
