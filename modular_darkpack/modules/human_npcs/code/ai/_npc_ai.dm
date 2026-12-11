@@ -179,7 +179,7 @@
 				opinion_string = "good"
 			if(NPC_REPUTATION_LEVEL_GREAT to INFINITY)
 				opinion_string = "great"
-		examine_list += span_notice("They think your [EXAMINE_HINT("[opinion_string]")].")
+		examine_list += span_notice("They think you're [EXAMINE_HINT("[opinion_string]")].")
 
 
 /datum/ai_controller/proc/get_npc_attribute(target_key)
