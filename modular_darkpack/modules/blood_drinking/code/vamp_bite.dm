@@ -6,9 +6,16 @@
 	if(grab_state > GRAB_PASSIVE)
 		if(isliving(pulling))
 			var/mob/living/bit_living = pulling
+			var/skipface = (wear_mask && (wear_mask.flags_cover & MASKCOVERSMOUTH)) || (head && (head.flags_cover & HEADCOVERSMOUTH))
 			if(!get_vampire_splat(src))
 				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 				to_chat(src, span_warning("You're not desperate enough to try <i>that</i>."))
+				return
+
+			// Is our face covered?
+			if(skipface)
+				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
+				to_chat(src, span_warning("Your face is covered, preventing you from biting people."))
 				return
 			// Allow ghouls to steal viate?
 			if(get_ghoul_splat(src))
@@ -63,18 +70,37 @@
 						SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 						return
 
-			// Dulled Bite flaw, defanged kindred.
-			if(HAS_TRAIT(src, TRAIT_DULLFANGS))
-				to_chat(src, span_warning("Your fangs are too dull to pierce flesh!"))
-				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
-				return
-
 			// Thirst Of Ages flaw.
 			if(HAS_TRAIT(src, TRAIT_THIRST_OF_AGES))
 				if(!bit_living.get_full_splat())
 					to_chat(src, span_warning("Their blood isn't potent enough!"))
 					SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
 					return
+
+			// Dulled Bite flaw, defanged kindred.
+			if(HAS_TRAIT(src, TRAIT_DULLFANGS))
+				var/has_open_wound = FALSE
+				if(ishuman(bit_living))
+					var/mob/living/carbon/human/bit_human = bit_living
+					for(var/datum/wound/possible_open_wound as anything in bit_human.all_wounds)
+						if(possible_open_wound.blood_flow)
+							has_open_wound = TRUE
+							break
+				if(has_open_wound)
+					playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/drinkblood1.ogg', 50, TRUE)
+					if(get_kindred_splat(src) && HAS_TRAIT(src, TRAIT_NEEDS_BLOOD))
+						trigger_kindred_frenzy(bit_living, 6, 0, "The taste of blood while hungry")
+					if(ishuman(bit_living))
+						var/mob/living/carbon/human/bit_human = bit_living
+						bit_human.add_bite_animation()
+					bit_living.visible_message(span_warning(span_bold("[src] bites down on [bit_living]'s open wound!")), span_warning(span_bold("[src] bites your open wound!")))
+					//No kiss here because you're not really biting into someone.
+					SEND_SIGNAL(src, COMSIG_MASQUERADE_VIOLATION)
+					drinksomeblood(bit_living, TRUE)
+					return
+				to_chat(src, span_warning("Your fangs are too dull to pierce flesh!"))
+				SEND_SOUND(src, sound('modular_darkpack/modules/blood_drinking/sounds/need_blood.ogg', volume = 75))
+				return
 
 			if(get_kindred_splat(src))
 				bit_living.emote("groan")
@@ -85,19 +111,17 @@
 				var/mob/living/carbon/human/bit_human = bit_living
 				bit_human.add_bite_animation()
 
-			var/skipface = (wear_mask && (wear_mask.flags_cover & MASKCOVERSMOUTH)) || (head && (head.flags_cover & HEADCOVERSMOUTH))
-			if(!skipface)
-				if(get_kindred_splat(src) && HAS_TRAIT(src, TRAIT_NEEDS_BLOOD))
-					trigger_kindred_frenzy(bit_living, 6, 0, "The taste of blood while hungry")
+			if(get_kindred_splat(src) && HAS_TRAIT(src, TRAIT_NEEDS_BLOOD))
+				trigger_kindred_frenzy(bit_living, 6, 0, "The taste of blood while hungry")
 
-				if(!HAS_TRAIT(src, TRAIT_BLOODY_LOVER))
-					playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/drinkblood1.ogg', 50, TRUE)
-					bit_living.visible_message(span_warning(span_bold("[src] bites [bit_living]'s neck!")), span_warning(span_bold("[src] bites your neck!")))
-				else
-					playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/kiss.ogg', 50, TRUE)
-					bit_living.visible_message(span_italics(span_bold("[src] kisses [bit_living]!")), span_userlove(span_bold("[src] kisses you!")))
-				log_combat(src, bit_living, "bit and is drinking blood from", "Drinker bloodpool : [bloodpool] ,  Victim bloodpool : [bit_living.bloodpool]")
-				if(!HAS_TRAIT(src, TRAIT_PAINFUL_VAMPIRE_KISS))
-					bit_living.apply_status_effect(/datum/status_effect/kissed)
-				SEND_SIGNAL(src, COMSIG_MASQUERADE_VIOLATION)
-				drinksomeblood(bit_living, TRUE)
+			if(!HAS_TRAIT(src, TRAIT_BLOODY_LOVER))
+				playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/drinkblood1.ogg', 50, TRUE)
+				bit_living.visible_message(span_warning(span_bold("[src] bites [bit_living]'s neck!")), span_warning(span_bold("[src] bites your neck!")))
+			else
+				playsound(src, 'modular_darkpack/modules/blood_drinking/sounds/kiss.ogg', 50, TRUE)
+				bit_living.visible_message(span_italics(span_bold("[src] kisses [bit_living]!")), span_userlove(span_bold("[src] kisses you!")))
+			log_combat(src, bit_living, "bit and is drinking blood from", "Drinker bloodpool : [bloodpool] ,  Victim bloodpool : [bit_living.bloodpool]")
+			if(!HAS_TRAIT(src, TRAIT_PAINFUL_VAMPIRE_KISS))
+				bit_living.apply_status_effect(/datum/status_effect/kissed)
+			SEND_SIGNAL(src, COMSIG_MASQUERADE_VIOLATION)
+			drinksomeblood(bit_living, TRUE)
