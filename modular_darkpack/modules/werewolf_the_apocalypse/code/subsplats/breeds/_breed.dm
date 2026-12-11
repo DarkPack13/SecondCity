@@ -6,10 +6,10 @@
 
 	var/breed_species
 
-/datum/subsplat/werewolf/breed_form/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
+/datum/subsplat/werewolf/breed_form/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/werewolf/shifter/gaining_splat, joining_round)
 	. = ..()
-	var/datum/splat/werewolf/werewolf_splat = astype(gaining_splat)
-	werewolf_splat?.adjust_gnosis(start_gnosis)
+
+	gaining_splat.adjust_gnosis(start_gnosis)
 
 /datum/subsplat/werewolf/breed_form/proc/generation_pref_icon(datum/universal_icon/main_icon)
 	var/datum/universal_icon/breed_homid = uni_icon('icons/mob/human/bodyparts_greyscale.dmi', "human_head_m")

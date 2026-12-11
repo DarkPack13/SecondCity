@@ -38,6 +38,9 @@
 /datum/splat/proc/get_subsplat(slot)
 	RETURN_TYPE(/datum/subsplat)
 
+	if (!(slot in subsplats))
+		return
+
 	return subsplats[slot]
 
 /datum/splat/proc/set_subsplat(slot, setting_subsplat, joining_round)

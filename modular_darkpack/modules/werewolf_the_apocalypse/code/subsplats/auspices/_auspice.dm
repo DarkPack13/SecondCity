@@ -1,5 +1,3 @@
-
-
 /datum/subsplat/werewolf/auspice
 	abstract_type = /datum/subsplat/werewolf/auspice
 
