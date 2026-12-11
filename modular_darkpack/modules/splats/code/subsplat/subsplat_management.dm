@@ -32,8 +32,10 @@
 
 	for (var/datum/splat/splat in splats)
 		for (var/slot in splat.subsplat_slots)
-			if (ispath(subsplat_type, slot))
+			if (ispath(subsplat_type, slot) || ispath(slot, subsplat_type))
 				return list(splat.type, slot)
+
+	return null
 
 /datum/splat/proc/get_subsplat(slot)
 	RETURN_TYPE(/datum/subsplat)
