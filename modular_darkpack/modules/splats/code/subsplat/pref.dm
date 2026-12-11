@@ -27,4 +27,7 @@
 
 /datum/preference/choiced/subsplat/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	var/joining_round = !isdummy(target)
-	target.set_subsplat_fuzzy(get_subsplat_singleton(value).type, joining_round)
+	var/datum/subsplat/subsplat = get_subsplat_singleton(value)
+	if (!subsplat)
+		return
+	target.set_subsplat_fuzzy(subsplat.type, joining_round)
