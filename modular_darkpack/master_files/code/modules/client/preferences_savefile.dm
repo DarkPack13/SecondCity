@@ -69,11 +69,11 @@
 
 	var/list/datum/subsplat/subsplats = list()
 
-	var/splat_id = read_preference(/datum/preference/choiced/splats)
-	if (splat_id == SPLAT_NONE)
+	var/splat = read_preference(/datum/preference/choiced/splats)
+	if (splat == SPLAT_NONE)
 		return subsplats
 
-	var/list/subsplat_slots = get_splat_prototype(splat_id).subsplat_slots
+	var/list/subsplat_slots = get_splat_prototype(splat).subsplat_slots
 	for (var/subsplat_type in subsplat_slots)
 		subsplats += get_subsplat_singleton(subsplat_type)
 

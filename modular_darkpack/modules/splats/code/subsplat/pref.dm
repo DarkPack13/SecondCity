@@ -8,15 +8,15 @@
 
 	var/subsplat_type
 
-/datum/preference/choiced/subsplat/vampire_clan/init_possible_values()
+/datum/preference/choiced/subsplat/init_possible_values()
 	// DARKPACK TODO - implement whitelisting
 	return get_subsplat_group_names(subsplat_type)
 
 /datum/preference/choiced/subsplat/is_accessible(datum/preferences/preferences)
 	. = ..()
 
-	var/datum/splat/selected_splat = get_subsplat_singleton(preferences.read_preference(/datum/preference/choiced/splats))
-	if (!(subsplat_type in selected_splat.subsplat_slots))
+	var/datum/splat/selected_splat = get_splat_prototype(preferences.read_preference(/datum/preference/choiced/splats))
+	if (!(subsplat_type in selected_splat?.subsplat_slots))
 		return FALSE
 
 	return .
@@ -27,4 +27,4 @@
 
 /datum/preference/choiced/subsplat/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	var/joining_round = !isdummy(target)
-	target.set_subsplat_fuzzy(value, joining_round)
+	target.set_subsplat_fuzzy(get_subsplat_singleton(value).type, joining_round)
