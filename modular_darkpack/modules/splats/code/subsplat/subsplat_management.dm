@@ -7,6 +7,8 @@
 	RETURN_TYPE(/datum/subsplat)
 
 	var/list/destination = get_destination_for_subsplat(subsplat_type)
+	if (!destination)
+		return
 	return get_subsplat(destination[1], destination[2])
 
 /mob/living/proc/is_subsplat(splat_type, slot, subsplat_type)
@@ -14,6 +16,8 @@
 
 /mob/living/proc/is_subsplat_fuzzy(subsplat_type)
 	var/list/destination = get_destination_for_subsplat(subsplat_type)
+	if (!destination)
+		return
 	return is_subsplat(destination[1], destination[2], subsplat_type)
 
 /mob/living/proc/set_subsplat(splat_type, slot, setting_subsplat, joining_round)
@@ -25,6 +29,8 @@
 	RETURN_TYPE(/datum/subsplat)
 
 	var/list/destination = get_destination_for_subsplat(setting_subsplat)
+	if (!destination)
+		return
 	return set_subsplat(destination[1], destination[2], setting_subsplat, joining_round)
 
 /mob/living/proc/get_destination_for_subsplat(subsplat_type)
