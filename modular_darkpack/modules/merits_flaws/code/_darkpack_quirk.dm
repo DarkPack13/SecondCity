@@ -74,7 +74,7 @@
 
 	// Cannot select quirks which are automatically given by a subsplat
 	for (var/datum/subsplat/subsplat in subsplats)
-		if (type in subsplat.subsplat_traits)
+		if ((type in subsplat.subsplat_quirks) || (mob_trait in subsplat.subsplat_traits))
 			return FALSE
 
 		subsplat_ids += subsplat.id
