@@ -51,7 +51,7 @@
  * * setting_breed_form - Typepath or breed_form singleton to give to the human
  * * joining_round - If this breed_form is being given at roundstart and should call on_join_round
  */
-/mob/living/carbon/human/proc/set_fera_breed_form(setting_breed_form, joining_round)
+/mob/living/carbon/human/proc/set_breed_form(setting_breed_form, joining_round)
 	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
 	return set_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form, setting_breed_form, joining_round)
