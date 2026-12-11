@@ -39,6 +39,8 @@
 // We want NPCs avoiding crossing these unless they're actively chasing someone.
 /obj/effect/landmark/ai_avoid_turf/CanAStarPass(to_dir, datum/can_pass_info/pass_info)
 	var/mob/living/living_npc = pass_info.requester_ref?.resolve()
-	if(!living_npc?.ai_controller?.blackboard[BB_CURRENT_TARGET] && !living_npc?.ai_controller?.blackboard[BB_CURRENT_FLEE_TARGET])
+	if(!istype(living_npc?.ai_controller, /datum/ai_controller/npc))
+		return TRUE
+	if(!living_npc.ai_controller.blackboard[BB_CURRENT_TARGET] && !living_npc.ai_controller.blackboard[BB_CURRENT_FLEE_TARGET])
 		return FALSE
 	return TRUE

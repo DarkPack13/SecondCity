@@ -1752,9 +1752,6 @@
 /obj/effect/vip_barrier/endron/endron_lab{
 	dir = 8
 	},
-/obj/effect/vip_barrier/endron/endron_lab{
-	dir = 8
-	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/techshop)
 "Dp" = (
