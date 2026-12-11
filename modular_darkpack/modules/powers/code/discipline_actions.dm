@@ -1,5 +1,3 @@
-#define COOLDOWN_NO_DISPLAY_TIME (180 SECONDS)
-
 /datum/action/discipline
 	check_flags = NONE
 	background_icon_state = "bg_discipline"
@@ -278,5 +276,3 @@
 			return
 		//TODO: middle click to swap loadout
 	. = ..()
-
-#undef COOLDOWN_NO_DISPLAY_TIME
