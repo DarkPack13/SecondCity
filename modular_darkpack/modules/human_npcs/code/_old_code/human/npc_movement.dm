@@ -36,71 +36,7 @@
 
 	GLOB.npc_activities -= src
 
-/mob/living/carbon/human/npc/death()
-	GLOB.alive_npc_list -= src
-	GLOB.move_manager.stop_looping(src)
-
-	if (!last_attacker || (get_dist(src, last_attacker) >= 10) || key || hostile)
-		return ..()
-
-	if (istype(last_attacker, /mob/living/simple_animal/hostile))
-		var/mob/living/simple_animal/hostile/HS = last_attacker
-		if(HS.my_creator)
-			punish_killer(HS.my_creator)
-	else if (ishuman(last_attacker))
-		punish_killer(last_attacker)
-
 	. = ..()
-
-/mob/living/carbon/human/npc/Life()
-	// huh, NPCs don't run Life() at all if they're dead
-	// this means NPCs' organs will never rot, they'll stop bleeding, their body will stay
-	// the temperature it was when they died, etc. remove?
-	if (stat == DEAD)
-		return
-
-	. = ..()
-
-	#warn attack, kinda
-	if (pulledby && (prob(25) || aggressive))
-		INVOKE_ASYNC(src, PROC_REF(aggro_npc), pulledby, TRUE)
-
-	if (!can_npc_move())
-		return
-	nutrition = 400
-	if (get_dist(danger_source, src) < 7)
-		last_antagonised = world.time
-	if (fire_stacks >= 1)
-		INVOKE_ASYNC(src, PROC_REF(execute_resist))
-
-	if (staying)
-		return
-	if (!walktarget && COOLDOWN_FINISHED(src, choose_path_cooldown))
-		walktarget = ChoosePath()
-		if(!walktarget)
-			COOLDOWN_START(src, choose_path_cooldown, 2 SECONDS)
-	if(walktarget)
-		EVLOG_PATH(src, EVLOG_CATEGORY_MOVELOOPS, "Set walktarget: [walktarget]", list(loc, get_turf(walktarget)))
-	if (loc == tupik_loc)
-		tupik_steps += 1
-	else
-		tupik_loc = loc
-		tupik_steps = 0
-
-	if (tupik_steps <= 3)
-		return
-	var/turf/T = get_step(src, pick(NORTH, SOUTH, WEST, EAST))
-	face_atom(T)
-	step_to(src, T, 0)
-
-	if (!walktarget || old_movement)
-		return
-	if (observed_by_player())
-		return
-	var/turf/old_loc = loc
-	var/turf/new_loc = get_turf(walktarget)
-	forceMove(new_loc)
-	EVLOG_PATH(src, EVLOG_CATEGORY_MOVELOOPS, "Teleported using evil russian shitcode", list(old_loc, new_loc))
 
 /mob/living/carbon/human/npc/proc/CreateWay(direction)
 	var/turf/location = get_turf(src)
@@ -216,17 +152,6 @@
 		return FALSE
 
 	return TRUE
-
-/mob/living/proc/IsIncapacitated() //If we're incapacitated in any way
-	return locate(/datum/status_effect/incapacitating) in status_effects || null
-
-/mob/living/carbon/human/npc/proc/observed_by_player()
-	for (var/mob/observing_mob in viewers(DEFAULT_SIGHT_DISTANCE, src))
-		if (!observing_mob.client)
-			continue
-		return TRUE
-
-	return FALSE
 
 /mob/living/carbon/human/npc/proc/handle_automated_movement()
 	if (!can_npc_move())

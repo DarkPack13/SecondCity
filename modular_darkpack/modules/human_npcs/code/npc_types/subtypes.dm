@@ -43,7 +43,7 @@
 
 /mob/living/carbon/human/npc/poor/Initialize(mapload)
 	. = ..()
-	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_ENERGY, 5)
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_ENERGY, 15)
 
 /mob/living/carbon/human/npc/poor/get_socialrole_type()
 	. = ..()
@@ -76,7 +76,6 @@
 
 /mob/living/carbon/human/npc/janitor/Initialize(mapload)
 	. = ..()
-
 	var/static/list/cleanable
 	if(!cleanable)
 		cleanable = typecacheof(list(
@@ -128,4 +127,5 @@
 /mob/living/carbon/human/npc/guard/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 2))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_AGGRESSION, 50)
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)

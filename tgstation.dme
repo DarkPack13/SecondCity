@@ -7678,6 +7678,7 @@
 #include "modular_darkpack\modules\human_npcs\code\ai\sub_controllers.dm"
 #include "modular_darkpack\modules\human_npcs\code\ai\subtrees.dm"
 #include "modular_darkpack\modules\human_npcs\code\ai\behaviors\annoyed.dm"
+#include "modular_darkpack\modules\human_npcs\code\ai\behaviors\bouncer.dm"
 #include "modular_darkpack\modules\human_npcs\code\ai\behaviors\club.dm"
 #include "modular_darkpack\modules\human_npcs\code\ai\behaviors\combat.dm"
 #include "modular_darkpack\modules\human_npcs\code\ai\behaviors\dodge_car.dm"

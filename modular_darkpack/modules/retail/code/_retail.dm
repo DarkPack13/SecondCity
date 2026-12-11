@@ -32,7 +32,7 @@
 /obj/structure/retail/LateInitialize()
 	if(!owner_needed)
 		return
-	
+
 	var/mob/nearby_mob = locate(/mob/living/carbon/human/npc) in range(2, src)
 	if(nearby_mob)
 		bind_owner(nearby_mob)
@@ -94,9 +94,9 @@
 			return
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
-		if(owner_needed && my_owner)
+		if(owner_needed && my_owner && my_owner?.ai_controller.able_to_run)
 			my_owner.face_atom(user)
-			my_owner.realistic_say(pick(my_owner.socialrole.random_phrases))
+			my_owner.realistic_say(my_owner.socialrole.get_phrase("random_phrases"))
 		ui = new(user, src, "RetailVendor", name)
 		ui.open()
 

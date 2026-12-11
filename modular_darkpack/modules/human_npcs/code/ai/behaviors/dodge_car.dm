@@ -31,7 +31,7 @@
 	if(prob(50))
 		var/mob/living/carbon/human/npc/npc_pawn = astype(pawn)
 		if(npc_pawn)
-			npc_pawn.realistic_say(pick(npc_pawn.socialrole.car_dodged_phrases))
+			npc_pawn.realistic_say(npc_pawn.socialrole.get_phrase("car_dodged_phrases"))
 
 	controller.clear_blackboard_key(car_key)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED

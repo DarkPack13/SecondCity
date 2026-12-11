@@ -34,11 +34,30 @@
 						"key": "BB_CURRENT_FLEE_TARGET"
 					},
 					"child": {
-						"type": "subtree",
-						"subtype": "/datum/bt_node/subtree/run_away_from_target",
-						"bindings": {
-							"byk9gqj4": "BB_CURRENT_FLEE_TARGET"
-						}
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/random_chance",
+								"vars": {
+									"chance": 0.1
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/perform_emote",
+									"vars": {
+										"emote": "\"scream\""
+									}
+								}
+							},
+							{
+								"type": "subtree",
+								"subtype": "/datum/bt_node/subtree/run_away_from_target",
+								"bindings": {
+									"byk9gqj4": "BB_CURRENT_FLEE_TARGET"
+								}
+							}
+						]
 					}
 				},
 				{
@@ -50,8 +69,15 @@
 					"behavior": "/datum/bt_node/ai_behavior/human_stow_weapon"
 				},
 				{
-					"type": "leaf",
-					"behavior": "/datum/bt_node/ai_behavior/human_report_crime"
+					"type": "decorator",
+					"decorator": "/datum/bt_node/decorator/bb_key_set",
+					"vars": {
+						"key": "BB_WITNESSED_CRIME"
+					},
+					"child": {
+						"type": "leaf",
+						"behavior": "/datum/bt_node/ai_behavior/human_report_crime"
+					}
 				},
 				{
 					"type": "decorator",
@@ -127,7 +153,7 @@
 					"vars": {
 						"invert": false,
 						"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
-						"minimum": 10
+						"minimum": 5
 					},
 					"child": {
 						"type": "leaf",
@@ -171,55 +197,25 @@
 							"behavior": "/datum/bt_node/ai_behavior/acquire_target/npc_flee_target"
 						},
 						{
-							"type": "decorator",
-							"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+							"type": "leaf",
+							"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
 							"vars": {
-								"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
-								"minimum": 10
-							},
-							"child": {
-								"type": "selector",
-								"children": [
-									{
-										"type": "leaf",
-										"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
-										"vars": {
-											"target_key": "BB_CURRENT_TARGET",
-											"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
-										}
-									},
-									{
-										"type": "decorator",
-										"decorator": "/datum/bt_node/decorator/bb_key_at_least",
-										"vars": {
-											"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
-											"minimum": 100
-										},
-										"child": {
-											"type": "leaf",
-											"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
-											"vars": {
-												"target_key": "BB_CURRENT_TARGET",
-												"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
-											}
-										}
-									}
-								]
+								"target_key": "BB_CURRENT_TARGET",
+								"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
 							}
 						},
 						{
 							"type": "decorator",
 							"decorator": "/datum/bt_node/decorator/bb_key_at_least",
 							"vars": {
-								"invert": true,
 								"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
-								"minimum": 10
+								"minimum": 100
 							},
 							"child": {
 								"type": "leaf",
-								"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
+								"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
 								"vars": {
-									"target_key": "BB_CURRENT_FLEE_TARGET",
+									"target_key": "BB_CURRENT_TARGET",
 									"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
 								}
 							}

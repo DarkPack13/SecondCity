@@ -65,7 +65,8 @@
 	if(!linked_bouncers.len)
 		return
 	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.entry_phrases), target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TARGET, target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TYPE, "entry_phrases")
 
 /datum/vip_barrier_perm/proc/notify_guard_blocked(datum/source, mob/target_mob)
 	SIGNAL_HANDLER
@@ -74,19 +75,22 @@
 	if(prob(80))
 		return
 	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.denial_phrases), target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TARGET, target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TYPE, "denial_phrases")
 
 /datum/vip_barrier_perm/proc/notify_guard_police_denial(mob/target_mob)
 	if(!linked_bouncers.len)
 		return
 	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.police_block_phrases), target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TARGET, target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TYPE, "police_block_phrases")
 
 /datum/vip_barrier_perm/proc/notify_guard_blocked_denial(mob/target_mob)
 	if(!linked_bouncers.len)
 		return
 	var/mob/living/carbon/human/npc/target_bouncer = pick(linked_bouncers)
-	target_bouncer.speak_seldom(pick(target_bouncer.socialrole.block_phrases), target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TARGET, target_mob)
+	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_SPEECH_TYPE, "block_phrases")
 
 /datum/vip_barrier_perm/proc/notify_barrier_social_bypass(mob/user, mob/bouncer, used_badge, used_stat)
 	if(!length(linked_barriers) || !isliving(user))

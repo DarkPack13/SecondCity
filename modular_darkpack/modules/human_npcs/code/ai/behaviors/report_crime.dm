@@ -65,9 +65,9 @@
 			clothing_desc = english_list(seen_items)
 
 	if(clothing_desc)
-		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(pick(my_socialrole.help_phrases), "Wearing [clothing_desc]!")]")
+		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(my_socialrole.get_phrase("help_phrases"), "Wearing [clothing_desc]!")]")
 	else
-		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(my_socialrole.help_phrases)]")
+		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(my_socialrole.get_phrase("help_phrases"))]")
 
 	if(!do_after(living_pawn, rand(4.5 SECONDS, 5.5 SECONDS), cog_icon = 'modular_darkpack/modules/phones/icons/phone.dmi', cog_iconstate = "phone_old_on"))
 		finish_async(AI_BEHAVIOR_FAILED)

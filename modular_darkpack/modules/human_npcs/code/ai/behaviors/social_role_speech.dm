@@ -17,12 +17,9 @@
 	if(!istype(pawn))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
-	var/list/role_phrases = controller.get_socialrole_reaction(speech_type)
-
-	if(!length(role_phrases))
+	var/phrase = controller.get_socialrole_reaction(speech_type)
+	if(!phrase)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-
-	var/phrase = pick(role_phrases)
 
 	INVOKE_ASYNC(src, PROC_REF(speak), pawn, phrase)
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
@@ -41,13 +38,4 @@
 	my_role = npc_pawn.socialrole
 	if(!istype(my_role))
 		return
-	if(!speech_type)
-		return
-	if(!my_role.vars.Find(speech_type))
-		CRASH("\"[speech_type]\" is not a real varible on socialroles.")
-
-	var/phrase = my_role.vars[speech_type]
-	if(phrase)
-		phrase = my_role.regex_phrase(phrase)
-
-	return phrase
+	return my_role.get_phrase(speech_type)

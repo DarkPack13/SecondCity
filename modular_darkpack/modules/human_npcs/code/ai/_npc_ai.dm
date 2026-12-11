@@ -10,7 +10,7 @@
 		BB_TARGET_MINIMUM_STAT = SOFT_CRIT,
 		BB_FLEE_TARGETING_STRATEGY = /datum/targeting_strategy/basic,
 		BB_ITEMS_BLACKLISTED = list(),
-		BB_HUMAN_ATTRIBUTE_AGGRESSION = 50,
+		BB_HUMAN_ATTRIBUTE_AGGRESSION = 10,
 		BB_HUMAN_ATTRIBUTE_CONFIDENCE = 50,
 		BB_HUMAN_ATTRIBUTE_ENERGY = 50,
 		BB_HUMAN_ATTRIBUTE_RESPONSIBILITY = 50,
@@ -191,6 +191,9 @@
 	if(target == pawn)
 		return 100 // Thats me..
 
+	if(!istype(target))
+		return NPC_STARTING_REPUTATION
+
 	. = 0
 
 	var/atom/movable/movable_pawn = astype(pawn)
@@ -253,6 +256,20 @@
 	if(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) >= 75) // Im lowkey evil. Players and cops dont care if i bite it..
 		return
 
-	var/mob/living/carbon/human/last_attacker_human = astype(last_attacker)
-	if(last_attacker_human)
-		punish_killer(last_attacker)
+	punish_killer(last_attacker)
+
+
+/datum/ai_controller/npc/proc/punish_killer(mob/living/carbon/human/killer)
+	if(!istype(killer))
+		return
+
+	SEND_SIGNAL(killer, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
+	killer.killed_count += 1
+	if(!killer.warrant && !killer.ignores_warrant)
+		if(killer.killed_count >= 5)
+			killer.warrant = TRUE
+			SEND_SOUND(killer, sound('modular_darkpack/modules/deprecated/sounds/suspect.ogg', volume = 75))
+			to_chat(killer, span_userdanger("<b>POLICE ASSAULT IN PROGRESS</b>"))
+		else
+			SEND_SOUND(killer, sound('modular_darkpack/modules/deprecated/sounds/sus.ogg', volume = 75))
+			to_chat(killer, span_userdanger("<b>SUSPICIOUS ACTION (murder)</b>"))

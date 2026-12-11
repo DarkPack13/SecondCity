@@ -9,6 +9,7 @@
 /mob/living/carbon/human/npc/bouncer/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 3))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_AGGRESSION, 50)
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, rand(0, 50)) // Most of them are a bit of a sketchy hire
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)
 

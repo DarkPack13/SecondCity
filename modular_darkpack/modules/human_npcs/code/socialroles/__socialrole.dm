@@ -163,10 +163,27 @@
 /datum/socialrole/proc/get_annoyed_phrase(mob/living/speaker)
 	if(prob(50))
 		if(speaker.gender == MALE && length(male_phrases))
-			return pick(male_phrases)
+			return get_phrase("male_phrases")
 		else if(speaker.gender == FEMALE && length(female_phrases))
-			return pick(female_phrases)
-	return pick(neutral_phrases)
+			return get_phrase("female_phrases")
+	return get_phrase("neutral_phrases")
+
+/datum/socialrole/proc/get_phrase(phrase_type)
+	if(!phrase_type)
+		return
+	if(!vars.Find(phrase_type))
+		CRASH("\"[phrase_type]\" is not a real varible on socialroles.")
+
+	var/list/role_phrases = vars[phrase_type]
+
+	if(!length(role_phrases))
+		return
+
+	var/phrase = pick(role_phrases)
+	if(phrase)
+		phrase = regex_phrase(phrase)
+
+	return phrase
 
 /datum/socialrole/proc/regex_phrase(phrase)
 	phrase = replacetext(phrase, "%CURRENT_YEAR%", CURRENT_STATION_YEAR)

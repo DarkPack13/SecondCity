@@ -7,36 +7,70 @@
 			"decorator": "/datum/bt_node/decorator/bb_key_set",
 			"vars": {
 				"observer_abort": "BT_ABORT_LOWER_PRIORITY",
-				"key": "BB_CURRENT_TARGET"
+				"invert": true,
+				"key": "BB_IN_COMBAT"
 			},
 			"child": {
-				"type": "decorator",
-				"decorator": "/datum/bt_node/decorator/bb_key_set",
-				"vars": {
-					"invert": true,
-					"key": "BB_IN_COMBAT"
-				},
-				"child": {
-					"type": "sequence",
-					"children": [
-						{
-							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
-							"vars": {
-								"target_key": "BB_IN_COMBAT",
-								"value": true
-							}
+				"type": "selector",
+				"children": [
+					{
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/do_once",
+						"vars": {
+							"lock_key": "BB_EXITED_COMBAT",
+							"start_locked": true
 						},
-						{
-							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/set_bb_cooldown",
-							"vars": {
-								"cooldown_key": "BB_COMBAT_LEAVE_COOLDOWN",
-								"cooldown_duration": "10 SECONDS"
-							}
+						"child": {
+							"type": "sequence",
+							"children": [
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+									"vars": {
+										"target_key": "BB_ENTERED_COMBAT",
+										"value": false
+									}
+								},
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_combat_mode",
+									"vars": {
+										"combat_bool": false
+									}
+								}
+							]
 						}
-					]
-				}
+					},
+					{
+						"type": "decorator",
+						"decorator": "/datum/bt_node/decorator/bb_key_set",
+						"vars": {
+							"observer_abort": "BT_ABORT_LOWER_PRIORITY",
+							"key": "BB_CURRENT_TARGET"
+						},
+						"child": {
+							"type": "sequence",
+							"children": [
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+									"vars": {
+										"target_key": "BB_IN_COMBAT",
+										"value": true
+									}
+								},
+								{
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/set_bb_cooldown",
+									"vars": {
+										"cooldown_key": "BB_COMBAT_LEAVE_COOLDOWN",
+										"cooldown_duration": "10 SECONDS"
+									}
+								}
+							]
+						}
+					}
+				]
 			}
 		},
 		{
@@ -82,6 +116,65 @@
 						"children": [
 							{
 								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/do_once",
+								"vars": {
+									"lock_key": "BB_ENTERED_COMBAT",
+									"start_locked": false
+								},
+								"child": {
+									"type": "sequence",
+									"children": [
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/set_bb_key",
+											"vars": {
+												"target_key": "BB_EXITED_COMBAT",
+												"value": false
+											}
+										},
+										{
+											"type": "leaf",
+											"behavior": "/datum/bt_node/ai_behavior/set_combat_mode"
+										},
+										{
+											"type": "decorator",
+											"decorator": "/datum/bt_node/decorator/random_chance",
+											"vars": {
+												"chance": 50
+											},
+											"child": {
+												"type": "selector",
+												"children": [
+													{
+														"type": "decorator",
+														"decorator": "/datum/bt_node/decorator/random_chance",
+														"vars": {
+															"chance": 50
+														},
+														"child": {
+															"type": "leaf",
+															"behavior": "/datum/bt_node/ai_behavior/realistic_speech",
+															"vars": {
+																"speech_chance": 100,
+																"speech_type": "\"help_phrases\""
+															}
+														}
+													},
+													{
+														"type": "leaf",
+														"behavior": "/datum/bt_node/ai_behavior/perform_emote",
+														"vars": {
+															"emote": "\"scream\""
+														}
+													}
+												]
+											}
+										}
+									]
+								}
+							},
+							{
+								"type": "decorator",
 								"decorator": "/datum/bt_node/decorator/bb_key_set",
 								"vars": {
 									"key": "BB_CURRENT_TARGET"
@@ -111,6 +204,19 @@
 								"vars": {
 									"observer_abort": "BT_ABORT_BOTH",
 									"health_threshold": 40
+								},
+								"child": {
+									"type": "subtree",
+									"subtype": "/datum/bt_node/subtree/run_away_from_target"
+								}
+							},
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/bb_key_at_least",
+								"vars": {
+									"invert": true,
+									"key": "BB_HUMAN_ATTRIBUTE_AGGRESSION",
+									"minimum": 11
 								},
 								"child": {
 									"type": "subtree",
@@ -244,7 +350,7 @@
 									"type": "decorator",
 									"decorator": "/datum/bt_node/decorator/random_chance",
 									"vars": {
-										"chance": 1
+										"chance": 0.1
 									},
 									"child": {
 										"type": "leaf",

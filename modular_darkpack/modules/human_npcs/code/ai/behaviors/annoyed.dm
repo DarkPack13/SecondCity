@@ -22,18 +22,17 @@
 	var/mob/living/carbon/human/npc/npc_pawn = astype(living_pawn)
 	if(npc_pawn?.socialrole)
 		phrase = npc_pawn.socialrole.get_annoyed_phrase(npc_pawn)
-		phrase = npc_pawn.socialrole.regex_phrase(phrase)
 
 	ADD_TRAIT(living_pawn, TRAIT_THINKING_IN_CHARACTER, REF(src))
 	living_pawn.create_typing_indicator()
 	var/typing_delay = max(3 SECONDS, round(length_char(phrase) * 0.5))
 	sleep(typing_delay)
 
+	living_pawn.remove_typing_indicator()
+	REMOVE_TRAIT(living_pawn, TRAIT_THINKING_IN_CHARACTER, REF(src))
 	if(!async_still_valid())
 		return
 
-	living_pawn.remove_typing_indicator()
-	REMOVE_TRAIT(living_pawn, TRAIT_THINKING_IN_CHARACTER, REF(src))
 	living_pawn.say(phrase, forced = "AI Controller")
 	controller.clear_blackboard_key(annoyer_key)
 	finish_async(AI_BEHAVIOR_SUCCEEDED)

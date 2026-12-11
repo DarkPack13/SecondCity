@@ -1,3 +1,12 @@
+/datum/bt_node/ai_behavior/set_combat_mode
+	var/combat_bool = TRUE
+
+/datum/bt_node/ai_behavior/set_combat_mode/perform(seconds_per_tick, datum/ai_controller/controller)
+	var/mob/living/living_pawn = astype(controller.pawn)
+	living_pawn?.set_combat_mode(combat_bool)
+	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+
+
 /// Attacks the target mob; SUCCEEDED when target is gone, FAILED when target goes down (Which lets us flush the fucker instead)
 /datum/bt_node/ai_behavior/human_attack_mob
 	var/target_key

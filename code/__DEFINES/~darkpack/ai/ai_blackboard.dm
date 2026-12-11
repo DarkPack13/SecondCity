@@ -6,6 +6,8 @@
 
 #define BB_IN_COMBAT "BB_in_combat"
 #define BB_COMBAT_LEAVE_COOLDOWN "BB_combat_leave_cooldown"
+#define BB_ENTERED_COMBAT "BB_entered_combat"
+#define BB_EXITED_COMBAT "BB_exited_combat"
 
 #define BB_CURRENT_ANNOYER "BB_current_annoyer"
 #define BB_LAST_ANNOYED "BB_last_annoyed"
@@ -24,7 +26,9 @@
 #define BB_CLEANABLE_TARGETS "BB_cleanable_targets"
 #define BB_BOUNCER_IS_GUARDING "BB_bouncer_is_guarding"
 #define BB_BOUNCER_LINKED_PERMS "BB_bouncer_linked_perms"
-#define BB_YEARN_FOR_HOME_COOLDOWN "BB_YEARN_FOR_HOME_COOLDOWN"
+#define BB_BOUNCER_SPEECH_TARGET "BB_bouncer_speech_target"
+#define BB_BOUNCER_SPEECH_TYPE "BB_bouncer_speech_type"
+#define BB_YEARN_FOR_HOME_COOLDOWN "BB_yearn_for_home_cooldown"
 
 /// Items we have ruled as not worth picking up.
 #define BB_ITEMS_BLACKLISTED "BB_items_blacklisted"
