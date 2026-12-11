@@ -8,40 +8,13 @@
 
 	return astype(get_subsplat_singleton(tribe_identifier), /datum/subsplat/werewolf/tribe)
 
-/proc/get_fera_tribes()
-	RETURN_TYPE(/list/datum/subsplat/werewolf/tribe)
-
-	return get_subsplat_group(/datum/subsplat/werewolf/tribe)
-
-/proc/get_fera_tribe_names()
-	RETURN_TYPE(/list)
-
-	return get_subsplat_group_names(/datum/subsplat/werewolf/tribe)
-
-/**
- * Gives the human a tribe, applying
- * on_gain effects and post_gain effects if the
- * parameter is true. Can also remove tribes
- * with or without a replacement, and apply
- * on_lose effects. Will have no effect the human
- * is being given the tribe it already has.
- *
- * Arguments:
- * * setting_tribe - Typepath or tribe singleton to give to the human
- * * joining_round - If this tribe is being given at roundstart and should call on_join_round
- */
-/mob/living/carbon/human/proc/set_fera_tribe(setting_tribe, joining_round)
-	RETURN_TYPE(/datum/subsplat/werewolf/tribe)
-
-	return set_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/tribe, setting_tribe, joining_round)
-
 /mob/living/proc/get_our_tribe()
 	RETURN_TYPE(/datum/subsplat/werewolf/tribe)
 
-	return get_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/tribe)
+	return get_subsplat_fuzzy(/datum/subsplat/werewolf/tribe)
 
 /mob/living/proc/is_tribe(tribe_type)
-	return is_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/tribe, tribe_type)
+	return is_subsplat_fuzzy(tribe_type)
 
 /datum/subsplat/werewolf/tribe/proc/psychomania_effect(mob/living/target, mob/living/owner)
 	var/datum/splat/werewolf/shifter/garou_splat = get_shifter_splat(target)

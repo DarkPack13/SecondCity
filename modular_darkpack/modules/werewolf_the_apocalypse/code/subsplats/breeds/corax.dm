@@ -1,7 +1,5 @@
 /datum/subsplat/werewolf/breed_form/corax
 	abstract_type = /datum/subsplat/werewolf/breed_form/corax
-	preference = /datum/preference/choiced/subsplat/fera_breed/coeax
-	fera_restriction = SPLAT_CORAX
 
 /datum/subsplat/werewolf/breed_form/corax/homid
 	name = BREED_CORAX_HOMID

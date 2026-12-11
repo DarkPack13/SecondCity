@@ -8208,6 +8208,7 @@
 #include "modular_darkpack\modules\splats\code\splat_configs.dm"
 #include "modular_darkpack\modules\splats\code\splat_life.dm"
 #include "modular_darkpack\modules\splats\code\splat_management.dm"
+#include "modular_darkpack\modules\splats\code\splat_prototype_helpers.dm"
 #include "modular_darkpack\modules\splats\code\powers\_power.dm"
 #include "modular_darkpack\modules\splats\code\powers\admin_verbs.dm"
 #include "modular_darkpack\modules\splats\code\powers\magic.dm"

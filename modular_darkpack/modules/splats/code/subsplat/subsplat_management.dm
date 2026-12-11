@@ -3,16 +3,37 @@
 
 	return get_splat(splat_type)?.get_subsplat(slot)
 
+/mob/living/proc/get_subsplat_fuzzy(subsplat_type)
+	RETURN_TYPE(/datum/subsplat)
+
+	var/list/destination = get_destination_for_subsplat(subsplat_type)
+	return get_subsplat(destination[0], destination[1])
+
 /mob/living/proc/is_subsplat(splat_type, slot, subsplat_type)
 	return istype(get_subsplat(splat_type, slot), subsplat_type)
+
+/mob/living/proc/is_subsplat_fuzzy(subsplat_type)
+	var/list/destination = get_destination_for_subsplat(subsplat_type)
+	return is_subsplat(destination[0], destination[1], subsplat_type)
 
 /mob/living/proc/set_subsplat(splat_type, slot, setting_subsplat, joining_round)
 	RETURN_TYPE(/datum/subsplat)
 
 	return get_splat(splat_type)?.set_subsplat(slot, setting_subsplat, joining_round)
 
-/mob/living/proc/remove_subsplat(splat_type, slot)
-	return get_splat(splat_type)?.remove_subsplat(slot)
+/mob/living/proc/set_subsplat_fuzzy(setting_subsplat, joining_round)
+	RETURN_TYPE(/datum/subsplat)
+
+	var/list/destination = get_destination_for_subsplat(setting_subsplat)
+	return set_subsplat(destination[0], destination[1], setting_subsplat, joining_round)
+
+/mob/living/proc/get_destination_for_subsplat(subsplat_type)
+	RETURN_TYPE(/list)
+
+	for (var/datum/splat/splat in splats)
+		for (var/slot in splat.subsplat_slots)
+			if (ispath(subsplat_type, slot))
+				return list(splat.type, slot)
 
 /datum/splat/proc/get_subsplat(slot)
 	RETURN_TYPE(/datum/subsplat)
@@ -40,6 +61,3 @@
 	new_subsplat?.on_gain(owner, src, joining_round)
 
 	return new_subsplat
-
-/datum/splat/proc/remove_subsplat(slot)
-	set_subsplat(slot, null, null)

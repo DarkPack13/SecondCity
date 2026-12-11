@@ -1,6 +1,6 @@
 /**
- * Gets the singleton of a subsplat from its name, typepath, or returns the argument if
- * already given a subsplat singleton.
+ * Gets the singleton of a subsplat from its name, typepath, or returns the argument if already
+ * given a subsplat singleton.
  *
  * Arguments:
  * * identifier - Name, typepath, or singleton of the subsplat being retrieved

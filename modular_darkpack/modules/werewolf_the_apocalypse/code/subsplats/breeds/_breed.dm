@@ -29,16 +29,6 @@
 
 	return astype(get_subsplat_singleton(breed_form_identifier), /datum/subsplat/werewolf/breed_form)
 
-/proc/get_fera_breed_forms()
-	RETURN_TYPE(/list/datum/subsplat/werewolf/breed_form)
-
-	return get_subsplat_group(/datum/subsplat/werewolf/breed_form)
-
-/proc/get_fera_breed_form_names()
-	RETURN_TYPE(/list)
-
-	return get_subsplat_group_names(/datum/subsplat/werewolf/breed_form)
-
 /**
  * Gives the human a breed_form, applying
  * on_gain effects and post_gain effects if the
@@ -54,12 +44,12 @@
 /mob/living/carbon/human/proc/set_breed_form(setting_breed_form, joining_round)
 	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
-	return set_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form, setting_breed_form, joining_round)
+	return set_subsplat_fuzzy(setting_breed_form, joining_round)
 
 /mob/living/proc/get_our_breed_form()
 	RETURN_TYPE(/datum/subsplat/werewolf/breed_form)
 
-	return get_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form)
+	return get_subsplat_fuzzy(/datum/subsplat/werewolf/breed_form)
 
 /mob/living/proc/is_breed_form(breed_form_type)
-	return is_subsplat(/datum/splat/werewolf/shifter, /datum/subsplat/werewolf/breed_form, breed_form_type)
+	return is_subsplat_fuzzy(breed_form_type)

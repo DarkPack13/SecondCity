@@ -73,18 +73,11 @@
 	if (splat_id == SPLAT_NONE)
 		return subsplats
 
-	var/list/subsplat_slots = GLOB.splat_prototypes[GLOB.splat_list[splat_id]].subsplat_slots
+	var/list/subsplat_slots = get_splat_prototype(splat_id).subsplat_slots
 	for (var/subsplat_type in subsplat_slots)
 		subsplats += get_subsplat_singleton(subsplat_type)
 
 	return subsplats
-
-/datum/preferences/proc/get_active_subsplat_preference_types()
-	var/list/subsplat_preference_types = list()
-	for (var/datum/subsplat/subsplat in get_active_subsplats())
-		subsplat_preference_types += subsplat.preference
-
-	return subsplat_preference_types
 
 /// Returns the ids of every discipline this character will spawn with.
 /datum/preferences/proc/get_discipline_ids()

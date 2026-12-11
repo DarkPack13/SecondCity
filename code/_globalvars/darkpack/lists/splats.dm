@@ -1,12 +1,20 @@
 /// An assoc list of splat IDs to type paths
-GLOBAL_LIST_INIT(splat_list, init_splat_list())
+GLOBAL_ALIST_INIT(splat_list, init_splat_list())
 /// List of all splat prototypes to reference, assoc [type] = prototype
-GLOBAL_LIST_INIT_TYPED(splat_prototypes, /datum/splat, init_subtypes_w_path_keys(/datum/splat, list()))
+GLOBAL_ALIST_EMPTY(splat_prototypes)
 
 /proc/init_splat_list()
 	var/list/splat_list = list()
-	for(var/datum/splat/splat_path as anything in valid_subtypesof(/datum/splat))
-		splat_list[splat_path::id] = splat_path
+	var/list/subsplat_slots = list()
+	for(var/splat_type in valid_subtypesof(/datum/splat))
+		var/datum/splat/prototype = new splat_type()
+
+		splat_list[prototype.id] = splat_type
+		GLOB.splat_prototypes[splat_type] = prototype
+		subsplat_slots |= prototype.subsplat_slots
+
+	init_subsplat_lists(subsplat_slots)
+
 	return splat_list
 
 /// An assoc list of species types to their features (from get_features())

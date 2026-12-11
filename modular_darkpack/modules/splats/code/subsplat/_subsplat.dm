@@ -5,7 +5,7 @@
  * These are the "real" splats but we call them subsplats as we used that type path for what WW calls supernaturals
  * A more official term sometimes used, especially for games in the Chronicles of Darkness, is "character axis".
  *
- * These at present are only stored on splats as a var for a given subtype and requires mostly implementing its own handling for everything.
+ * Subsplats are only instantiated as singletons, these aren't supposed to be modified.
  */
 /datum/subsplat
 	abstract_type = /datum/subsplat
@@ -24,8 +24,6 @@
 	/// Quirk types applied to members of this subsplat. These cannot also be selected in preferences.
 	/// Used for complex features that may need to react to events and store variables, or if the feature is already a quirk
 	var/list/subsplat_quirks
-	/// Type of the preference that decides this subsplat
-	var/preference
 
 	/// Typepath of keys for this subsplats's exclusive hideout
 	var/obj/item/vamp/keys/subsplat_keys
