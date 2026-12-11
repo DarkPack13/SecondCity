@@ -76,3 +76,17 @@
 			return
 		clicker.create_navigation_line(tracking_location)
 	return ..()
+
+
+/obj/item/proc/is_scary_weapon() // NPCs don't like seeing scary weapons
+	if(item_flags & NEEDS_PERMIT)
+		return TRUE
+	if(masquerade_violating)
+		return TRUE
+	return FALSE
+
+/obj/item/gun/ballistic/is_scary_weapon()
+	// we check for a serial number so NPCs dont freak out over donksoft foam guns
+	// This is kinda mid tho and the lack of a serial number is a terrible check for "scary gun"
+	return !!serial_type
+	// What i will acctually suggest is removing it entirely in favor of checking for permit or masquerade violating instead.
