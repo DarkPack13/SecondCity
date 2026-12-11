@@ -494,63 +494,49 @@
 
 /obj/item/clothing/under/vampire/pentex_shortsleeve
 	name = "\improper " + MAIN_EVIL_COMPANY + " polo-shirt"
-	desc = "An " + MAIN_EVIL_COMPANY + " International employee uniform. This one is a nice polo!"
+	desc = "An " + MAIN_EVIL_COMPANY + " employee uniform. This one is a nice polo!"
 	icon_state = "pentex_shortsleeve"
 	brand = "endron"
 	taint_wyrm = 4
 
 /obj/item/clothing/under/vampire/pentex_longleeve
 	name = "\improper " + MAIN_EVIL_COMPANY + " shirt"
-	desc = "An " + MAIN_EVIL_COMPANY + " International employee uniform. This one has sleeves!"
+	desc = "An " + MAIN_EVIL_COMPANY + " employee uniform. This one has sleeves!"
 	icon_state = "pentex_longsleeve"
 	brand = "endron"
 	taint_wyrm = 4
 
 /obj/item/clothing/under/vampire/pentex_turtleneck
 	name = "\improper " + MAIN_EVIL_COMPANY + " turtleneck"
-	desc = "An " + MAIN_EVIL_COMPANY + " International employee uniform. This one is a nice turtleneck!"
+	desc = "An " + MAIN_EVIL_COMPANY + " employee uniform. This one is a nice turtleneck!"
 	icon_state = "pentex_turtleneck"
 	brand = "endron"
 	taint_wyrm = 4
 
 /obj/item/clothing/under/vampire/pentex_suit
 	name = "\improper " + MAIN_EVIL_COMPANY + " suit"
-	desc = "A nice suit with a green dress-shirt. This one has an " + MAIN_EVIL_COMPANY + " International tag on it!"
+	desc = "A nice suit with a green dress-shirt. This one has an " + MAIN_EVIL_COMPANY + " tag on it!"
 	icon_state = "pentex_suit"
 	brand = "endron"
 	taint_wyrm = 5
 
 /obj/item/clothing/under/vampire/pentex_suitskirt
 	name = "\improper " + MAIN_EVIL_COMPANY + " suitskirt"
-	desc = "A nice suitskirt with a green dress-shirt. This one has an " + MAIN_EVIL_COMPANY + " International tag on it!"
+	desc = "A nice suitskirt with a green dress-shirt. This one has an " + MAIN_EVIL_COMPANY + " tag on it!"
 	icon_state = "pentex_suitskirt"
 	brand = "endron"
 	taint_wyrm = 5
 
 /obj/item/clothing/under/vampire/pentex_executive_suit
 	name = "\improper " + MAIN_EVIL_COMPANY + " executive suit"
-	desc = "A  white designer suit with a green dress shirt. This one has an " + MAIN_EVIL_COMPANY + " International tag on it!"
+	desc = "A white designer suit with a green dress shirt. This one has an " + MAIN_EVIL_COMPANY + " tag on it!"
 	icon_state = "pentex_executivesuit"
 	brand = "endron"
 	taint_wyrm = 6
 
 /obj/item/clothing/under/vampire/pentex_executiveskirt
 	name = "\improper " + MAIN_EVIL_COMPANY + " executive suitskirt"
-	desc = "A white designer suitskirt with a green dress shirt. This one has an " + MAIN_EVIL_COMPANY + " International tag on it!"
-	icon_state = "pentex_executiveskirt"
-	brand = "endron"
-	taint_wyrm = 6
-
-/obj/item/clothing/under/vampire/pentex_executive_suit
-	name = "Endron executive suit"
-	desc = "A  white designer suit with a green dress shirt. This one has an Endron International tag on it!"
-	icon_state = "pentex_executivesuit"
-	brand = "endron"
-	taint_wyrm = 6
-
-/obj/item/clothing/under/vampire/pentex_executiveskirt
-	name = "Endron executive suitskirt"
-	desc = "A white designer suitskirt with a green dress shirt. This one has an Endron International tag on it!"
+	desc = "A white designer suitskirt with a green dress shirt. This one has an " + MAIN_EVIL_COMPANY + " tag on it!"
 	icon_state = "pentex_executiveskirt"
 	brand = "endron"
 	taint_wyrm = 6

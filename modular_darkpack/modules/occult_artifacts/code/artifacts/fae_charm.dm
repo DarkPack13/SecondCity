@@ -5,6 +5,8 @@
 	research_value = 35
 	taint_wyld = 6
 
+	rank = 2
+	
 /obj/item/occult_artifact/vampire/fae_charm/grant_powers()
 	. = ..()
 	owner.st_add_stat_mod(STAT_DEXTERITY, 1, type)

@@ -4,6 +4,7 @@
 	icon_state = "h_eliza"
 	research_value = 30
 	taint_wyrm = 3
+	rank = 2
 
 /obj/item/occult_artifact/vampire/heart_of_eliza/grant_powers()
 	. = ..()
