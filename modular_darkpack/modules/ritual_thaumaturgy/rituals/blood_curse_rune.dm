@@ -70,7 +70,10 @@
 	channeling = TRUE
 
 	to_chat(user, span_warning("You begin channeling dark energy through [hearts.len] heart[hearts.len > 1 ? "s" : ""]..."))
-	if(!do_after(user, hearts.len * 5))
+	if(!do_after(user, hearts.len * 5)) // 0.5 seconds per heart
+		channeling = FALSE
+		channeler = null
+		curse_target = null
 		return
 
 	// Begin the curse ritual
