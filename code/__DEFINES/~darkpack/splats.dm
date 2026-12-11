@@ -11,6 +11,8 @@
 #define SPLAT_CORAX "splat_corax"
 #define SPLAT_SHIFTERS list(SPLAT_GAROU, SPLAT_CORAX)
 
+#define SPLAT_FOMORI "splat_fomori"
+
 /// ERT setup value for keeping each character's own splat instead of forcing one
 #define ERT_KEEP_CHARACTERS_SPLATS "keep character splat"
 /// ERT setup value for using the template's own forced_splat
@@ -22,6 +24,7 @@
 #define SPLAT_PRIO_KINFOLK 40 + SPLAT_PRIO_HALFSPLAT
 #define SPLAT_PRIO_GHOUL 70 + SPLAT_PRIO_HALFSPLAT
 
+#define SPLAT_PRIO_FOMORI 20 + SPLAT_PRIO_SPLAT
 #define SPLAT_PRIO_SHIFTER 40 + SPLAT_PRIO_SPLAT
 #define SPLAT_PRIO_KINDRED 60 + SPLAT_PRIO_SPLAT
 
