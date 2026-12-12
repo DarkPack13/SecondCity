@@ -83,18 +83,20 @@
 	return ..()
 
 ///Reactive events to being hit
-/datum/ai_controller/npc/proc/retaliate(mob/living/living_mob)
+/datum/ai_controller/npc/proc/retaliate(mob/living/living_mob, rep_loss = 25)
 	// just to be safe
 	if(QDELETED(living_mob))
 		return
 
-	change_npc_reputation(living_mob, -25)
+	if(rep_loss)
+		change_npc_reputation(living_mob, -rep_loss)
 
-/datum/ai_controller/npc/proc/react_annoyed(mob/living/annoyer)
+/datum/ai_controller/npc/proc/react_annoyed(mob/living/annoyer, rep_loss = 5)
 	if(!able_to_run)
 		return
 
-	change_npc_reputation(annoyer, -5)
+	if(rep_loss)
+		change_npc_reputation(annoyer, -rep_loss)
 	set_blackboard_key(BB_LAST_ANNOYED, world.time)
 	set_blackboard_key(BB_CURRENT_ANNOYER, annoyer)
 
@@ -150,7 +152,7 @@
 	if (bumping.can_mobswap_with(source) && prob(25))
 		return
 
-	react_annoyed(bumping)
+	react_annoyed(bumping, 0)
 
 /datum/ai_controller/npc/proc/handle_helped(mob/living/carbon/human/npc/source, mob/living/helper)
 	SIGNAL_HANDLER
@@ -164,7 +166,7 @@
 /datum/ai_controller/npc/proc/on_examine(atom/movable/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 	var/user_reputation = get_npc_reputation(user)
-	if(!isnull(user_reputation) && (user != source))
+	if(!isnull(user_reputation) && (user != source) && isliving(user))
 		var/opinion_string
 		switch(user_reputation)
 			if(-INFINITY to NPC_REPUTATION_LEVEL_TERRIBLE)

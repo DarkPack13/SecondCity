@@ -1,5 +1,5 @@
 /mob/living/carbon/human/npc
-	faction = list(FACTION_NPC)
+	faction = list(FACTION_NEUTRAL)
 	ai_controller = /datum/ai_controller/npc
 	move_intent = MOVE_INTENT_WALK
 
