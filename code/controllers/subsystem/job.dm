@@ -259,6 +259,7 @@ SUBSYSTEM_DEF(job)
 	player.mind.set_assigned_role(job)
 	unassigned -= player
 	job.current_positions++
+	take_splat_slot(player, job) // DARKPACK EDIT ADD - Splat Slots
 	return TRUE
 
 /datum/controller/subsystem/job/proc/find_occupation_candidates(datum/job/job, level = 0)
@@ -614,6 +615,11 @@ SUBSYSTEM_DEF(job)
 	equipping.mind?.set_assigned_role_with_greeting(job, player_client, alt_title) // DARKPACK EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: equipping.mind?.set_assigned_role_with_greeting(job, player_client)
 	equipping.on_job_equipping(job, player_client)
 	job.announce_job(equipping, alt_title) // DARKPACK EDIT CHANGE - ALTERNATIVE_JOB_TITLES - ORIGINAL: job.announce_job(equipping)
+
+	// DARKPACK EDIT START - Wallets and money splits, and identification.
+	if(ishuman(equipping))
+		setup_alt_job_items(equipping, job, player_client, alt_title)
+	// DARKPACK EDIT ADD END
 
 	if(player_client?.holder)
 		if(CONFIG_GET(flag/auto_deadmin_always) || (player_client.prefs?.toggles & DEADMIN_ALWAYS))
