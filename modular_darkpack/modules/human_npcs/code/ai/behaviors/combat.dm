@@ -177,30 +177,6 @@
 		weapon.drop_bolt()
 	weapon.rack(user)
 
-/*
-/obj/item/gun/ballistic/proc/eject_magazine_npc(mob/user, obj/item/ammo_box/magazine/tac_load = null)
-
-	if(bolt_type == BOLT_TYPE_OPEN)
-		chambered = null
-	if (magazine.ammo_count())
-		playsound(src, load_sound, load_sound_volume, load_sound_vary)
-	else
-		playsound(src, load_empty_sound, load_sound_volume, load_sound_vary)
-	magazine.forceMove(drop_location())
-	var/obj/item/ammo_box/magazine/old_mag = magazine
-
-	if (tac_load)
-		tac_load.forceMove(src)
-		if (bolt_type == BOLT_TYPE_OPEN && !bolt_locked)
-			chamber_round(TRUE)
-		magazine = tac_load
-	else
-		magazine = null
-
-	old_mag.forceMove(get_turf(user))
-	old_mag.update_icon()
-	update_icon()
-*/
 
 // Were holding something? DO something with it if we dont need it.
 /datum/bt_node/ai_behavior/human_stow_weapon
