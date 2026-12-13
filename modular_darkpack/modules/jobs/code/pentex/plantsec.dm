@@ -1,6 +1,6 @@
 /datum/job/vampire/pentex_plantsec
 	title = JOB_PENTEX_PLANT_SEC
-	description = "You are a chemical plant security agent for " + MAIN_EVIL_COMPANY + ", operating out of San Francisco. Under the chief of security's direction, your job is to keep the complex free of nosy meddlers, pick up contract violators, and to assist the chief in tackling threats to corporate assets. And most importantly. Protect the hive."
+	description = "You are a chemical plant security agent for " + MAIN_EVIL_COMPANY + ", operating out of San Francisco. Under the chief of security's direction, your job is to keep the complex free of nosy meddlers, pick up contract violators, and to assist the chief in tackling threats to corporate assets. And most importantly, protect the hive."
 	auto_deadmin_role_flags = DEADMIN_POSITION_HEAD
 	faction = FACTION_PENTEX
 	total_positions = 2
