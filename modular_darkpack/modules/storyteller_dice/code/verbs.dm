@@ -13,8 +13,9 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 /mob/living/proc/roll_dice_custom(atom/movable/roll_target)
 	var/list/allowed_stats = list()
 	var/list/stat_names = list()
-	if(ishuman(src))
-		stat_names += MANUAL_FRENZY
+	for(var/datum/splat/splat in splats)
+		if(splat.can_frenzy)
+			stat_names |= MANUAL_FRENZY
 	for(var/stat_path, dots_in in storyteller_stats)
 		var/datum/st_stat/stat = stat_path
 		if(!ispath(stat))
@@ -23,7 +24,7 @@ GAME_VERB(/mob/living, do_roll_dice_custom, "Roll custom dice", null)
 			continue
 		allowed_stats[stat::name] += stat
 		stat_names += stat::name
-	var/list/stats_to_use = tgui_input_checkboxes(src, "Select stats to use for the roll.", "Choose Stats", stat_names, min_checked = 0, max_checked = 5)
+	var/list/stats_to_use = tgui_input_checkboxes(usr, "Select stats to use for the roll.", "Choose Stats", stat_names, min_checked = 0, max_checked = 5)
 	var/list/output_stats = list()
 	if(length(stats_to_use))
 		for(var/list/stat as anything in stats_to_use)
