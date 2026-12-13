@@ -43,7 +43,7 @@
 	jobtype = /datum/job/vampire/pentex_plantsec
 
 //	ears = /obj/item/p25radio
-	id = /obj/item/card/pentex/secplant
+	id = /obj/item/card/pentex/plantsec
 	uniform =  /obj/item/clothing/under/vampire/pentex_shortsleeve
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	gloves = /obj/item/clothing/gloves/vampire/work
