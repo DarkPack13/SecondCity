@@ -14,13 +14,14 @@
 	layer = ABOVE_MOB_LAYER
 	anchored = TRUE
 	density = TRUE
+	opacity = TRUE
 	max_integrity = 100
 	custom_materials = list(/datum/material/meat = SHEET_MATERIAL_AMOUNT * 2)
 
-/obj/structure/fleshwall/Initialize(mapload)
-	. = ..()
-	//	no light through flesh walls
-	set_opacity(TRUE)
+// /obj/structure/fleshwall/Initialize(mapload)
+// 	. = ..()
+// 	//	no light through flesh walls
+// 	set_opacity(TRUE)
 
 
 /obj/structure/tzijelly
