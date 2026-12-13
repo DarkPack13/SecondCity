@@ -18,7 +18,6 @@
 	max_integrity = 100
 	custom_materials = list(/datum/material/meat = SHEET_MATERIAL_AMOUNT * 2)
 
-
 /obj/structure/tzijelly
 	name = "jelly thing"
 	desc = "an important part of the meat matrix."
