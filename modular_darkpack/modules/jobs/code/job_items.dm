@@ -449,7 +449,7 @@
 	title_if_lastname_only = MAIN_EVIL_COMPANY + " CSO"
 
 /obj/item/card/pentex/plantsec
-	name = "\improper " + MAIN_EVIL_COMPANY + " Plant Security Agent badge"
+	name = "\improper " + MAIN_EVIL_COMPANY + " plant security agent lanyard"
 	desc = "Chemical Plant security, who even needs one? Well, you know why... don't you?"
 	shows_name = FALSE
 
