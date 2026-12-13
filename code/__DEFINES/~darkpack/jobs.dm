@@ -95,6 +95,7 @@
 #define JOB_PENTEX_AFFAIRS "Internal Affairs Agent"
 #define JOB_PENTEX_SEC_CHIEF "Chief of Security"
 #define JOB_PENTEX_SEC "Security Agent"
+#define JOB_PENTEX_PLANT_SEC "Chemical Plant Security Agent"
 #define JOB_PENTEX_EMPLOYEE "Employee"
 
 // Society of Leopold
@@ -168,7 +169,8 @@
 #define JOB_DISPLAY_ORDER_AFFAIRS 3
 #define JOB_DISPLAY_ORDER_SECCHIEF 4
 #define JOB_DISPLAY_ORDER_PENTEX_SEC 5
-#define JOB_DISPLAY_ORDER_EMPLOYEE 6
+#define JOB_DISPLAY_ORDER_PENTEX_PLANT_SEC 6
+#define JOB_DISPLAY_ORDER_EMPLOYEE 7
 
 #define JOB_DISPLAY_ORDER_ABBE 1
 #define JOB_DISPLAY_ORDER_INQUISITOR 2
