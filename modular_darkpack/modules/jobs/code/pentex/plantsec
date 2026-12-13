@@ -39,7 +39,7 @@
 	liver_traits = list(TRAIT_LAW_ENFORCEMENT_METABOLISM)
 
 /datum/outfit/job/vampire/pentex_plant_sec
-	name = JOB_PENTEX_SEC
+	name = JOB_PENTEX_PLANT_SEC
 	jobtype = /datum/job/vampire/pentex_plantsec
 
 //	ears = /obj/item/p25radio
