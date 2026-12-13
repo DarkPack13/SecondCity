@@ -451,7 +451,7 @@
 /obj/item/card/pentex/plantsec
 	name = "\improper " + MAIN_EVIL_COMPANY + " Plant Security Agent badge"
 	desc = "Chemical Plant security, who even needs one? Well, you know why... don't you?"
-  shows_name = FALSE
+	shows_name = FALSE
 
 /obj/item/card/pentex/sec
 	name = "\improper " + MAIN_EVIL_COMPANY + " security agent lanyard"
