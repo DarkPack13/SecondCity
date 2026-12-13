@@ -370,3 +370,7 @@
 /obj/item/card/pentex/sec
 	name = "\improper " + MAIN_EVIL_COMPANY + " Security Agent badge"
 	desc = "Corporate Security, a step above a mall cop. Better paid than a real cop."
+
+/obj/item/card/pentex/plantsec
+	name = "\improper " + MAIN_EVIL_COMPANY + " Plant Security Agent badge"
+	desc = "Chemical Plant security, who even needs one? Well, you know why... don't you?"
