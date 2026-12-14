@@ -69,13 +69,14 @@ SUBSYSTEM_DEF(city_time)
 	var/sunrise = sunrise_text()
 	for(var/datum/escape_menu/menu as anything in GLOB.escape_menus)
 		menu.send_update(list("sunrise" = sunrise))
+	world.update_status()
 	log_admin("the night was extended by [DisplayTimeText(amount)], sunrise is now at round time [sunrise].")
 	message_admins("the night was extended by [DisplayTimeText(amount)], sunrise is now at round time [sunrise].")
 
 /// the round time sunrise happens at, or null if the night hasnt been extended
-/datum/controller/subsystem/city_time/proc/sunrise_text()
+/datum/controller/subsystem/city_time/proc/sunrise_text(format = "hh:mm:ss")
 	if(night_extended)
-		return time2text(time_till_daytime / SSticker.city_time_rate_multiplier, "hh:mm:ss", NO_TIMEZONE)
+		return time2text(time_till_roundend / SSticker.city_time_rate_multiplier, format, NO_TIMEZONE)
 
 /// Full length of time it takes to transition the lights
 #define TRANSITION_TIME 2.5 MINUTES
