@@ -11,3 +11,14 @@
 	baseturfs = /turf/open/misc/dirt
 	initial_gas_mix = OPENTURF_DEFAULT_ATMOS
 	planetary_atmos = TRUE
+
+/turf/open/misc/grass/Initialize(mapload)
+	. = ..()
+	var/area/my_area = loc
+	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
+		layer = LOW_FLOOR_LAYER
+		smoothing_flags = null
+		smoothing_groups = null
+		canSmoothWith = null
+		smooth_broken = null
+		smooth_burnt = null

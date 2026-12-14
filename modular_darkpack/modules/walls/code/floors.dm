@@ -108,16 +108,6 @@
 	footstep = FOOTSTEP_SIDEWALK
 	barefootstep = FOOTSTEP_SIDEWALK
 
-/turf/open/floor/plating/rough/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "snow[rand(1, 14)]"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
-
 /turf/open/floor/plating/rough/cave
 	icon_state = "cave1"
 	base_icon_state = "cave"
@@ -177,18 +167,16 @@
 	name = "rails"
 	icon_state = "dirt_rails"
 	base_icon_state = "dirt_rails"
+	snow_overlay = null
 
-#warn fix
 /turf/open/misc/dirt/rails/Initialize(mapload)
 	. = ..()
 	var/area/my_area = loc
-	if(my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			//initial_gas_mix = WINTER_DEFAULT_ATMOS
-			icon_state = "snow_rails"
-			footstep = FOOTSTEP_SNOW
-			barefootstep = FOOTSTEP_SNOW
-			heavyfootstep = FOOTSTEP_SNOW
+	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
+		icon_state = "snow_rails"
+		footstep = FOOTSTEP_SNOW
+		barefootstep = FOOTSTEP_SNOW
+		heavyfootstep = FOOTSTEP_SNOW
 	base_icon_state = icon_state
 
 /turf/open/misc/beach/vamp
