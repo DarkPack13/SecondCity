@@ -167,17 +167,7 @@
 	name = "rails"
 	icon_state = "dirt_rails"
 	base_icon_state = "dirt_rails"
-	snow_overlay = null
-
-/turf/open/misc/dirt/rails/Initialize(mapload)
-	. = ..()
-	var/area/my_area = loc
-	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
-		icon_state = "snow_rails"
-		footstep = FOOTSTEP_SNOW
-		barefootstep = FOOTSTEP_SNOW
-		heavyfootstep = FOOTSTEP_SNOW
-	base_icon_state = icon_state
+	snow_overlay = /obj/effect/decal/snow_covering/rail
 
 /turf/open/misc/beach/vamp
 	name = "sand"

@@ -5,13 +5,20 @@
 	base_icon_state = "snow"
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	layer = LOW_FLOOR_LAYER
+	var/sprite_states = 14
 
 /obj/effect/decal/snow_covering/Initialize(mapload)
 	. = ..()
 	var/turf/my_turf = get_turf(src)
 	layer = my_turf.layer // Replicates old behavoir
-	icon_state = "[base_icon_state][rand(1, 14)]"
+	if(sprite_states)
+		icon_state = "[base_icon_state][rand(1, sprite_states)]"
 	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
+
+/obj/effect/decal/snow_covering/rail
+	icon_state = "snow_rails"
+	base_icon_state= "snow_rails"
+	sprite_states = null
 
 /obj/effect/decal/snow_overlay
 	name = "snow"
