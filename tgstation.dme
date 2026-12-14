@@ -7721,6 +7721,7 @@
 #include "modular_darkpack\modules\jobs\code\pentex\branch_lead.dm"
 #include "modular_darkpack\modules\jobs\code\pentex\employee.dm"
 #include "modular_darkpack\modules\jobs\code\pentex\executive.dm"
+#include "modular_darkpack\modules\jobs\code\pentex\plantsec.dm"
 #include "modular_darkpack\modules\jobs\code\pentex\sec.dm"
 #include "modular_darkpack\modules\jobs\code\pentex\secchief.dm"
 #include "modular_darkpack\modules\jobs\code\police\captain.dm"
