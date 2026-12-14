@@ -1,5 +1,8 @@
+/obj/effect/landmark/npcactivity : /obj/effect/landmark/npcbeacon {@OLD}
+/obj/effect/landmark/npcability : /obj/effect/landmark/npcbeacon {@OLD}
 /obj/effect/landmark/npcbeacon/directed : /obj/effect/landmark/npcbeacon {@OLD}
 /obj/effect/landmark/npcwall : /obj/effect/landmark/ai_avoid_turf {@OLD}
+
 /mob/living/carbon/human/npc/hobo : /mob/living/carbon/human/npc/poor {@OLD}
 /mob/living/carbon/human/npc : /mob/living/carbon/human/npc/average {@OLD}
 /mob/living/carbon/human/npc/walkby : /mob/living/carbon/human/npc/average {@OLD}
