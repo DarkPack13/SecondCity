@@ -1,9 +1,28 @@
+/obj/effect/decal/snow_covering
+	name = "snow"
+	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
+	icon_state = "snow1"
+	base_icon_state = "snow"
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	layer = LOW_FLOOR_LAYER
+
+/obj/effect/decal/snow_covering/Initialize(mapload)
+	. = ..()
+	var/turf/my_turf = get_turf(src)
+	layer = my_turf.layer // Replicates old behavoir
+	icon_state = "[base_icon_state][rand(1, 14)]"
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
+
 /obj/effect/decal/snow_overlay
 	name = "snow"
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
 	icon_state = "snow_overlay"
 	alpha = 200
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
+/obj/effect/decal/snow_overlay/Initialize(mapload)
+	. = ..()
+	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
 
 /obj/effect/decal/coastline
 	name = "water"
