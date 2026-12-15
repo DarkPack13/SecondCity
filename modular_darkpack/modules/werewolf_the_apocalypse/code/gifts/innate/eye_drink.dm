@@ -82,6 +82,11 @@
 	else
 		to_chat(owner, "Visions flood your mind: <i>[deathdesc]</i>")
 
+	var/obj/item/photo/shown_photo = new(null, human_target.death_photo, TRUE, FALSE, FALSE)
+	owner.playsound_local(src, 'modular_darkpack/modules/deathwatch/sounds/bell.ogg', 40)
+	shown_photo.show(owner)
+	qdel(shown_photo)
+
 	if(isnpc(human_target)) // Dont have granuliaty for removing one eye and this shows the empty sockets
 		qdel(victim_eyeballs)
 	else // Fuck a real player a little less.

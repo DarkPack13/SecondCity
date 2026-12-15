@@ -213,3 +213,21 @@
 			P.picture_image.Crop(cropx, cropy, psize_x - cropx, psize_y - cropy)
 		P.regenerate_small_icon()
 	return P
+
+// DARKPACK EDIT ADD START
+/datum/picture/vv_get_dropdown()
+	. = ..()
+	VV_DROPDOWN_OPTION("view_photo", "View Photo")
+
+/datum/picture/vv_do_topic(list/href_list)
+	. = ..()
+
+	if(!.)
+		return
+
+	if(href_list["view_photo"])
+		var/obj/item/photo/shown_photo = new(null, src)
+		shown_photo.show(usr)
+		qdel(shown_photo)
+		return TRUE
+// DARKPACK EDIT ADD END

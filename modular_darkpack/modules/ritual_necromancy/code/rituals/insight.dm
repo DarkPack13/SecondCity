@@ -31,10 +31,14 @@
 
 	var/permission = null
 
-	if(isnpc(victim))
+	if(!victim_ghost)
 		to_chat(last_activator, span_notice("[victim.name] is a waning, base Drone. There is no greater knowledge to gleam from this one."))
-		to_chat(last_activator, span_notice("<b>Damage taken:<b><br>BRUTE: [victim.get_brute_loss()]<br>OXY: [victim.get_oxy_loss()]<br>TOXIN: [victim.get_tox_loss()]<br>BURN: [victim.get_fire_loss()]<br>CLONE: [victim.get_agg_loss()]"))
-		to_chat(last_activator, span_notice("Last melee attacker: [victim.lastattacker]"))
+
+		var/obj/item/photo/shown_photo = new(null, victim.death_photo, TRUE, FALSE, FALSE)
+		usr.playsound_local(src, 'modular_darkpack/modules/deathwatch/sounds/bell.ogg', 40)
+		shown_photo.show(usr)
+		qdel(shown_photo)
+
 		qdel(src)
 		return
 
@@ -48,10 +52,12 @@
 			to_chat(last_activator, span_warning("The Shroud is too thick, their whispers too raving to gleam anything useful."))
 		else
 			to_chat(last_activator, span_ghostalert("<i>[deathdesc]</i>"))
-			//discount scanner
-			to_chat(last_activator, span_notice("<b>Damage taken:<b><br>BRUTE: [victim.get_brute_loss()]<br>OXY: [victim.get_oxy_loss()]<br>TOXIN: [victim.get_tox_loss()]<br>BURN: [victim.get_fire_loss()]<br>CLONE: [victim.get_agg_loss()]"))
-			to_chat(last_activator, span_notice("Last melee attacker: [victim.lastattacker]")) //guns behave weirdly
-			qdel(src)
 
+			var/obj/item/photo/shown_photo = new(null, victim.death_photo, TRUE, FALSE, FALSE)
+			usr.playsound_local(src, 'modular_darkpack/modules/deathwatch/sounds/bell.ogg', 40)
+			shown_photo.show(usr)
+			qdel(shown_photo)
+
+			qdel(src)
 	else if(permission == "No")
 		to_chat(last_activator, span_danger("The wraith turns from you. It will not surrender its secrets."))

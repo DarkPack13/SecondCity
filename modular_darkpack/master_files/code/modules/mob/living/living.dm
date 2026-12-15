@@ -6,6 +6,10 @@
 	RegisterSignal(src, COMSIG_MASQUERADE_VIOLATION, TYPE_PROC_REF(/atom/movable, on_masquerade_violation))
 
 /mob/living/Destroy(force)
+	// DEATHWATCH
+	if(!isnull(death_photo))
+		QDEL_NULL(death_photo)
+
 	clear_storyteller_stats()
 	beastmaster_minions = null
 	minion_command_components = null
