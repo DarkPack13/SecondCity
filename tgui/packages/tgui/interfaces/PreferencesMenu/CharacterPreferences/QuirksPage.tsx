@@ -109,8 +109,7 @@ function QuirkDisplay(props: QuirkDisplayProps) {
         pointerEvents: props.quirkActionLocked ? 'none' : 'auto',
       }}
       onClick={() => {
-        if (quirkActionLocked)
-          return;
+        if (quirkActionLocked) return;
         if (selected) {
           setCustomizationExpanded(false);
         }
@@ -394,30 +393,33 @@ function QuirkPage() {
         }
       }
     }
-    if (data.clan_disallowed_quirks.includes(quirk.name)) {    // DARKPACK EDIT ADD - MERITS_FLAWS
-      return 'This quirk is incompatible with your selected clan.';    // DARKPACK EDIT END - MERITS_FLAWS
+    if (data.subsplat_disallowed_quirks.includes(quirk.name)) {
+      // DARKPACK EDIT ADD - MERITS_FLAWS
+      return 'This quirk is incompatible with your selected clan.'; // DARKPACK EDIT END - MERITS_FLAWS
     }
-    if (data.splat_disallowed_quirks.includes(quirk.name)) { // DARKPACK EDIT CHANGE - SPLATS
+    if (data.splat_disallowed_quirks.includes(quirk.name)) {
+      // DARKPACK EDIT CHANGE - SPLATS
       return 'This quirk is incompatible with your selected splats.'; // DARKPACK EDIT CHANGE - SPLATS
     }
-    if (data.discipline_disallowed_quirks.includes(quirk.name)) { // DARKPACK EDIT CHANGE - MERITS_FLAWS
+    if (data.discipline_disallowed_quirks.includes(quirk.name)) {
+      // DARKPACK EDIT CHANGE - MERITS_FLAWS
       return 'This quirk requires (or forbids) a discipline you have.'; // DARKPACK EDIT CHANGE - MERITS_FLAWS
     }
     return;
   }
 
   // DARKPACK EDIT ADD START - MERITS_FLAWS
-    function getReasonToNotDisplay(quirkName: string) {
+  function getReasonToNotDisplay(quirkName: string) {
     const quirk = quirkInfo[quirkName];
 
-    if (data.clan_disallowed_quirks.includes(quirk.name)) {
-      return false
+    if (data.subsplat_disallowed_quirks.includes(quirk.name)) {
+      return false;
     }
     if (data.splat_disallowed_quirks.includes(quirk.name)) {
-      return false
+      return false;
     }
     if (data.discipline_disallowed_quirks.includes(quirk.name)) {
-      return false
+      return false;
     }
     return;
   }
@@ -513,16 +515,16 @@ function QuirkPage() {
       <Stack.Item basis="50%">
         <Stack vertical fill align="center">
           <Stack.Item>
-            {(
+            {
               // DARKPACK EDIT CHANGE START - (Removed pointsEnabled ? checks)
               <Box fontSize="1.3em">Freebie Points</Box> // DARKPACK EDIT CHANGE - (Changed 'Quirk Balance' to 'Freebie Points')
-            )}
+            }
           </Stack.Item>
           <Stack.Item>
-            {(
+            {
               <StatDisplay>{balance}</StatDisplay>
               // DARKPACK EDIT CHANGE END
-            )}
+            }
           </Stack.Item>
           <Stack.Item>
             <Box as="b" fontSize="1.6em">
@@ -541,7 +543,9 @@ function QuirkPage() {
 
                 withQuirkDebounce(() => {
                   setSelectedQuirks(
-                    selectedQuirks.filter((otherQuirk) => quirkName !== otherQuirk),
+                    selectedQuirks.filter(
+                      (otherQuirk) => quirkName !== otherQuirk,
+                    ),
                   );
 
                   act('remove_quirk', { quirk: quirk.name });

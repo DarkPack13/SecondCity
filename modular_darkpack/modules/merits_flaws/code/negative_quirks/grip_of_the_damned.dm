@@ -6,5 +6,4 @@
 	icon = FA_ICON_DRUMSTICK_BITE
 	value = -4
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_GIOVANNI)
 	mob_trait = TRAIT_PAINFUL_VAMPIRE_KISS

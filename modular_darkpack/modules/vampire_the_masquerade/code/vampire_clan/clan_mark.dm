@@ -12,8 +12,7 @@
 
 /proc/beast_mark_names_by_clan()
 	var/alist/marklist = alist()
-	for(var/clan_type in GLOB.vampire_clans)
-		var/datum/subsplat/vampire_clan/clan = GLOB.vampire_clans[clan_type]
+	for(var/datum/subsplat/vampire_clan/clan as anything in get_vampire_clans())
 		if(!clan.clan_marks)
 			continue
 		var/list/new_list = list()

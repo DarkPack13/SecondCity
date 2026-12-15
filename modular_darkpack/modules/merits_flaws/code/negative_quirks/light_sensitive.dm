@@ -6,7 +6,6 @@
 	value = -1 // A lot less awful than in the ttrpg
 	mob_trait = TRAIT_LIGHT_WEAKNESS
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_SETITE, VAMPIRE_CLAN_WARRIOR_SETITE, VAMPIRE_CLAN_TLACIQUE)
 
 /*You are even more sensitive to sunlight than other
 vampires are. Sunlight causes double normal damage,

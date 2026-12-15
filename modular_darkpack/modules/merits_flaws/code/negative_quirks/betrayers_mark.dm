@@ -11,6 +11,6 @@
 	lose_text = span_notice("The 'T' on your forehead appears to fade... oh no... NOT AGAIN!!!") // look up what happened to the antitribu tremeres in 1998
 	icon = FA_ICON_T
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_TREMERE)
+	allowed_subsplats = list(VAMPIRE_CLAN_TREMERE)
 	failure_message = "The 'T' on your forehead appears to fade... oh no... NOT AGAIN!!!"
 

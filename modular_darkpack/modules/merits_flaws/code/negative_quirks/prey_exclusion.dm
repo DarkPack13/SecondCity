@@ -18,7 +18,7 @@ GLOBAL_LIST_INIT(prey_exclusion_choice, list(
 	gain_text = span_notice("You feel very picky about what type of person you feed from.")
 	lose_text = span_notice("You don't care about who you feed from anymore.")
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_VENTRUE)
+	forbidden_subsplats = list(VAMPIRE_CLAN_VENTRUE)
 	icon = FA_ICON_FACE_FROWN
 	failure_message = "You don't care about who you feed from anymore."
 	/// which type of prey the user selected

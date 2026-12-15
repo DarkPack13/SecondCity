@@ -10,7 +10,9 @@
 		/datum/discipline/dominate,
 		/datum/discipline/necromancy
 	)
-	subsplat_traits = list(TRAIT_ORGANOVORE)
+	subsplat_quirks = list(
+		/datum/quirk/darkpack/organovore
+	)
 	male_clothes = /obj/item/clothing/under/vampire/emo
 	female_clothes = /obj/item/clothing/under/vampire/emo
 	whitelisted = FALSE

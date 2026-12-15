@@ -1,6 +1,5 @@
 /datum/subsplat/werewolf/tribe/garou
 	abstract_type = /datum/subsplat/werewolf/tribe/garou
-	fera_restriction = SPLAT_GAROU
 
 // V20s "Wendigos"
 /datum/subsplat/werewolf/tribe/garou/galestalkers

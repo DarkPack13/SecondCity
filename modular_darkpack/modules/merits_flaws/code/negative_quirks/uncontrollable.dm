@@ -10,4 +10,4 @@
 	mob_trait = TRAIT_UNCONTROLLABLE
 	icon = FA_ICON_HEART_CRACK
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_BRUJAH)
+	allowed_subsplats = list(VAMPIRE_CLAN_BRUJAH)

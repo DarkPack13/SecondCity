@@ -12,7 +12,7 @@
 	failure_message = span_notice("The light in your eyes fades.")
 	mob_trait = TRAIT_GLOWING_EYES
 	allowed_splats = list(SPLAT_KINDRED)
-	excluded_clans = list(VAMPIRE_CLAN_KIASYD)// They already have masq violating eyes!
+	forbidden_subsplats = list(VAMPIRE_CLAN_KIASYD)// They already have masq violating eyes!
 	/// Determines whether eyes glow outright or reflect light in the dark.
 	var/is_reflective = FALSE
 

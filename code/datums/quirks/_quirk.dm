@@ -208,10 +208,10 @@
 
 // DARKPACK EDIT ADD START - SPLATS
 /// If a quirk is able to be selected for the mob's splat
-/datum/quirk/proc/is_splat_appropriate(datum/splat/mob_splat)
+/datum/quirk/proc/is_splat_appropriate(mob_splat)
 	if(!ispath(mob_splat))
 		return TRUE
-	if(mob_trait in GLOB.splat_prototypes[mob_splat].splat_traits)
+	if(mob_trait in get_splat_prototype(mob_splat).splat_traits)
 		return FALSE
 	return TRUE
 // DARKPACK EDIT ADD END

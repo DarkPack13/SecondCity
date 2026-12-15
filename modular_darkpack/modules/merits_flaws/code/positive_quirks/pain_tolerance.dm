@@ -10,7 +10,7 @@
 	lose_text = span_notice("You feel like your tolerance for pain is back to average")
 	icon = FA_ICON_SKULL
 	allowed_splats = list(SPLAT_KINDRED, SPLAT_GHOUL)
-	included_clans = list(VAMPIRE_CLAN_TZIMISCE)
+	allowed_subsplats = list(VAMPIRE_CLAN_TZIMISCE)
 	failure_message = "You feel like your tolerance for pain is back to average"
 
 /datum/quirk/darkpack/pain_tolerance/add(client/client_source)
@@ -29,4 +29,4 @@
 			protect you from pain."}
 	value = 4
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_MALKAVIAN)
+	allowed_subsplats = list(VAMPIRE_CLAN_MALKAVIAN)

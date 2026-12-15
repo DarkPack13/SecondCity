@@ -14,10 +14,9 @@
 	gain_text = span_notice("The Curse of Lamia leaves your body allowing you to feed normally, but your skin pales and becomes more corpselike.")
 	lose_text = span_notice("Somehow the Giovanni's Curse of Lamia returns, and your bite becomes far more painful. At least now your skin is more flush with life.")
 	allowed_splats = list(SPLAT_KINDRED)
-	included_clans = list(VAMPIRE_CLAN_GIOVANNI)
+	allowed_subsplats = list(VAMPIRE_CLAN_GIOVANNI)
 	icon = FA_ICON_SKULL_CROSSBONES
 	failure_message = "Somehow the Giovanni's Curse of Lamia returns, and your bite becomes far more painful. At least now your skin is more flush with life."
-
 
 /datum/quirk/darkpack/giovanni_sanguine_incongruity/add(client/client_source)
 	var/mob/living/carbon/human/human_holder = astype(quirk_holder)
@@ -25,12 +24,13 @@
 		return
 
 	var/datum/splat/vampire/kindred/kindred = get_kindred_splat(human_holder)
-	if(kindred)
-		if(istype(kindred.clan, /datum/subsplat/vampire_clan/giovanni))
-			REMOVE_TRAIT(human_holder, TRAIT_PAINFUL_VAMPIRE_KISS, SUBSPLAT_TRAIT)
+	if(!istype(kindred?.clan, /datum/subsplat/vampire_clan/giovanni))
+		return
 
-			if(human_holder.chronological_age >= 300)
-				human_holder.rot_body(2)
-			else
-				human_holder.rot_body(1)
+	human_holder.remove_quirk(/datum/quirk/darkpack/grip_of_the_damned)
+
+	if(human_holder.chronological_age >= 300)
+		human_holder.rot_body(2)
+	else
+		human_holder.rot_body(1)
 

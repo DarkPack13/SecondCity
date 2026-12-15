@@ -35,6 +35,8 @@
 	var/splat_biotypes
 	/// Base type of the powers that this splat has
 	var/power_type
+	/// Base types of subsplats members of this splat can have
+	var/list/subsplat_slots
 
 	/// If examining the pulled tooth of the splat can gain some indication of what it is.
 	var/tooth_fingerprint = FALSE
@@ -49,5 +51,7 @@
 	var/list/datum/action/powers
 	/// Which power is currently selected by keybinds
 	var/datum/action/selected_power
+	/// Associated list of subsplat typepaths to subsplats held by this splat. A person should NEVER have a subsplat held by more than one splat.
+	var/alist/subsplats
 	/// Mob this splat belongs to
 	var/mob/living/carbon/human/owner

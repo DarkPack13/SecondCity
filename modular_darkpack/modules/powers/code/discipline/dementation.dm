@@ -697,7 +697,7 @@ Methuselah.”
 								message = "[target]'s soul is ignited with the flames of ambition!"
 
 					if (OPTION_BREED)
-						switch (get_fera_breed_form(target).name)
+						switch (target.get_our_breed_form().name)
 							if (BREED_CORVID)
 								message = "The heart of this corvid is one born of nature's world — an outsider to the realm of man."
 							if (BREED_LUPUS)

@@ -97,14 +97,14 @@
 			continue
 		var/list/forbidden_splats_test
 		var/list/allowed_splats_test
-		var/list/excluded_clans_test
-		var/list/included_clans_test
+		var/list/forbidden_subsplats_test
+		var/list/allowed_subsplats_test
 		if(ispath(quirk_type, /datum/quirk/darkpack))
 			var/datum/quirk/darkpack/darkpack_quirk = quirk_type
 			forbidden_splats_test = darkpack_quirk.forbidden_splats
 			allowed_splats_test = darkpack_quirk.allowed_splats
-			excluded_clans_test = darkpack_quirk.excluded_clans
-			included_clans_test = darkpack_quirk.included_clans
+			forbidden_subsplats_test = darkpack_quirk.forbidden_subsplats
+			allowed_subsplats_test = darkpack_quirk.allowed_subsplats
 		// DARKPACK EDIT ADD END
 		var/mob/dead/new_player/abstract_player = allocate(/mob/dead/new_player)
 		var/datum/client_interface/roundstart_mock_client = new()
@@ -132,7 +132,7 @@
 				new_character.clear_splats()
 
 		// if all are null, then its an allowed quirk for all, failure if cannot add
-		if(!forbidden_splats_test && !allowed_splats_test && !excluded_clans_test && !included_clans_test)
+		if(!forbidden_splats_test && !allowed_splats_test && !forbidden_subsplats_test && !allowed_subsplats_test)
 			if (!new_character.add_quirk(quirk_type, roundstart_mock_client))
 				TEST_FAIL("Failed to initialize quirk [quirk_type] on a roundstart character!")
 		// DARKPACK EDIT ADD END - MERITS_FLAWS
@@ -161,7 +161,7 @@
 				latejoin_character.clear_splats()
 
 		// if all are null, then its an allowed quirk for all, failure if cannot add
-		if(!forbidden_splats_test && !allowed_splats_test && !excluded_clans_test && !included_clans_test)
+		if(!forbidden_splats_test && !allowed_splats_test && !forbidden_subsplats_test && !allowed_subsplats_test)
 			if (!latejoin_character.add_quirk(quirk_type, latejoin_mock_client))
 				TEST_FAIL("Failed to initialize quirk [quirk_type] on a latejoin character!")
 		// DARKPACK EDIT ADD END - MERITS_FLAWS
