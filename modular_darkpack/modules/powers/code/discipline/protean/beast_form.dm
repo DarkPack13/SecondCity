@@ -112,9 +112,11 @@
 		radius = 38,
 		tooltips = TRUE,
 	)
-	if(!picked_color || QDELETED(src) || QDELETED(owner) || !can_cast_spell(feedback = FALSE))
+	if(QDELETED(src) || QDELETED(owner) || !can_cast_spell(feedback = FALSE))
 		shapeshift_type = null
 		return . | SPELL_CANCEL_CAST
+	if(!picked_color)
+		return .
 
 	chosen_icon_state = colors[picked_color]
 
