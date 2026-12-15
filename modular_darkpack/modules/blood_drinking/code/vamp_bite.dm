@@ -83,7 +83,6 @@
 
 			// Dulled Bite flaw, defanged kindred.
 			if(HAS_TRAIT(src, TRAIT_DULLFANGS))
-				var/has_open_wound = FALSE
 				if(ishuman(bit_living))
 					var/mob/living/carbon/human/bit_human = bit_living
 					for(var/datum/wound/possible_open_wound as anything in bit_human.all_wounds)
