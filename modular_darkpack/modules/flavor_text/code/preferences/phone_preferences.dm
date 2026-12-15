@@ -11,9 +11,9 @@
 
 /datum/preference/text/phone_contact_name
 	category = PREFERENCE_CATEGORY_NON_CONTEXTUAL // Character Lore page
-	savefile_identifier = PREFERENCE_CHARACTER // per character, not per account
-	savefile_key = "phone_contact_name" // TSX will not find this if the name doesn't match so changing it will cause everything from before to be lost. Do not change this lightly!
-	maximum_value_length = MAX_NAME_LEN // Contact ID can be no longer than character names (42 char)
+	savefile_identifier = PREFERENCE_CHARACTER
+	savefile_key = "phone_contact_name"
+	maximum_value_length = MAX_NAME_LEN
 
 // Follow same validation rules as character names to avoid badness
 
