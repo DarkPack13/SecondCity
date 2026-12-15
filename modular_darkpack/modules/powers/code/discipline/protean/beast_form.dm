@@ -205,3 +205,6 @@
 
 /mob/living/basic/gangrel/best/hostile
 	faction = list(FACTION_HOSTILE)
+
+#undef PROTEAN_FIGHT_FORM_STATBLOCK
+#undef PROTEAN_FLIGHT_FORM_STATBLOCK
