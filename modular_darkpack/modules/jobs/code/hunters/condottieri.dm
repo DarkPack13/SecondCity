@@ -18,14 +18,6 @@
 	)
 
 	tgui_icon = FA_ICON_CROSS
-
-	known_contacts = list(
-		JOB_ABBE,
-		JOB_INQUISITOR,
-		JOB_NOVICE,
-		JOB_CONDOTTIERI
-	)
-
 	allowed_splats = list(SPLAT_NONE)
 
 /datum/outfit/job/vampire/condottieri
@@ -41,7 +33,7 @@
 	glasses = /obj/item/clothing/glasses/vampire/sun
 	r_pocket = /obj/item/vamp/keys/hunter
 	l_pocket = /obj/item/smartphone/condottieri
-	backpack_contents = list(/obj/item/vampire_stake=1,  /obj/item/intel_report=1, /obj/item/card/credit=1, /obj/item/vampirebook/bible=1)
+	backpack_contents = list(/obj/item/vampire_stake=1,  /obj/item/intel_report=1, /obj/item/card/credit = 1, /obj/item/vampirebook/bible=1)
 
 /datum/outfit/job/vampire/condottieri/pre_equip(mob/living/carbon/human/H)
 	. = ..()

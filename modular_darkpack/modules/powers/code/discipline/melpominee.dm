@@ -364,7 +364,10 @@
 			cumulative_our_power[listener] = null
 			cumulative_list[listener] = null
 
-	if(do_after(owner, 1 TURNS, timed_action_flags = IGNORE_HELD_ITEM | IGNORE_INCAPACITATED | IGNORE_SLOWDOWNS) && channeling && length(listener_list))
+	if(do_after(owner, 1 TURNS, timed_action_flags = IGNORE_HELD_ITEM | IGNORE_INCAPACITATED | IGNORE_SLOWDOWNS, interaction_key = disc_interaction_key) \
+		&& channeling \
+		&& length(listener_list) \
+	)
 		run_effect(target)
 	else
 		deactivate(target, TRUE)
