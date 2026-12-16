@@ -122,7 +122,12 @@ GLOBAL_LIST_INIT(skin_tones, sort_list(list(
 	"mixed3",
 	"mixed4",
 	"african1",
-	"african2"
+	"african2",
+	)))
+
+GLOBAL_LIST_INIT(kindred_skin_tones, sort_list(list(
+	"ashen",
+	"ashen2",
 	)))
 
 GLOBAL_LIST_INIT(skin_tone_names, list(
@@ -142,6 +147,8 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 	"mixed2" = "Walnut",
 	"mixed3" = "Coffee",
 	"mixed4" = "Macadamia",
+	"ashen" = "Ashen (Kindred-only)",
+	"ashen2" = "Ashed (Kindred-only)",
 ))
 
 /proc/age2agedescription(age)
