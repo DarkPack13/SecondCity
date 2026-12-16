@@ -4,6 +4,7 @@
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	relevant_inherent_trait = TRAIT_USES_SKINTONES
 
+//DARKPACK EDIT - Skin tones
 /datum/preference/choiced/skin_tone/init_possible_values()
 	return GLOB.skin_tones + GLOB.kindred_skin_tones
 
@@ -18,6 +19,7 @@
 	if(ispath(splat_pref, /datum/splat/vampire/kindred))
 		return .
 	return !(value in GLOB.kindred_skin_tones)
+//DARKPACK EDIT End
 
 /datum/preference/choiced/skin_tone/compile_constant_data()
 	var/list/data = ..()
@@ -39,7 +41,9 @@
 	return data
 
 /datum/preference/choiced/skin_tone/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
+	//DARKPACK EDIT - Skin tones
 	var/splat_pref = preferences.read_preference(/datum/preference/choiced/splats)
 	if(!ispath(splat_pref, /datum/splat/vampire/kindred) && (value in GLOB.kindred_skin_tones))
 		preferences.write_preference(src, create_default_value())
+	//DARKPACK EDIT End
 	target.skin_tone = value
