@@ -41,9 +41,9 @@
 	return data
 
 /datum/preference/choiced/skin_tone/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
-	//DARKPACK EDIT - Skin tones
+	// DARKPACK EDIT ADD START - (Skin tones)
 	var/splat_pref = preferences.read_preference(/datum/preference/choiced/splats)
 	if(!ispath(splat_pref, /datum/splat/vampire/kindred) && (value in GLOB.kindred_skin_tones))
 		preferences.write_preference(src, create_default_value())
-	//DARKPACK EDIT End
+	// DARKPACK EDIT ADD END
 	target.skin_tone = value
