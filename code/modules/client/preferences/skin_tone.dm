@@ -4,7 +4,7 @@
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	relevant_inherent_trait = TRAIT_USES_SKINTONES
 
-//DARKPACK EDIT - Skin tones
+// DARKPACK EDIT CHANGE START - (Skin tones)
 /datum/preference/choiced/skin_tone/init_possible_values()
 	return GLOB.skin_tones + GLOB.kindred_skin_tones
 
@@ -19,7 +19,7 @@
 	if(ispath(splat_pref, /datum/splat/vampire/kindred))
 		return .
 	return !(value in GLOB.kindred_skin_tones)
-//DARKPACK EDIT End
+// DARKPACK EDIT CHANGE END
 
 /datum/preference/choiced/skin_tone/compile_constant_data()
 	var/list/data = ..()
