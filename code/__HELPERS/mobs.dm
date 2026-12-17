@@ -125,12 +125,12 @@ GLOBAL_LIST_INIT(skin_tones, sort_list(list(
 	"african2"
 	)))
 
-//DARKPACK EDIT - Skin tones
+// DARKPACK EDIT ADD START - (Skin tones)
 GLOBAL_LIST_INIT(kindred_skin_tones, sort_list(list(
 	"ashen",
 	"ashen2",
 	)))
-//DARKPACK EDIT End
+//DARKPACK EDIT ADD END
 
 GLOBAL_LIST_INIT(skin_tone_names, list(
 	"african1" = "Medium brown",
