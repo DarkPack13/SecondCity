@@ -20,6 +20,7 @@
 /// This list will just be full of typepaths that we expect.
 /// More detailed information about each item (mainly, how much of each should exist) is set on a per item basis
 /datum/unit_test/maptest_required_map_items/proc/setup_expected_types()
+	// DARKPACK EDIT ADD START
 	expected_types += /turf/closed/indestructible/the_matrix // ATLEAST one.
 	expected_types += /obj/effect/landmark/latejoin_masquerade
 	expected_types += /obj/item/blood_hunt
@@ -33,6 +34,7 @@
 			continue
 		expected_types += retail_type
 	expected_types += /obj/machinery/computer/cargo/express
+	/// DARKPACK EDIT ADD END
 	/* // DARKPACK EDIT REMOVAL START
 	expected_types += subtypesof(/obj/item/stamp/head)
 	expected_types += subtypesof(/obj/machinery/modular_computer/preset/cargochat)
