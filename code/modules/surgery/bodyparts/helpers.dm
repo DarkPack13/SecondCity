@@ -348,9 +348,9 @@
 			. = "#ffc905"
 		if("green")
 			. = "#a8e61d"
-		//DARKPACK EDIT - Skin tones
+		// DARKPACK EDIT ADD START - (Skin tones)
 		if("ashen")
 			. = "#9aa0b8"
 		if("ashen2")
 			. = "#5e6272"
-		//DARKPACK EDIT End
+		// DARKPACK EDIT ADD END
