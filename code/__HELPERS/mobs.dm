@@ -149,10 +149,10 @@ GLOBAL_LIST_INIT(skin_tone_names, list(
 	"mixed2" = "Walnut",
 	"mixed3" = "Coffee",
 	"mixed4" = "Macadamia",
-	//DARKPACK EDIT - Skin tones
+	// DARKPACK EDIT ADD START - (Skin tones)
 	"ashen" = "Ashen (Kindred-only)",
 	"ashen2" = "Ashed (Kindred-only)",
-	//DARKPACK EDIT End
+	// DARKPACK EDIT ADD END
 ))
 
 /proc/age2agedescription(age)
