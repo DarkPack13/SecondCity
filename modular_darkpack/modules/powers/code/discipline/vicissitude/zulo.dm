@@ -28,7 +28,6 @@ GLOBAL_LIST_INIT(zulo_z_offset, list(
 	examine_limb_id = SPECIES_ZULO_FORM
 	inherent_biotypes = MOB_UNDEAD|MOB_HUMANOID
 	changesource_flags = MIRROR_BADMIN
-	species_type = SPECIES_TYPE_ZULO
 	inherent_traits = list(
 		TRAIT_ADVANCEDTOOLUSER,
 		TRAIT_VIRUSIMMUNE,

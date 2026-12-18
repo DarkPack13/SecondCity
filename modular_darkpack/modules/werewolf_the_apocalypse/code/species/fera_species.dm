@@ -223,7 +223,7 @@
 	shift_difficulty = 7
 	species_language_holder = /datum/language_holder/garou
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/glabro.dmi'
-	species_type = SPECIES_TYPE_WOLF
+	species_type = SPECIES_TYPE_WEREWOLF
 	veil_breaching_form = TRUE
 	bodypart_overrides = list(
 		BODY_ZONE_L_ARM = /obj/item/bodypart/arm/left,
@@ -322,7 +322,7 @@
 		TRAIT_HARDENED_SOLES,
 	)
 	veil_breaching_form = TRUE
-	species_type = SPECIES_TYPE_WOLF
+	species_type = SPECIES_TYPE_WEREWOLF
 
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera
@@ -363,7 +363,7 @@
 		TRAIT_SMALL_HANDS,
 		TRAIT_NO_CUFF,
 	)
-	species_type = SPECIES_TYPE_WOLF
+	species_type = SPECIES_TYPE_WEREWOLF
 
 	skinned_type = /obj/item/stack/sheet/animalhide/generic
 	mutantbrain = /obj/item/organ/brain/fera
