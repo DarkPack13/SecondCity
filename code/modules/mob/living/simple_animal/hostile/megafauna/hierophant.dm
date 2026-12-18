@@ -474,7 +474,7 @@ Difficulty: Hard
 	if(!blinking)
 		if(target && isliving(target))
 			var/mob/living/L = target
-			if(L.stat < HARD_CRIT)
+			if(L.stat < HARD_CRIT) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: if(L.stat != DEAD)
 				if(ranged_cooldown <= world.time)
 					calculate_rage()
 					update_cooldowns(list(COOLDOWN_UPDATE_SET_RANGED = max(0.5 SECONDS, ranged_cooldown_time - anger_modifier * 0.75)), ignore_staggered = TRUE)
@@ -483,10 +483,12 @@ Difficulty: Hard
 					burst_range = 3
 					INVOKE_ASYNC(src, PROC_REF(burst), get_turf(src), 0.25) //melee attacks on living mobs cause it to release a fast burst if on cooldown
 				OpenFire()
+				/*if(L.health <= L.dead_threshold && HAS_TRAIT(L, TRAIT_NODEATH)) //Nope, it still kills yall //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
+					devour(L)*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 			else
 				return ..()
 		else
-			return ..()
+			return ..() //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: devour(L)
 
 /mob/living/simple_animal/hostile/megafauna/hierophant/DestroySurroundings()
 	if(!blinking)
