@@ -136,7 +136,7 @@
 	if(!isliving(the_target))
 		return FALSE
 	var/mob/living/living_target = target
-	if(living_target.stat == HARD_CRIT)
+	if(living_target.stat >= HARD_CRIT)
 		return FALSE
 
 /mob/living/simple_animal/hostile/megafauna/ex_act(severity, target)
