@@ -6,6 +6,7 @@
 ●●● Dagon's Call: Stamina vs. target's Willpower
 ●●●● Baal's Caress: Passive
 ●●●●● Taste of Death: Stamina + Athletics (difficulty 6)"}
+	id = DISCIPLINE_QUIETUS
 	icon_state = "quietus"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/quietus
@@ -237,6 +238,9 @@
 
 /datum/discipline_power/quietus/baals_caress/can_activate(atom/target)
 	. = ..()
+	if (!.)
+		return .
+
 	if(!isitem(target))
 		to_chat(owner, span_warning("[src] can only be used on weapons!"))
 		return FALSE

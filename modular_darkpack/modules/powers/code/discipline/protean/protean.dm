@@ -6,6 +6,7 @@
 ●●● Earth Meld: Passive
 ●●●● Shape of the Beast: Passive
 ●●●●● Mist Form: Passive"}
+	id = DISCIPLINE_PROTEAN
 	icon_state = "protean"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/protean
@@ -78,10 +79,10 @@
 
 /datum/discipline_power/protean/feral_claws/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 1 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/protean/feral_claws/activate()
@@ -105,6 +106,7 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 
 	cancelable = TRUE
 	duration_length = 1 SCENES
@@ -149,6 +151,8 @@
 		owner.forceMove(get_turf(D))
 		D.remove_dirt_pile()
 
+#define DOAFTER_TRANSFORMATION_BEAST "protean_4"
+
 //SHAPE OF THE BEAST
 /datum/discipline_power/protean/shape_of_the_beast
 	name = "Shape of the Beast"
@@ -159,16 +163,17 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 	toggled = TRUE
 	cancelable = TRUE
 	duration_length = 0
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION_BEAST
 
 	ttrpg_sources = list(
 		//Costs 1BP in 3 Turns to transform, but can use extra BP to speed it up.
-		/datum/source_book/vtm20 = 200,
 		//^ Technically each BP is -1 turn, but it doesn't seem to translate well, so we're taking liberties here.
-		/datum/source_book/homebrew = WE_MADE_IT_UP,
+		/datum/source_book/vtm20 = 200,
 	)
 
 	grouped_powers = list(
@@ -180,15 +185,13 @@
 	var/skipped_over = FALSE
 	var/datum/action/cooldown/spell/shapeshift/gangrel/beast_form/gangy_form
 
-#define INTERACTION_KEY_PROTEAN_4 "protean_4"
-
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
 	//Spending a second bloodpoint to skip the do after, let's hardset so it cant be stacked by repeatedly cancelling.
-	if(LAZYACCESS(owner.do_afters, INTERACTION_KEY_PROTEAN_4))
+	if(LAZYACCESS(owner.do_afters, disc_interaction_key))
 		skipped_over = TRUE
 	//Otherwise, 3 TURN wait.
 	else if(!do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, \
-			extra_checks = CALLBACK(src, PROC_REF(still_transforming)), interaction_key = INTERACTION_KEY_PROTEAN_4))
+			extra_checks = CALLBACK(src, PROC_REF(still_transforming)), interaction_key = disc_interaction_key))
 		return FALSE
 
 	if(isnull(gangy_form))
@@ -214,13 +217,13 @@
 /datum/discipline_power/protean/shape_of_the_beast/deactivate()
 	UnregisterSignal(owner, COMSIG_LIVING_RETURNED_FROM_SHAPESHIFT)
 	gangy_form.Remove(owner)
-	. = ..()
 	QDEL_NULL(gangy_form)
+	. = ..()
 	owner.Stun(1 TURNS)
 	owner.do_jitter_animation(15)
 	skipped_over = FALSE
 
-#undef INTERACTION_KEY_PROTEAN_4
+#undef DOAFTER_TRANSFORMATION_BEAST
 
 //MIST FORM
 /datum/discipline_power/protean/mist_form
@@ -232,10 +235,12 @@
 	check_flags = DISC_CHECK_IMMOBILE | DISC_CHECK_CAPABLE
 
 	violates_masquerade = TRUE
+	deactivcation_violates_masquerade = TRUE
 
 	cancelable = TRUE
 	duration_length = 1 SCENES
 	cooldown_length = 1 TURNS
+	disc_interaction_key = DOAFTER_TRANSFORMATION
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
@@ -246,10 +251,10 @@
 
 /datum/discipline_power/protean/mist_form/pre_activation_checks(atom/target)
 	. = ..()
-	if(do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE))
+	if(do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, interaction_key = disc_interaction_key))
 		return TRUE
 	else
-		to_chat(owner, span_warning("You are rendered unable to transform!"))
+		to_chat(owner, span_warning("You are unable to transform!"))
 		return FALSE
 
 /datum/discipline_power/protean/mist_form/activate()
@@ -282,3 +287,11 @@
 	revert_on_death = TRUE
 	die_with_shapeshifted_form = FALSE
 	owner_has_control = FALSE
+
+// Prevent Gangrel from speaking while shapeshifted
+
+/datum/action/cooldown/spell/shapeshift/gangrel/do_shapeshift(mob/living/caster)
+	var/mob/living/new_shape = ..()
+	if(new_shape)
+		ADD_TRAIT(new_shape, TRAIT_MUTE, SHAPESHIFT_TRAIT)
+	return new_shape

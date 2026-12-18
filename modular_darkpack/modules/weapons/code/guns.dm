@@ -8,6 +8,7 @@
 	worn_icon = 'modular_darkpack/modules/weapons/icons/worn_guns.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/weapons/icons/weapons_onfloor.dmi')
 	recoil = 5
+	can_suppress = FALSE //This was inherited from /obj/item/gun/ballistic/automatic so you were able to suppress literally any darkpack gun which is bad
 
 	//Leave serial_type blank for no serial number/obliterated serial number.
 	serial_type = "SF"
@@ -35,7 +36,6 @@
 	righthand_file = 'modular_darkpack/modules/deprecated/icons/righthand.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/weapons/icons/weapons_onfloor.dmi')
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/rev44
-	initial_caliber = CALIBER_44MAG
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/revolver.ogg'
 	vary_fire_sound = FALSE
 	fire_sound_volume = 85
@@ -45,6 +45,11 @@
 	name = "magnum revolver"
 	desc = "Feelin' lucky, punk?"
 
+/obj/item/gun/ballistic/revolver/darkpack/magnum/Initialize(mapload)
+	if(prob(15))
+		brand = "herculean"
+	. = ..()
+
 /obj/item/gun/ballistic/revolver/darkpack/snub
 	name = "snub-nosed revolver"
 	desc = "a cheap Saturday night special revolver. Sometimes called a 'purse gun'. It takes 9mm rounds."
@@ -52,7 +57,6 @@
 	inhand_icon_state = "revolver_snub"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/rev9mm
 	w_class = WEIGHT_CLASS_SMALL
-	initial_caliber = CALIBER_9MM
 	fire_sound_volume = 65
 	projectile_damage_multiplier = 1.2 //21.6 damage, slightly higher than the m1911, just so it is possible to kill NPCs within 6 bullets
 	recoil = 2
@@ -63,6 +67,11 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c9mm
 	caliber = CALIBER_9MMPARA
 	max_ammo = 6
+
+/obj/item/gun/ballistic/revolver/darkpack/snub/Initialize(mapload)
+	if(prob(40))
+		brand = "herculean"
+	. = ..()
 
 //PISTOLS
 /obj/item/gun/ballistic/automatic/pistol/darkpack
@@ -137,6 +146,11 @@
 	fire_sound_volume = 100
 	serial_type = "CM"
 
+/obj/item/gun/ballistic/automatic/pistol/darkpack/m1911/Initialize(mapload)
+	if(prob(5))
+		brand = "herculean"
+	. = ..()
+
 /obj/item/ammo_box/magazine/glock9mm
 	name = "automatic pistol magazine (9mm)"
 	icon = 'modular_darkpack/modules/weapons/icons/ammo.dmi'
@@ -161,6 +175,11 @@
 	fire_sound = 'modular_darkpack/modules/weapons/sounds/glock.ogg'
 	fire_sound_volume = 100
 	serial_type = "GG"
+
+/obj/item/gun/ballistic/automatic/pistol/darkpack/glock19/Initialize(mapload)
+	if(prob(20))
+		brand = "herculean"
+	. = ..()
 
 /obj/item/ammo_box/magazine/glock45acp
 	name = "automatic pistol magazine (.45 ACP)"
