@@ -103,7 +103,7 @@ Difficulty: Hard
 		return
 
 	var/mob/living/living_target = target
-	if(istype(living_target) && living_target.stat == DEAD)
+	if(istype(living_target) && living_target.stat >= HARD_CRIT)
 		return
 
 	if(COOLDOWN_FINISHED(src, scream_cooldown))
