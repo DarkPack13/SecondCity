@@ -181,7 +181,7 @@ Difficulty: Hard
 		if(pools.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one))
 					return
 				else
 					bloodsmack(target_one_turf, !handedness)
@@ -191,7 +191,7 @@ Difficulty: Hard
 		if(poolstwo.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one))
 					return
 				else
 					bloodsmack(target_one_turf, handedness)
