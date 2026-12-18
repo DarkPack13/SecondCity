@@ -114,12 +114,7 @@
 /datum/st_stat/ability/academics
 	subcategory = "Knowledges"
 	name = "Academics"
-	description = "Affects your character's familiarity with academics and literature. Affects how many languages your character knows."
-
-/datum/st_stat/ability/academics/New()
-	. = ..()
-	if(CONFIG_GET(flag/punishing_zero_dots))
-		description += " At 0 points, your character will only know one language."
+	description = "Affects your character's familiarity with academics and literature. Affects how many languages your character knows. At 0 points, your character will only know one language."
 
 /datum/st_stat/ability/academics/update_mob(mob/living/our_mob, initial)
 	our_mob.remove_all_partial_languages(LANGUAGE_ACADEMICS)
@@ -214,6 +209,11 @@
 	subcategory = "Knowledges"
 	name = "Medicine"
 	description = "Affects your character's knowledge of anatomy, medicine, and emergency first aid protocols. Used in Vicissitude."
+
+/datum/st_stat/ability/medicine/New()
+	. = ..()
+	if(CONFIG_GET(flag/punishing_zero_dots))
+		description += " At 0 points, your character will not be able to use medical stacks."
 
 /datum/st_stat/ability/medicine/link_mob(mob/living/our_mob)
 	RegisterSignal(our_mob, COMSIG_LIVING_OPERATING_ON, PROC_REF(check_medicine_wound_tending))
