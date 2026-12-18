@@ -445,7 +445,11 @@ Difficulty: Hard
 	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(hierophant_burst), null, get_turf(src), 10)
 	set_stat(STABLE) // deathgasp won't run if dead, stupid
 	..()
-
+/* //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
+/mob/living/simple_animal/hostile/megafauna/hierophant/celebrate_kill(mob/living/L)
+	visible_message(span_hierophant_warning("\"[pick(kill_phrases)]\""))
+	visible_message(span_hierophant_warning("[src] absorbs [L]'s life force!"),span_userdanger("You absorb [L]'s life force, restoring your health!"))
+*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 /mob/living/simple_animal/hostile/megafauna/hierophant/CanAttack(atom/the_target)
 	. = ..()
 	if(istype(the_target, /mob/living/basic/mining/legion_brood)) //ignore temporary targets in favor of more permanent targets
