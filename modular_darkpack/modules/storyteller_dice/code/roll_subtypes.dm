@@ -188,7 +188,7 @@
 /datum/storyteller_roll/tracking_blood
 	bumper_text = "tracking blood"
 	spammy_roll = TRUE
-	difficulty = 6
+	difficulty = 7
 	roll_output_type = ROLL_FLAG_ROLLER
 	applicable_stats = list(STAT_ETIQUETTE, STAT_STEALTH)
 	reroll_cooldown = 3 SCENES
