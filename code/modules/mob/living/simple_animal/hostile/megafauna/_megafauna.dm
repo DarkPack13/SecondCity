@@ -167,7 +167,7 @@
 		return FALSE //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: TRUE
 	var/mob/living/living_target = the_target
 	if(living_target.stat >= HARD_CRIT) //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: return !living_target.has_status_effect(/datum/status_effect/gutted)
-		return FALSE
+		return FALSE //DARKPACK EDIT ADD - MEGAFAUNA CHANGES
 
 /mob/living/simple_animal/hostile/megafauna/ex_act(severity, target)
 	switch (severity)
