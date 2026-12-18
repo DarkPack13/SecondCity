@@ -171,7 +171,7 @@ Difficulty: Hard
 	if(targets.len)
 		target_two = pick_n_take(targets)
 		var/turf/target_two_turf = get_turf(target_two)
-		if(IS_UNCONSCIOUS_OR_CRIT(target_two)
+		if(IS_UNCONSCIOUS_OR_CRIT(target_two))
 			return
 		else
 			bloodsmack(target_two_turf, handedness)
