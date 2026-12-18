@@ -486,9 +486,9 @@ Difficulty: Hard
 				/*if(L.health <= L.dead_threshold && HAS_TRAIT(L, TRAIT_NODEATH)) //Nope, it still kills yall //DARKPACK EDIT REMOVAL START - MEGAFAUNA CHANGES
 					devour(L)*/ //DARKPACK EDIT REMOVAL END - MEGAFAUNA CHANGES
 			else
-				return ..()
+				return ..() //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: devour(L)
 		else
-			return ..() //DARKPACK EDIT CHANGE - MEGAFAUNA CHANGES - ORIGINAL: devour(L)
+			return ..()
 
 /mob/living/simple_animal/hostile/megafauna/hierophant/DestroySurroundings()
 	if(!blinking)
