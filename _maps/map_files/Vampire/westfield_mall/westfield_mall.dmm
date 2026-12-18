@@ -2286,11 +2286,11 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/sewer)
 "ahR" = (
-/mob/living/carbon/human/npc/police,
 /obj/structure/chair/office/darkpack/blue{
 	dir = 4
 	},
 /obj/effect/mapping_helpers/mob_buckler,
+/mob/living/carbon/human/npc/police_armory_guy,
 /turf/open/floor/city/plating,
 /area/vtm/interior/police)
 "ahS" = (
@@ -5750,6 +5750,9 @@
 /obj/machinery/recharger{
 	pixel_y = 16;
 	pixel_x = -6
+	},
+/obj/structure/retail/police_equipment{
+	dir = 8
 	},
 /turf/open/floor/city/plating,
 /area/vtm/interior/police)
@@ -9712,8 +9715,8 @@
 /turf/open/floor/city/factory,
 /area/vtm/westfield_mall/interior/theatre)
 "aGb" = (
-/mob/living/carbon/human/npc/shop,
 /obj/structure/chair/darkpack,
+/mob/living/carbon/human/npc/campingstore,
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior/supply)
 "aGc" = (
@@ -12361,6 +12364,7 @@
 /area/vtm/westfield_mall/interior)
 "aOQ" = (
 /obj/structure/table/wood,
+/obj/structure/retail/occult,
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior/chantry)
 "aOR" = (
@@ -15285,6 +15289,9 @@
 /area/vtm/interior/shop)
 "aYy" = (
 /obj/structure/table/countertop/bubway,
+/obj/structure/retail/music{
+	dir = 4
+	},
 /turf/open/floor/carpet/darkpack/greengold,
 /area/vtm/westfield_mall/interior/games_store)
 "aYz" = (
@@ -15957,6 +15964,10 @@
 /obj/effect/spawner/random/trash/mess,
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/westfield_mall/skatepark)
+"cdk" = (
+/obj/structure/fuelstation,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/shop)
 "cdr" = (
 /obj/effect/decal/cleanable/dirt,
 /mob/living/basic/pet/cat/darkpack{
@@ -16014,6 +16025,13 @@
 	},
 /turf/open/floor/plating/sidewalk/poor,
 /area/vtm/interior/sewer)
+"cGf" = (
+/obj/structure/table/countertop,
+/obj/structure/retail/camping{
+	dir = 1
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/westfield_mall/interior/supply)
 "cHl" = (
 /obj/item/kirbyplants/darkpack/random,
 /turf/open/floor/plating/sidewalk/poor,
@@ -16181,6 +16199,12 @@
 	},
 /turf/open/floor/iron/grimy,
 /area/vtm/westfield_mall/interior/art_store)
+"egn" = (
+/obj/structure/rack/tall/metal_shelf{
+	dir = 8
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "emu" = (
 /obj/machinery/light/directional/east,
 /turf/open/openspace,
@@ -16608,6 +16632,13 @@
 /obj/effect/landmark/start/darkpack/law_enforcement/sergeant,
 /turf/open/floor/carpet/darkpack/bluegold,
 /area/vtm/interior/police)
+"gQI" = (
+/obj/machinery/light/directional/south,
+/obj/structure/rack/wide/store_shelf{
+	dir = 8
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "gTj" = (
 /obj/effect/spawner/random/bureaucracy/pen{
 	pixel_x = 5
@@ -16764,6 +16795,12 @@
 	},
 /turf/open/floor/plating/roofwalk,
 /area/vtm/westfield_mall)
+"hQl" = (
+/mob/living/carbon/human/npc/shop{
+	dir = 8
+	},
+/turf/open/floor/carpet/darkpack/greengold,
+/area/vtm/westfield_mall/interior/games_store)
 "hRX" = (
 /obj/structure/noticeboard/directional/north,
 /obj/item/gun/ballistic/automatic/darkpack/ar15{
@@ -16823,6 +16860,12 @@
 /obj/structure/table/modern,
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
+"hYD" = (
+/obj/structure/rack/tall/metal_shelf{
+	dir = 4
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "iaz" = (
 /obj/structure/sign/painting{
 	pixel_y = 32;
@@ -17027,6 +17070,12 @@
 /obj/weapon_showcase,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/westfield_mall/interior)
+"jGI" = (
+/obj/structure/rack/wide/store_shelf{
+	dir = 8
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "jJP" = (
 /obj/structure/closet/crate/large{
 	pixel_x = 1;
@@ -17118,6 +17167,13 @@
 /obj/machinery/light/small/dim/directional/east,
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior)
+"kJd" = (
+/obj/structure/table/countertop/black,
+/obj/structure/retail/general{
+	dir = 1
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "kPZ" = (
 /obj/structure/table,
 /obj/effect/turf_decal/bordur{
@@ -17165,6 +17221,10 @@
 /obj/structure/coclock,
 /turf/open/floor/plating/concrete,
 /area/vtm/westfield_mall/interior/groundskeeper_garage)
+"lAT" = (
+/obj/lettermachine,
+/turf/open/floor/carpet/darkpack/old,
+/area/vtm/interior/shop)
 "lBO" = (
 /obj/machinery/photocopier/prebuilt,
 /turf/open/floor/iron/dark,
@@ -17890,6 +17950,12 @@
 	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/church)
+"rKA" = (
+/obj/structure/rack/wide/store_shelf{
+	dir = 4
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "rMN" = (
 /obj/effect/turf_decal/bordur{
 	dir = 9
@@ -17925,6 +17991,13 @@
 /obj/structure/closet/crate/bin,
 /turf/open/floor/city/toilet,
 /area/vtm/westfield_mall/interior/bathroom)
+"sjY" = (
+/obj/structure/table/countertop/bubway,
+/obj/structure/retail/costume_store{
+	dir = 4
+	},
+/turf/open/floor/carpet/darkpack/greengold,
+/area/vtm/westfield_mall/interior/games_store)
 "soC" = (
 /obj/structure/chair/plastic/darkpack{
 	dir = 1
@@ -18049,6 +18122,10 @@
 /obj/effect/decal/pallet,
 /turf/open/water/vamp_sewer/border,
 /area/vtm/interior/sewer)
+"tDC" = (
+/mob/living/carbon/human/npc/shop,
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "tFK" = (
 /obj/structure/chair/sofa/corp/left{
 	dir = 8
@@ -18612,6 +18689,13 @@
 	},
 /turf/open/floor/plating/rough,
 /area/vtm/westfield_mall/interior/anarch)
+"wYr" = (
+/obj/machinery/light/directional/south,
+/obj/structure/rack/wide/store_shelf{
+	dir = 4
+	},
+/turf/open/floor/city/plating_mono,
+/area/vtm/interior/shop)
 "wZb" = (
 /obj/structure/table/wood,
 /obj/effect/decal/pallet,
@@ -50829,7 +50913,7 @@ aFq
 aMK
 ars
 aGb
-aLO
+cGf
 ars
 ars
 axd
@@ -51884,8 +51968,8 @@ aQQ
 aQQ
 adg
 avF
-aLI
-aLI
+egn
+egn
 aLI
 avF
 adE
@@ -52036,8 +52120,8 @@ aQQ
 aQQ
 adg
 avF
-aLI
-aLI
+hYD
+hYD
 aLI
 adE
 aws
@@ -52190,8 +52274,8 @@ adg
 avF
 aLI
 aLI
-aLI
-adE
+tDC
+kJd
 aws
 aws
 aws
@@ -52349,9 +52433,9 @@ aws
 aws
 aws
 aws
-avi
-avi
-asp
+jGI
+jGI
+gQI
 auY
 ars
 ars
@@ -52501,9 +52585,9 @@ aws
 aws
 aws
 aws
-avi
-avi
-asp
+rKA
+rKA
+wYr
 auY
 auY
 auY
@@ -52957,9 +53041,9 @@ aws
 aws
 aws
 aws
-avi
-avi
-asp
+jGI
+jGI
+jGI
 avF
 akW
 aIy
@@ -53109,9 +53193,9 @@ aKA
 aws
 aws
 aws
-avi
-avi
-asp
+rKA
+rKA
+rKA
 avF
 aky
 aXr
@@ -61967,9 +62051,9 @@ ajG
 aIK
 aQm
 aYy
-aVu
+sjY
 aHD
-aYy
+aVu
 aiK
 ann
 ann
@@ -62118,7 +62202,7 @@ aIK
 aIK
 aIK
 kpP
-aOj
+hQl
 aOj
 aOj
 aSF
@@ -76862,7 +76946,7 @@ aAc
 aLx
 aLx
 aIt
-aax
+lAT
 aLx
 agD
 avW
@@ -77014,7 +77098,7 @@ aiS
 aLx
 aLx
 aQd
-aax
+cdk
 aLx
 aIv
 avW
