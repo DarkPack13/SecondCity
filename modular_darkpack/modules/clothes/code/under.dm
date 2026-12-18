@@ -223,7 +223,7 @@
 
 /obj/item/clothing/under/vampire/gothic
 	name = "gothic getup"
-	desc = "Torn jeans and a black sweatshirt. Goth. Apperently."
+	desc = "Torn jeans and a black sweatshirt. Goth. Apparently."
 	icon_state = "gothic"
 
 //PATRICK BATEMAN (High Society)
