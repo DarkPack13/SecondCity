@@ -63,7 +63,12 @@
 /datum/st_stat/ability/drive
 	subcategory = "Skills"
 	name = "Drive"
-	description = "Determines how well your character can drive. At 0 points, you won't be able to drive at all."
+	description = "Determines how well your character can drive."
+
+/datum/st_stat/ability/drive/New()
+	. = ..()
+	if(CONFIG_GET(flag/punishing_zero_dots))
+		description += " At 0 points, you won't be able to drive at all."
 
 /datum/st_stat/ability/etiquette
 	subcategory = "Skills"
@@ -78,7 +83,12 @@
 /datum/st_stat/ability/larceny
 	subcategory = "Skills"
 	name = "Larceny"
-	description = "Affects your character's ability to steal and lockpick. At 0 points, you won't be able to use lockpicks at all."
+	description = "Affects your character's ability to steal and lockpick."
+
+/datum/st_stat/ability/larceny/New()
+	. = ..()
+	if(CONFIG_GET(flag/punishing_zero_dots))
+		description += " At 0 points, you won't be able to use lockpicks at all."
 
 /datum/st_stat/ability/melee
 	subcategory = "Skills"
@@ -104,11 +114,16 @@
 /datum/st_stat/ability/academics
 	subcategory = "Knowledges"
 	name = "Academics"
-	description = "Affects your character's familiarity with academics and literature. Affects how many languages your character knows. At 0 points, your character will only know one language."
+	description = "Affects your character's familiarity with academics and literature. Affects how many languages your character knows."
+
+/datum/st_stat/ability/academics/New()
+	. = ..()
+	if(CONFIG_GET(flag/punishing_zero_dots))
+		description += " At 0 points, your character will only know one language."
 
 /datum/st_stat/ability/academics/update_mob(mob/living/our_mob, initial)
 	our_mob.remove_all_partial_languages(LANGUAGE_ACADEMICS)
-	
+
 	var/current_score = get_score()
 	// level 1 - english, spanish, french, german
 	if(current_score >= 1)
@@ -158,7 +173,7 @@
 		our_mob.grant_partial_language(/datum/language/scottish, 25, LANGUAGE_ACADEMICS)
 		our_mob.grant_partial_language(/datum/language/irish, 25, LANGUAGE_ACADEMICS)
 		our_mob.grant_partial_language(/datum/language/korean, 25, LANGUAGE_ACADEMICS)
-		
+
 /datum/st_stat/ability/academics/unlink_mob(mob/living/our_mob)
 	if(QDELING(our_mob))
 		return

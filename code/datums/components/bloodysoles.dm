@@ -227,6 +227,14 @@
 	if(!QDELETED(new_loc_prints)) // prints merged
 		add_blood_to_footprint(new_loc_prints, blood_used, FALSE, no_dna = TRUE)
 
+/datum/storyteller_roll/tracking_blood
+	bumper_text = "tracking blood"
+	spammy_roll = TRUE
+	difficulty = 6
+	roll_output_type = ROLL_FLAG_ROLLER
+	applicable_stats = list(STAT_ETIQUETTE, STAT_STEALTH)
+	reroll_cooldown = 3 SCENES
+
 /**
  * Called when the wielder steps in a pool of blood
  *
@@ -240,6 +248,13 @@
 
 	/// The character is agile enough to not mess their clothing and hands just from one blood splatter at floor
 	if(HAS_TRAIT(wielder, TRAIT_LIGHT_STEP))
+		return
+
+	var/static/datum/storyteller_roll/tracking_blood/roll_datum
+	if(isnull(roll_datum))
+		roll_datum = new()
+	var/roll_result = roll_datum.st_roll(wielder)
+	if(roll_result == ROLL_SUCCESS)
 		return
 
 	// Don't share from other feetprints, not super realistic but I think it ruins the effect a bit
