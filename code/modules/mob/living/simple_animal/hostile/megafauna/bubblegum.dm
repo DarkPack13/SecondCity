@@ -171,8 +171,8 @@ Difficulty: Hard
 	if(targets.len)
 		target_two = pick_n_take(targets)
 		var/turf/target_two_turf = get_turf(target_two)
-		if(IS_UNCONSCIOUS_OR_CRIT(target_two) || prob(10))
-			bloodgrab(target_two_turf, handedness)
+		if(IS_UNCONSCIOUS_OR_CRIT(target_two)
+			return
 		else
 			bloodsmack(target_two_turf, handedness)
 
@@ -181,8 +181,8 @@ Difficulty: Hard
 		if(pools.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
-					bloodgrab(target_one_turf, !handedness)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one)
+					return
 				else
 					bloodsmack(target_one_turf, !handedness)
 
@@ -191,8 +191,8 @@ Difficulty: Hard
 		if(poolstwo.len)
 			target_one_turf = get_turf(target_one)
 			if(target_one_turf)
-				if(IS_UNCONSCIOUS_OR_CRIT(target_one) || prob(10))
-					bloodgrab(target_one_turf, handedness)
+				if(IS_UNCONSCIOUS_OR_CRIT(target_one)
+					return
 				else
 					bloodsmack(target_one_turf, handedness)
 
@@ -209,31 +209,6 @@ Difficulty: Hard
 			var/limb_to_hit = L.get_bodypart(L.get_random_valid_zone(even_weights = TRUE))
 			L.apply_damage(10, BRUTE, limb_to_hit, L.run_armor_check(limb_to_hit, MELEE, null, null, armour_penetration), wound_bonus = CANT_WOUND)
 	SLEEP_CHECK_DEATH(3, src)
-
-/mob/living/simple_animal/hostile/megafauna/bubblegum/proc/bloodgrab(turf/T, handedness)
-	if(handedness)
-		new /obj/effect/temp_visual/bubblegum_hands/rightpaw(T)
-		new /obj/effect/temp_visual/bubblegum_hands/rightthumb(T)
-	else
-		new /obj/effect/temp_visual/bubblegum_hands/leftpaw(T)
-		new /obj/effect/temp_visual/bubblegum_hands/leftthumb(T)
-	SLEEP_CHECK_DEATH(6, src)
-	for(var/mob/living/L in T)
-		if(!faction_check_atom(L))
-			if(IS_UNCONSCIOUS_OR_CRIT(L))
-				to_chat(L, span_userdanger("[src] drags you through the blood!"))
-				playsound(T, 'sound/effects/magic/enter_blood.ogg', 100, TRUE, -1)
-				var/turf/targetturf = get_step(src, dir)
-				L.forceMove(targetturf)
-				playsound(targetturf, 'sound/effects/magic/exit_blood.ogg', 100, TRUE, -1)
-				addtimer(CALLBACK(src, PROC_REF(devour), L), 0.2 SECONDS)
-	SLEEP_CHECK_DEATH(1, src)
-
-/mob/living/simple_animal/hostile/megafauna/bubblegum/devour(mob/living/yummy_food)
-	. = ..()
-	if(. == TRUE) // a corpse was devoured
-		// bubblegum bubblegum in a dish, how many corpses do you wish?
-		new /obj/item/food/bubblegum/bubblegum(loc)
 
 /mob/living/simple_animal/hostile/megafauna/bubblegum/proc/be_aggressive()
 	if(BUBBLEGUM_IS_ENRAGED)
