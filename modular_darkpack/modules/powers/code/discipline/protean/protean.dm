@@ -169,6 +169,7 @@
 	duration_length = 0
 	cooldown_length = 1 TURNS
 	disc_interaction_key = DOAFTER_TRANSFORMATION_BEAST
+	allow_skipping = TRUE
 
 	ttrpg_sources = list(
 		//Costs 1BP in 3 Turns to transform, but can use extra BP to speed it up.
@@ -178,7 +179,7 @@
 
 	grouped_powers = list(
 		/datum/discipline_power/protean/earth_meld,
-		/datum/discipline_power/protean/mist_form
+		/datum/discipline_power/protean/mist_form,
 	)
 
 	///Boolean on whether we've skipped over our do after, using another BP.
@@ -188,6 +189,7 @@
 /datum/discipline_power/protean/shape_of_the_beast/pre_activation_checks(atom/target)
 	//Spending a second bloodpoint to skip the do after, let's hardset so it cant be stacked by repeatedly cancelling.
 	if(LAZYACCESS(owner.do_afters, disc_interaction_key))
+		owner.adjust_blood_pool(-1)
 		skipped_over = TRUE
 	//Otherwise, 3 TURN wait.
 	else if(!do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, \
