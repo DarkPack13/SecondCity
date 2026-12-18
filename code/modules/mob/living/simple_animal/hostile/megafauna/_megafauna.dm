@@ -135,7 +135,7 @@
 		return FALSE
 	if(!isliving(the_target))
 		return FALSE
-	var/mob/living/living_target = target
+	var/mob/living/living_target = the_target
 	if(living_target.stat >= HARD_CRIT)
 		return FALSE
 
