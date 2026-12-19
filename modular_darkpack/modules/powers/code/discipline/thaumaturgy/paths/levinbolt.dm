@@ -1,6 +1,7 @@
 /datum/discipline/path/levinbolt
 	name = "Path of the Levinbolt"
 	desc = "A rudimentary path of Thaumaturgy that allows the manipulation of lightning. Violates Masquerade."
+	id = PATH_LEVINBOLT
 	icon_state = "levinbolt"
 	power_type = /datum/discipline_power/thaumaturgy/path/levinbolt
 
@@ -295,7 +296,7 @@
 	electric_halo = electric_halo || mutable_appearance('icons/effects/effects.dmi', "electricity", EFFECTS_LAYER)
 	owner.add_overlay(electric_halo)
 
-	if(do_after(owner, 3 SECONDS, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM)))
+	if(do_after(owner, 1 FAST_TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 		if(get_dist(owner, target) <= range)
 			execute_zeus_fury(target)
 		else

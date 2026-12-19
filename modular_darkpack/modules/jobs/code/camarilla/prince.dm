@@ -27,22 +27,6 @@
 	allowed_splats = list(SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_TREMERE, VAMPIRE_CLAN_VENTRUE, VAMPIRE_CLAN_NOSFERATU, VAMPIRE_CLAN_TOREADOR, VAMPIRE_CLAN_MALKAVIAN, VAMPIRE_CLAN_DOMINATE_MALKAVIAN, VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_BANU_HAQIM, VAMPIRE_CLAN_BANU_HAQIM_VIZIER)
 
-	known_contacts = list(
-		JOB_SHERIFF,
-		JOB_SENESCHAL,
-		JOB_HARPY,
-		JOB_DEALER,
-		JOB_CHANTRY_REGENT,
-		JOB_PRIMOGEN_BANU_HAQIM,
-		JOB_PRIMOGEN_TOREADOR,
-		JOB_PRIMOGEN_LASOMBRA,
-		JOB_PRIMOGEN_MALKAVIAN,
-		JOB_PRIMOGEN_VENTRUE,
-		JOB_PRIMOGEN_NOSFERATU,
-		JOB_BARON,
-		JOB_VOIVODE
-	)
-
 /datum/job/vampire/prince/get_captaincy_announcement(mob/living/captain)
 	return "Prince [captain.real_name] is in the city!"
 
@@ -59,4 +43,4 @@
 	shoes = /obj/item/clothing/shoes/vampire
 	l_pocket = /obj/item/smartphone/prince
 	r_pocket = /obj/item/vamp/keys/prince
-	backpack_contents = list(/obj/item/gun/ballistic/automatic/pistol/darkpack/deagle=1, /obj/item/phone_book=1, /obj/item/masquerade_contract=1, /obj/item/card/credit/prince=1)
+	backpack_contents = list(/obj/item/gun/ballistic/automatic/pistol/darkpack/deagle=1, /obj/item/phone_book=1, /obj/item/masquerade_contract/prince=1, /obj/item/card/credit/prince=1)

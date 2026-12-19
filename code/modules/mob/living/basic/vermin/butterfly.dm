@@ -27,6 +27,7 @@
 
 	greyscale_config = /datum/greyscale_config/butterfly // DARKPACK EDIT ADD START - Icon Variety
 	ai_controller = /datum/ai_controller/basic_controller/butterfly
+	feral_whispers_difficulty = 8 // DARKPACK EDIT ADD - Animalism Rework
 
 /mob/living/basic/butterfly/Initialize(mapload)
 	. = ..()

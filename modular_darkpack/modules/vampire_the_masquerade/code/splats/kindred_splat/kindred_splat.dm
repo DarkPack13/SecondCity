@@ -143,13 +143,14 @@
 	. = ..()
 
 	if(COOLDOWN_FINISHED(src, frenzy_roll_cooldown) && COOLDOWN_FINISHED(src, frenzy_target_check_cooldown))
-		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(), owner)
+		var/list/seen = view(DEFAULT_SIGHT_DISTANCE, owner)
+		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(seen), owner)
 		if(nearby_fire)
 			owner.trigger_rotschreck(nearby_fire)
 			COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)
 
 		else if(HAS_TRAIT(owner, TRAIT_NEEDS_BLOOD))
-			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(), owner)
+			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(seen), owner)
 			if(nearby_blood)
 				owner.trigger_kindred_frenzy(nearby_blood, 4, 0, "The hunger")
 				COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)
@@ -229,15 +230,24 @@
 		return
 
 	kindred.can_be_embraced = FALSE
-	var/obj/item/organ/brain/brain = kindred.get_organ_slot(ORGAN_SLOT_BRAIN) //NO REVIVAL EVER
-	if(brain)
-		brain.organ_flags |= ORGAN_FAILING
 
 	/*
 	if(HAS_TRAIT(src, TRAIT_IN_FRENZY))
 		exit_frenzymod()
 	*/
 	SEND_SOUND(kindred, sound('modular_darkpack/modules/vampire_the_masquerade/sounds/final_death.ogg', volume = 50))
+
+	kindred.ghost()
+	var/mob/dead/observer/erebus_resident = kindred.mind.get_ghost()
+	erebus_resident.mind = null
+
+	ADD_TRAIT(kindred, TRAIT_DECOMPOSED, id)
+
+	for(var/obj/item/organ/raisin as anything in kindred.organs)
+		if(!raisin.decay_factor)
+			continue
+		raisin.damage = raisin.maxHealth
+		raisin.organ_flags |= ORGAN_FAILING
 
 	switch(kindred.chronological_age)
 		if(-INFINITY to 10) //normal corpse

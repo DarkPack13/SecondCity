@@ -4,7 +4,7 @@
 
 /datum/status_effect/frenzy	//Generic attack frenzy
 	id = "frenzy"
-	duration = STATUS_EFFECT_PERMANENT
+	duration = 1 SCENES
 	status_type = STATUS_EFFECT_REFRESH
 	alert_type = /atom/movable/screen/alert/status_effect/frenzy
 	var/datum/weakref/frenzy_target_ref
@@ -20,7 +20,9 @@
 	owner.add_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 	return TRUE
 
-/datum/status_effect/frenzy/on_creation(mob/living/new_owner, atom/frenzy_target)
+/datum/status_effect/frenzy/on_creation(mob/living/new_owner, atom/frenzy_target, set_duration)
+	if(set_duration)
+		duration = set_duration
 	. = ..()
 	if(!.)
 		return
@@ -37,18 +39,18 @@
 		frenzy_target_ref = WEAKREF(frenzy_target)
 
 /datum/status_effect/frenzy/on_remove()
-	var/datum/atom_hud/hud = frenzy_overlay_ref.resolve()
+	var/datum/atom_hud/hud = frenzy_overlay_ref?.resolve()
 	if(hud)
 		qdel(hud)
 	QDEL_NULL(frenzy_overlay_ref)
 	owner.remove_client_colour(FRENZY_TRAIT)
-	var/mob/living/carbon/carbon_owner = astype(owner)
-	carbon_owner?.exit_frenzy_mode()
 	owner.remove_status_effect(/datum/status_effect/grouped/see_no_names, TRAIT_STATUS_EFFECT(id))
 	owner.remove_status_effect(/datum/status_effect/grouped/static_look, TRAIT_STATUS_EFFECT(id))
 	owner.remove_blocked_language(subtypesof(/datum/language), language_flags = UNDERSTOOD_LANGUAGE, source = id)
 	owner.remove_movespeed_mod_immunities(type, /datum/movespeed_modifier/damage_slowdown)
 	owner.remove_traits(frenzy_traits, TRAIT_STATUS_EFFECT(id))
+	var/mob/living/carbon/carbon_owner = astype(owner)
+	carbon_owner?.exit_frenzy_mode()
 	return ..()
 
 /datum/status_effect/frenzy/tick(seconds_between_ticks)
