@@ -44,3 +44,10 @@
 	name = "Gutlunch"
 	icon_file = 'icons/mob/simple/lavaland/lavaland_monsters.dmi'
 	json_config = 'code/datums/greyscale/json_configs/gutlunch.json'
+
+// DARKPACK EDIT ADD START - Icon Variety
+/datum/greyscale_config/butterfly
+	name = "Butterfly"
+	icon_file = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi'
+	json_config = 'code/datums/greyscale/json_configs/butterfly.json' // DARKPACK EDIT ADD - Butterfly .JSON file in 'json_configs'
+// DARKPACK EDIT ADD END - Icon Variety

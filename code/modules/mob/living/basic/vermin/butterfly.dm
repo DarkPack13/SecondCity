@@ -1,7 +1,7 @@
 /mob/living/basic/butterfly
 	name = "butterfly"
 	desc = "A colorful butterfly, how'd it get up here?"
-	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	//icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "butterfly"
 	icon_living = "butterfly"
 	icon_dead = "butterfly_dead"
@@ -25,7 +25,7 @@
 	mob_biotypes = MOB_ORGANIC | MOB_BUG
 	gold_core_spawnable = FRIENDLY_SPAWN
 
-	greyscale_config = /datum/greyscale_config/butterfly
+	greyscale_config = /datum/greyscale_config/butterfly // DARKPACK EDIT ADD START - Icon Variety
 	ai_controller = /datum/ai_controller/basic_controller/butterfly
 
 /mob/living/basic/butterfly/Initialize(mapload)

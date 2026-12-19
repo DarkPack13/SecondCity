@@ -7910,7 +7910,6 @@
 #include "modular_darkpack\modules\npc\code\human\socialroles\shop\illegal.dm"
 #include "modular_darkpack\modules\npc\code\human\socialroles\shop\pharmacystore.dm"
 #include "modular_darkpack\modules\npc\code\human\socialroles\shop\police_armory_guy.dm"
-#include "modular_darkpack\modules\npc\code\nonhuman\greyscale_mobs.dm"
 #include "modular_darkpack\modules\npc\code\nonhuman\beastmaster\blood_guard.dm"
 #include "modular_darkpack\modules\npc\code\nonhuman\beastmaster\necromancy_zombies.dm"
 #include "modular_darkpack\modules\npc\code\nonhuman\beastmaster\shadow_guard.dm"
