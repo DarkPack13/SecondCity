@@ -3,17 +3,19 @@
 	desc = "Cute and tall flora."
 	icon = 'modular_darkpack/modules/decor/icons/trees.dmi'
 	icon_state = "tree1"
+	base_icon_state = "tree"
 	SET_BASE_PIXEL(-32,0)
 	var/burned = FALSE
+	var/varients = 11
+
 
 /obj/structure/flora/tree/vamp/Initialize(mapload)
 	. = ..()
-	icon_state = "tree[rand(1, 11)]"
+	icon_state = "[base_icon_state][rand(1, varients)]"
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
 		if(check_holidays(FESTIVE_SEASON))
 			icon_state = "[icon_state]-snow"
-
 		AddElement(/datum/element/swaying, sway_angle = 4, sway_time = 4 SECONDS, pivot_offset = 48)
 
 
@@ -37,11 +39,8 @@
 	icon_state = "pine[rand(1, 4)]"
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "pine[rand(1, 4)]-snow"
 		if(prob(2))
 			burnshit()
-
 		if(!burned)
 			AddElement(/datum/element/swaying, sway_angle = 4, sway_time = 6 SECONDS, pivot_offset = 128)
 

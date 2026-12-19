@@ -36,7 +36,7 @@
 	if(check_holidays(FESTIVE_SEASON))
 		var/area/my_area = get_area(src)
 		if(istype(my_area) && my_area.outdoors)
-			icon_state = "wood_snow_[copytext(base_icon_state, 6)]"
+			icon_state = "[base_icon_state]_snow"
 
 /obj/structure/railing/darkpack/wood/ending
 	icon_state = "wood_end"
@@ -47,7 +47,7 @@
 	base_icon_state = "wood_solo"
 
 /obj/structure/railing/darkpack/wood/snow
-	icon_state = "wood_snow_full"
+	icon_state = "wood_full_snow"
 
 /obj/structure/railing/darkpack/wood/snow/ending
 	icon_state = "wood_snow_end"
