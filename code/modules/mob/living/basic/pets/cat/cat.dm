@@ -240,7 +240,7 @@
 		icon_living = "[base_icon_state][id]"
 		icon_dead = "[base_icon_state][id]_dead"
 		held_state = "cat[id]"
-		head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'r
+		head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'
 	// DARKPACK EDIT ADD END - Icon Variety
 
 // DARKPACK EDIT START - NPC
