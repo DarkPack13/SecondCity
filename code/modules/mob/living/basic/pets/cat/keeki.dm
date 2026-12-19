@@ -1,6 +1,7 @@
 /mob/living/basic/pet/cat/cak
 	name = "Keeki"
 	desc = "She is a cat made out of cake."
+	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
 	icon_state = "cak"
 	icon_living = "cak"
 	icon_dead = "cak_dead"
@@ -19,6 +20,8 @@
 	attacked_sound = 'sound/items/eatfood.ogg'
 	death_message = "loses her false life and collapses!"
 	death_sound = /datum/sound_effect/bodyfall
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
 	held_state = "cak"
 	can_interact_with_stove = TRUE
 	//just ensuring the mats contained by the cat when spawned are the same of when crafted

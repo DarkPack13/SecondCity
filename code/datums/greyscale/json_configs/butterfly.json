@@ -36,17 +36,33 @@
 		]
 	],
 	"butterfly_dead_colored": [
-		{
-			"type": "icon_state",
-			"icon_state": "butterfly_dead_base",
-			"blend_mode": "overlay",
-			"color_ids": [1]
-		},
 		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			}
+		],
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			},
 			{
 				"type": "icon_state",
 				"icon_state": "butterfly_dead_detail",
 				"blend_mode": "overlay"
+			}
+		],
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
 			},
 			{
 				"type": "icon_state",

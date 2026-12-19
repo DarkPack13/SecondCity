@@ -2,7 +2,7 @@
 	name = "butterfly"
 	desc = "A colorful butterfly, how'd it get up here?"
 	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
-	icon_state = "butterfly_base"
+	icon_state = "butterfly_colored"
 	icon_living = "butterfly_colored"
 	icon_dead = "butterfly_dead_colored"
 

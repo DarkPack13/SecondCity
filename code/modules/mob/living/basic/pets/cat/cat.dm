@@ -35,7 +35,7 @@
 	worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
 	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
 	///icon of the collar we can wear
-	var/collar_icon_state_darkpack = "cat"  // DARKPACK EDIT ADD - Collar Icon
+	var/collar_icon_state = "cat"
 	///can this cat breed?
 	var/can_breed = TRUE
 	///can hold items?
@@ -73,7 +73,7 @@
 	. = ..()
 	AddComponent(/datum/component/obeys_commands, pet_commands)
 	AddElement(/datum/element/cultist_pet, pet_cult_icon_state = cult_icon_state)
-	AddElement(/datum/element/wears_collar, collar_icon_state = collar_icon_state, collar_resting_icon_state = TRUE)
+	AddElement(/datum/element/wears_collar, collar_icon_state = collar_icon_state, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_resting_icon_state = TRUE)
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/pet_bonus, "purr", /datum/mood_event/pet_animal)
 	AddElement(/datum/element/footstep, footstep_type = FOOTSTEP_MOB_CLAW)
@@ -226,14 +226,9 @@
 	can_breed = FALSE
 	ai_controller = /datum/ai_controller/basic_controller/cat/kitten
 	can_hold_item = FALSE
-	// DARKPACK EDIT ADD START - Collar, Held, Head and Variety Icons
-	collar_icon_state_darkpack = "kitten"
-	held_lh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_lh.dmi'
-	held_rh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_rh.dmi'
-	worn_slot_flags = ITEM_SLOT_HEAD
-	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'
-	var/random_kitten_color = TRUE
-	// DARKPACK EDIT ADD START - Collar, Held, Head and Variety Icons
+	collar_icon_state = "kitten"
+	head_icon = null // DARKPACK EDIT ADD - Head Icon
+	var/random_kitten_color = TRUE // DARKPACK EDIT ADD - Icon Variety
 
 /mob/living/basic/pet/cat/kitten/Initialize(mapload, new_variety)
 	. = ..()
@@ -244,8 +239,8 @@
 		icon_state = "[base_icon_state][id]"
 		icon_living = "[base_icon_state][id]"
 		icon_dead = "[base_icon_state][id]_dead"
-		held_state = "[base_icon_state][id]"
-		head_icon = "[base_icon_state][id]"
+		held_state = "cat[id]"
+		head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'r
 	// DARKPACK EDIT ADD END - Icon Variety
 
 // DARKPACK EDIT START - NPC
@@ -274,3 +269,4 @@
 	icon_living = "cat"
 	icon_dead = "cat_dead"
 	held_state = "cat"
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon

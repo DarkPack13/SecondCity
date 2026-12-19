@@ -8,6 +8,7 @@
 	icon_living = "cat"
 	icon_dead = "cat_dead"
 	held_state = "cat"
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
 	gender = FEMALE
 	gold_core_spawnable = NO_SPAWN
 	unique_pet = TRUE
