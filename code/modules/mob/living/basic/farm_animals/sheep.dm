@@ -1,7 +1,7 @@
 /mob/living/basic/sheep
 	name = "sheep"
 	desc = "Known for their soft wool and use in sacrificial rituals. Big fan of grass."
-	icon = 'icons/mob/simple/sheep.dmi'
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "sheep"
 	icon_dead = "sheep_dead"
 	base_icon_state = "sheep"
@@ -24,6 +24,7 @@
 	maxHealth = 50
 	gold_core_spawnable = FRIENDLY_SPAWN
 	default_blood_volume = BLOOD_VOLUME_NORMAL
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT // DARKPACK EDIT ADD - Resting
 	ai_controller = /datum/ai_controller/basic_controller/sheep
 
 	/// Were we sacrificed by cultists?
@@ -49,6 +50,7 @@
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_SHEEP, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
 	RegisterSignal(src, COMSIG_LIVING_CULT_SACRIFICED, PROC_REF(on_sacrificed))
+	add_verb(src, /mob/living/proc/toggle_resting) // DARKPACK EDIT ADD - Resting
 
 /mob/living/basic/sheep/update_overlays()
 	. = ..()
@@ -98,3 +100,20 @@
 	)
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
+
+// DARKPACK EDIT START - Resting
+
+/mob/living/basic/sheep/update_resting()
+	. = ..()
+	if(stat == DEAD)
+		return
+	update_appearance(UPDATE_ICON_STATE)
+
+/mob/living/basic/sheep/update_icon_state()
+	. = ..()
+	if(stat != DEAD)
+		if(resting)
+			icon_state = "[icon_state]_rest"
+		else
+			icon_state = "[icon_state]"
+// DARKPACK EDIT END

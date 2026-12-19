@@ -1,6 +1,7 @@
 /mob/living/basic/snake/banded
 	name = "banded snake"
 	desc = "A colourful stripy snake. It's either a harmless asteroid kingsnake or a highly venomous and aggressive nebula viper. There's a mnemonic to tell them apart, you just need to look at the colours and examine them closely..."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "bandedsnake"
 	icon_living = "bandedsnake"
 	icon_dead = "bandedsnake_dead"

@@ -1,8 +1,9 @@
 /mob/living/basic/cockroach
 	name = "cockroach"
 	desc = "This station is just crawling with bugs."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "cockroach"
-	icon_dead = "cockroach_no_animation"
+	icon_dead = "cockroach_dead"  // DARKPACK EDIT ADD - Icon Name Change
 	density = FALSE
 	mob_biotypes = MOB_ORGANIC|MOB_BUG
 	mob_size = MOB_SIZE_TINY
@@ -79,6 +80,7 @@
 /mob/living/basic/cockroach/sewer
 	name = "sewer roach"
 	icon_state = "cockroach_sewer"
+	icon_dead = "cockroach_sewer_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	desc = "This bug has a really bad attitude."
 	health = 2
 	maxHealth = 2 // Wow!
@@ -94,7 +96,7 @@
 	name = "bloodroach"
 	desc = "This cockroach has gorged itself on maintenance blood, and has a glistening red sheen to its fatty carapace. Incredibly disgusting."
 	icon_state = "bloodroach"
-	icon_dead = "bloodroach_no_animation"
+	icon_dead = "bloodroach_dead"  // DARKPACK EDIT ADD - Icon Name Change
 	health = 3
 	maxHealth = 3 // Wow!!
 
@@ -120,6 +122,7 @@
 	name = "hauberoach"
 	desc = "Is that cockroach wearing a tiny yet immaculate replica 19th century Prussian spiked helmet? ...Is that a bad thing?"
 	icon_state = "hauberoach"
+	icon_dead = "hauberoach_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	attack_verb_continuous = "rams its spike into"
 	attack_verb_simple = "ram your spike into"
 	melee_damage_lower = 2.5
@@ -165,6 +168,7 @@
 	melee_damage_lower = 3
 	melee_damage_upper = 12
 	icon_state = "hauberoach_sewer"
+	icon_dead = "hauberoach_sewer_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	minion_path = null
 	gold_core_spawnable = NO_SPAWN
 
@@ -173,6 +177,7 @@
 	name = "glockroach"
 	desc = "HOLY SHIT, THAT COCKROACH HAS A GUN!"
 	icon_state = "glockroach"
+	icon_dead = "glockroach_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	melee_damage_lower = 2.5
 	melee_damage_upper = 10
 	obj_damage = 10
@@ -211,6 +216,7 @@
 	name = "gangroach"
 	desc = "This roach grew up on the wrong side of the streets and has fallen in with the wrong crowd."
 	icon_state = "glockroach_sewer"
+	icon_dead = "glockroach_sewer_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	health = 2
 	maxHealth = 2
 	minion_path = null
@@ -230,6 +236,7 @@
 	name = "mobroach"
 	desc = "WE'RE FUCKED, THAT COCKROACH HAS A TOMMYGUN!"
 	icon_state = "mobroach"
+	icon_dead = "mobroach_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	burst_shots = 4
 	ranged_cooldown = 2 SECONDS
 	minion_path = /mob/living/basic/cockroach/glockroach/mobroach/goon
@@ -240,6 +247,7 @@
 	name = "goonroach"
 	desc = "You got it, boss."
 	icon_state = "mobroach_sewer"
+	icon_dead = "mobroach_sewer_dead"  // DARKPACK EDIT ADD - Dead Icon Addition
 	health = 2
 	maxHealth = 2
 	minion_path = null

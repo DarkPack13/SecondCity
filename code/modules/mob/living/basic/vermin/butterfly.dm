@@ -1,9 +1,10 @@
 /mob/living/basic/butterfly
 	name = "butterfly"
 	desc = "A colorful butterfly, how'd it get up here?"
-	icon_state = "butterfly"
-	icon_living = "butterfly"
-	icon_dead = "butterfly_dead"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	icon_state = "butterfly_colored"
+	icon_living = "butterfly_colored"
+	icon_dead = "butterfly_dead_colored"
 
 	response_help_continuous = "shoos"
 	response_help_simple = "shoo"
@@ -24,6 +25,7 @@
 	mob_biotypes = MOB_ORGANIC | MOB_BUG
 	gold_core_spawnable = FRIENDLY_SPAWN
 
+	greyscale_config = /datum/greyscale_config/butterfly // DARKPACK EDIT ADD START - Icon Variety
 	ai_controller = /datum/ai_controller/basic_controller/butterfly
 	feral_whispers_difficulty = 8 // DARKPACK EDIT ADD - Animalism Rework
 
@@ -31,10 +33,30 @@
 	. = ..()
 	AddElement(/datum/element/simple_flying)
 
-	var/newcolor = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
-	add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY)
+	// DARKPACK EDIT CHANGE START - Icon Variety
+	apply_colour()
+	//var/newcolor = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
+	//add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY)
+	// DARKPACK EDIT CHANGE END - Icon Variety
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_BUTTERFLY, CELL_VIRUS_TABLE_GENERIC_MOB, cell_line_amount = 1, virus_chance = 5)
+
+// DARKPACK EDIT ADD START - Icon Variety
+/mob/living/basic/butterfly/proc/apply_colour()
+	if(!greyscale_config)
+		return
+
+	if(!greyscale_colors)
+		// Generate a random valid lizard color for our plushie friend
+		var/butterfly_color = "#" + random_color()
+		var/list/butterfly_hsv = rgb2hsv(butterfly_color)
+
+		// If our color is too dark, use the classic green lizard plush color
+		if(butterfly_hsv[3] < 50)
+			butterfly_color = "#66ff33"
+
+		set_greyscale(colors = list(butterfly_color))
+// DARKPACK EDIT ADD END - Icon Variety
 
 /mob/living/basic/butterfly/bee_friendly()
 	return TRUE //treaty signed at the Beeneeva convention

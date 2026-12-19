@@ -2,6 +2,7 @@
 /mob/living/basic/snake
 	name = "snake"
 	desc = "A slithery snake. These legless reptiles are the bane of mice and adventurers alike."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "snake"
 	icon_living = "snake"
 	icon_dead = "snake_dead"
