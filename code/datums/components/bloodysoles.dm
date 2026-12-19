@@ -242,6 +242,17 @@
 	if(HAS_TRAIT(wielder, TRAIT_LIGHT_STEP))
 		return
 
+#ifndef UNIT_TESTS
+	// DARKPACK EDIT ADD START - BLOOD TRACKING
+	var/static/datum/storyteller_roll/tracking_blood/roll_datum
+	if(isnull(roll_datum))
+		roll_datum = new()
+	var/roll_result = roll_datum.st_roll(wielder)
+	if(roll_result == ROLL_SUCCESS)
+		return
+	// DARKPACK EDIT ADD END
+#endif
+
 	// Don't share from other feetprints, not super realistic but I think it ruins the effect a bit
 	if(istype(pool, /obj/effect/decal/cleanable/blood/footprints))
 		return

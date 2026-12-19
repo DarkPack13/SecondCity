@@ -50,7 +50,7 @@
 	return drink_mod
 
 //Removes the circular suck bar that displays the amount of blood a victim has left.
-/mob/living/carbon/human/proc/remove_drinking_overlay()
+/mob/living/carbon/human/proc/remove_drinking_overlay(mob/living/drunk_from)
 	stop_sound_channel(CHANNEL_BLOOD)
 	COOLDOWN_RESET(src, drinkblood_use_cd)
 	if(client)
