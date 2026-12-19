@@ -3,6 +3,7 @@
 	true_desc = "Decreases incoming damage."
 	icon_state = "k_alamut"
 	research_value = 30
+	taint_wyld = 1
 	rank = 2
 	var/damage_modifier = 1.2
 

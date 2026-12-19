@@ -3,6 +3,7 @@
 	true_desc = "Passive health regeneration."
 	icon_state = "m_fetish"
 	research_value = 10
+	taint_wyld = 5
 	var/last_regen = 0
 
 /obj/item/occult_artifact/vampire/mummywrap_fetish/process(seconds_per_tick)

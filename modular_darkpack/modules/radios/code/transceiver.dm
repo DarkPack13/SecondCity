@@ -160,6 +160,7 @@
 /obj/machinery/radio_tranceiver/endron
 	radio_network = NETWORK_ENDRON
 	radio_frequency = FREQ_ENDRON
+	taint_wyrm = 1
 
 /obj/machinery/radio_tranceiver/corax
 	radio_network = NETWORK_CORAX

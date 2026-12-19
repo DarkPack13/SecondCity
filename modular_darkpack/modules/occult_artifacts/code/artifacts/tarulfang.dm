@@ -2,6 +2,7 @@
 	true_name = "Tarulfang"
 	true_desc = "Makes frenzies easier to control."
 	icon_state = "tarulfang"
+	taint_wyld = 3
 	research_value = 10
 	rank = 1
 
