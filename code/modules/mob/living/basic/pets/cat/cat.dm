@@ -2,7 +2,6 @@
 	name = "cat"
 	desc = "Kitty!!"
 	icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Change
-	icon = 'icons/mob/simple/pets.dmi'
 	icon_state = "cat2"
 	icon_living = "cat2"
 	icon_dead = "cat2_dead"
@@ -205,9 +204,9 @@
 /mob/living/basic/pet/cat/kitten
 	name = "kitten"
 	desc = "D'aaawwww."
-	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	//icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	icon_state = "kitten2" // DARKPACK EDIT REMOVE - Icon Source Change
 	base_icon_state = "kitten" // DARKPACK EDIT ADD - Icon Source Change
-	//icon_state = "kitten" // DARKPACK EDIT REMOVE - Icon Source Change
 	//icon_living = "kitten" // DARKPACK EDIT REMOVE - Icon Source Change
 	//icon_dead = "kitten_dead" // DARKPACK EDIT REMOVE - Icon Source Change
 	density = FALSE
