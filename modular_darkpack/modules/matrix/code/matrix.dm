@@ -6,6 +6,10 @@
 	icon = 'modular_darkpack/modules/matrix/icons/matrix.dmi'
 	icon_state = "matrix"
 
+/turf/closed/indestructible/the_matrix/Initialize(mapload)
+	. = ..()
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+
 /turf/closed/indestructible/the_matrix/attack_hand(mob/user)
 	. = ..()
 	if(!user.client)
