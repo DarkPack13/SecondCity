@@ -35,7 +35,7 @@
 	worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
 	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
 	///icon of the collar we can wear
-	var/collar_icon_state = "cat"
+	var/collar_icon_state_darkpack = "cat"  // DARKPACK EDIT ADD - Collar Icon
 	///can this cat breed?
 	var/can_breed = TRUE
 	///can hold items?
@@ -212,7 +212,6 @@
 /mob/living/basic/pet/cat/kitten
 	name = "kitten"
 	desc = "D'aaawwww."
-	//icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "kitten2" // DARKPACK EDIT CHANGE - Icon Source Change
 	base_icon_state = "kitten" // DARKPACK EDIT ADD - Icon Source Change
 	icon_living = "kitten2" // DARKPACK EDIT CHANGE - Icon Source Change
@@ -223,10 +222,14 @@
 	can_breed = FALSE
 	ai_controller = /datum/ai_controller/basic_controller/cat/kitten
 	can_hold_item = FALSE
-	collar_icon_state = "kitten"
-	//worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
-	//head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
-	var/random_kitten_color = TRUE // DARKPACK EDIT ADD - Icon Variety
+	// DARKPACK EDIT ADD START - Collar, Held, Head and Variety Icons
+	collar_icon_state_darkpack = "kitten"
+	held_lh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_lh.dmi'
+	held_rh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_rh.dmi'
+	worn_slot_flags = ITEM_SLOT_HEAD
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'
+	var/random_kitten_color = TRUE
+	// DARKPACK EDIT ADD START - Collar, Held, Head and Variety Icons
 
 /mob/living/basic/pet/cat/kitten/Initialize(mapload, new_variety)
 	. = ..()
@@ -266,4 +269,4 @@
 	icon_state = "cat"
 	icon_living = "cat"
 	icon_dead = "cat_dead"
-	held_state = "cat1" // DARKPACK EDIT CHANGE - Icon Source Change
+	held_state = "cat"
