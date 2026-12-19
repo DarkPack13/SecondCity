@@ -6,6 +6,8 @@
 	icon_living = "mouse_gray"
 	icon_dead = "mouse_gray_dead"
 	held_state = "mouse_gray"
+	worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head.dmi' // DARKPACK EDIT ADD - Head Icon
 
 	maxHealth = 5
 	health = 5

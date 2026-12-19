@@ -1,6 +1,7 @@
 /mob/living/basic/pet/cat
 	name = "cat"
 	desc = "Kitty!!"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon = 'icons/mob/simple/pets.dmi'
 	icon_state = "cat2"
 	icon_living = "cat2"
@@ -30,6 +31,8 @@
 	attack_verb_simple = "claw"
 	attack_sound = 'sound/items/weapons/slash.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
+	worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
 	///icon of the collar we can wear
 	var/collar_icon_state = "cat"
 	///can this cat breed?
@@ -153,6 +156,7 @@
 /mob/living/basic/pet/cat/space
 	name = "space cat"
 	desc = "They're a cat... in space!"
+	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
 	icon_state = "spacecat"
 	icon_living = "spacecat"
 	icon_dead = "spacecat_dead"
@@ -164,6 +168,7 @@
 /mob/living/basic/pet/cat/breadcat
 	name = "bread cat"
 	desc = "They're a cat... with a bread!"
+	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
 	icon_state = "breadcat"
 	icon_living = "breadcat"
 	icon_dead = "breadcat_dead"
@@ -187,6 +192,7 @@
 	name = "Batsy"
 	desc = "The product of alien DNA and bored geneticists."
 	gender = FEMALE
+	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - Icon Source Maintenance
 	icon_state = "original"
 	icon_living = "original"
 	icon_dead = "original_dead"
@@ -199,9 +205,11 @@
 /mob/living/basic/pet/cat/kitten
 	name = "kitten"
 	desc = "D'aaawwww."
-	icon_state = "kitten"
-	icon_living = "kitten"
-	icon_dead = "kitten_dead"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	base_icon_state = "kitten" // DARKPACK EDIT ADD - Icon Source Change
+	//icon_state = "kitten" // DARKPACK EDIT REMOVE - Icon Source Change
+	//icon_living = "kitten" // DARKPACK EDIT REMOVE - Icon Source Change
+	//icon_dead = "kitten_dead" // DARKPACK EDIT REMOVE - Icon Source Change
 	density = FALSE
 	pass_flags = PASSMOB
 	mob_size = MOB_SIZE_SMALL
@@ -209,10 +217,22 @@
 	ai_controller = /datum/ai_controller/basic_controller/cat/kitten
 	can_hold_item = FALSE
 	collar_icon_state = "kitten"
+	//worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
+	//head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
+	var/random_kitten_color // DARKPACK EDIT ADD - Icon Variety
 
-/mob/living/basic/pet/cat/kitten/Initialize(mapload)
+/mob/living/basic/pet/cat/kitten/Initialize(mapload, new_variety)
 	. = ..()
 	AddElement(/datum/element/basic_eating, food_types = huntable_items)
+	// DARKPACK EDIT ADD START - Icon Variety
+	if(random_kitten_color)
+		var/id = rand(1, 9)
+		icon_state = "[base_icon_state][id]"
+		icon_living = "[base_icon_state][id]"
+		icon_dead = "[base_icon_state][id]_dead"
+		held_state = "[base_icon_state][id]"
+		head_icon = "[base_icon_state][id]"
+	// DARKPACK EDIT ADD END - Icon Variety
 
 /mob/living/basic/pet/cat/_proc
 	name = "Proc"
@@ -229,4 +249,4 @@
 	icon_state = "cat"
 	icon_living = "cat"
 	icon_dead = "cat_dead"
-	held_state = "cat"
+	held_state = "cat1" // DARKPACK EDIT CHANGE - Icon Source Change

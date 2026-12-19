@@ -11,6 +11,8 @@
 		icon_state = "[base_icon_state][id]"
 		icon_living = "[base_icon_state][id]"
 		icon_dead = "[base_icon_state][id]_dead"
+		held_state = "[base_icon_state][id]"
+		head_icon = "[base_icon_state][id]"
 
 
 /mob/living/basic/pet/cat/darkpack/tzi

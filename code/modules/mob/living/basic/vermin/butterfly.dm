@@ -1,6 +1,7 @@
 /mob/living/basic/butterfly
 	name = "butterfly"
 	desc = "A colorful butterfly, how'd it get up here?"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
 	icon_state = "butterfly"
 	icon_living = "butterfly"
 	icon_dead = "butterfly_dead"
@@ -24,14 +25,15 @@
 	mob_biotypes = MOB_ORGANIC | MOB_BUG
 	gold_core_spawnable = FRIENDLY_SPAWN
 
+	greyscale_config = /datum/greyscale_config/butterfly
 	ai_controller = /datum/ai_controller/basic_controller/butterfly
 
 /mob/living/basic/butterfly/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/simple_flying)
 
-	var/newcolor = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
-	add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY)
+	//var/newcolor = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
+	//add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY)
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_BUTTERFLY, CELL_VIRUS_TABLE_GENERIC_MOB, cell_line_amount = 1, virus_chance = 5)
 
