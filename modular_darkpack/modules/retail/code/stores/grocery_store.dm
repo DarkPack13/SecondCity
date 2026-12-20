@@ -51,7 +51,7 @@
 		new /datum/data/vending_product("rice bag", /obj/item/reagent_containers/condiment/rice, 3),
 		new /datum/data/vending_product("cornmeal", /obj/item/reagent_containers/condiment/cornmeal),
 		new /datum/data/vending_product("beer bottle", /obj/item/reagent_containers/cup/glass/bottle/beer/vampire),
-		new /datum/data/vending_product("blue stripe", /obj/item/reagent_containers/cup/glass/bottle/beer/vampire/blue_stripe, 3),
+		new /datum/data/vending_product("blue stripe", /obj/item/reagent_containers/cup/glass/bottle/beer/vampire/blue_stripe),
 		new /datum/data/vending_product("candle pack", /obj/item/storage/fancy/candle_box),
 		new /datum/data/vending_product("bruise pack", /obj/item/stack/medical/bruise_pack),
 		new /datum/data/vending_product("kitchen knife", /obj/item/knife, 26),
