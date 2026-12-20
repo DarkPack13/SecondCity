@@ -23,6 +23,7 @@
 	icon = 'modular_darkpack/modules/food/icons/items.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/food/icons/food_onfloor.dmi')
 	list_reagents = list(/datum/reagent/consumable/ethanol/beer = 30)
+	custom_price = 3
 
 /obj/item/reagent_containers/cup/glass/bottle/beer/vampire/blue_stripe
 	name = "blue stripe"
