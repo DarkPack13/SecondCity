@@ -10,6 +10,7 @@
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi')
 	inhand_icon_state = ""
 	w_class = WEIGHT_CLASS_SMALL
+	custom_price = 5
 
 /obj/item/clothing/neck/vampire/Initialize(mapload)
 	.=..()

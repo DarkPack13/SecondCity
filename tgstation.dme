@@ -7524,6 +7524,8 @@
 #include "modular_darkpack\modules\closets\code\security.dm"
 #include "modular_darkpack\modules\clothes\code\back.dm"
 #include "modular_darkpack\modules\clothes\code\belt.dm"
+#include "modular_darkpack\modules\clothes\code\christmas.dm"
+#include "modular_darkpack\modules\clothes\code\ears.dm"
 #include "modular_darkpack\modules\clothes\code\eyes.dm"
 #include "modular_darkpack\modules\clothes\code\feet.dm"
 #include "modular_darkpack\modules\clothes\code\hands.dm"

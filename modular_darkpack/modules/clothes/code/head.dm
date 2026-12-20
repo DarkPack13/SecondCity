@@ -9,6 +9,7 @@
 	worn_icon = 'modular_darkpack/modules/clothes/icons/worn.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi')
 	armor_type = /datum/armor/vampire_hat
+	custom_price = 5
 
 /datum/armor/vampire_hat
 	melee = 10
