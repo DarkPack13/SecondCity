@@ -32,8 +32,10 @@
 	if(take_area_name)
 		name = get_area_name(src, TRUE)
 
+	#ifdef UNIT_TEST
 	if(!ignore_maptest_required_map_items)
 		REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+	#endif
 
 /obj/structure/retail/proc/cleanup_owner()
 	SIGNAL_HANDLER
