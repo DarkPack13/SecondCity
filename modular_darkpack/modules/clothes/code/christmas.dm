@@ -14,7 +14,6 @@
 /obj/item/clothing/head/vampire/elf
 	name = "jolly hat"
 	desc = "Help me make toys!" // https://www.youtube.com/watch?v=MhbUJJZ2kb8
-	#warn desc
 	icon_state = "elf_hat"
 	icon = 'modular_darkpack/modules/clothes/icons/christmas.dmi'
 	worn_icon = 'modular_darkpack/modules/clothes/icons/christmas_worn.dmi'
