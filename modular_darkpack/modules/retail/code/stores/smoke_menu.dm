@@ -15,3 +15,4 @@
 		new /datum/data/vending_product("matchbox",/obj/item/storage/box/matches),
 		new /datum/data/vending_product("ashtray",/obj/item/storage/ashtray),
 	)
+	ignore_maptest_required_map_items = FALSE
