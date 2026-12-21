@@ -16974,8 +16974,9 @@
 /turf/open/floor/iron/grimy,
 /area/vtm/westfield_mall/interior/art_store)
 "ifm" = (
-/obj/structure/painting/trad{
-	pixel_y = 28
+/obj/structure/sign/city/store/reddragon/directional/north{
+	pixel_x = -7;
+	pixel_y = 33
 	},
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/shop/red_dragon)
@@ -17150,6 +17151,13 @@
 /obj/effect/spawner/random/trash/garbage,
 /turf/open/floor/carpet/darkpack/purplegold,
 /area/vtm/westfield_mall/interior/law_office)
+"jye" = (
+/obj/structure/trad{
+	pixel_x = -8;
+	pixel_y = 24
+	},
+/turf/open/floor/wood/smooth,
+/area/vtm/interior/shop/red_dragon)
 "jzn" = (
 /obj/structure/table/wood,
 /obj/item/table_clock{
@@ -80971,7 +80979,7 @@ vAZ
 vAZ
 vAZ
 fqR
-sft
+jye
 sft
 sft
 sft

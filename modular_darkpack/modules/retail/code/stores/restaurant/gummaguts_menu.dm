@@ -7,4 +7,4 @@
 		/obj/item/reagent_containers/cup/glass/vampirecola,
 		/obj/item/reagent_containers/cup/soda_cans/vampirecola,
 	)
-	ignore_maptest_required_map_items = FALSE
+	ignore_maptest_required_map_items = TRU

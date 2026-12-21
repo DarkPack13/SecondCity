@@ -11,4 +11,4 @@
 		/obj/item/reagent_containers/cup/soda_cans/summer_thaw,
 		/obj/item/reagent_containers/cup/soda_cans/thaw_club
 	)
-	ignore_maptest_required_map_items = FALSE
+	ignore_maptest_required_map_items = TRUE

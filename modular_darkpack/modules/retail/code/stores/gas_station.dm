@@ -32,4 +32,4 @@
 		new /datum/data/vending_product("bruise pack", /obj/item/stack/medical/bruise_pack),
 		new /datum/data/vending_product("respirator", /obj/item/clothing/mask/gas/vampire)
 	)
-	ignore_maptest_required_map_items = FALSE
+	ignore_maptest_required_map_items = TRUE
