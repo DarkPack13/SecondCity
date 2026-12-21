@@ -57,7 +57,7 @@
 
 /obj/item/radio/headset/darkpack/police/MouseEntered(location, control, params)
 	. = ..()
-	if(((get(src, /mob) == usr) || loc?.atom_storage || (item_flags & IN_STORAGE)) && !QDELETED(src)) //nullspace exists.
+	if(((get(src, /mob) == usr) || loc?.atom_storage || (item_flags & IN_INVENTORY)) && !QDELETED(src)) //nullspace exists.
 		update_maptext()
 		RegisterSignal(usr, COMSIG_MOVABLE_MOVED, PROC_REF(update_maptext))
 
