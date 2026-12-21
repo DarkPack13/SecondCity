@@ -1,0 +1,13 @@
+{
+	"dm_type": "/datum/bt_node/subtree/npc_combat",
+	"type": "selector",
+	"children": [
+		{
+			"type": "leaf",
+			"behavior": "/datum/bt_node/ai_behavior/face_target_or_face_initial",
+			"vars": {
+				"target_key": "BB_NPC_JOB_STATION "
+			}
+		}
+	]
+}
