@@ -36,13 +36,13 @@
 
 /mob/living/basic/bat/Initialize(mapload)
 	. = ..()
-	//AddElement(/datum/element/simple_flying)
+	//AddElement(/datum/element/simple_flying) // DARKPACK EDIT REMOVE - FLYING
 	AddElement(/datum/element/ai_retaliate)
 	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
-	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT) // DARKPACK EDIT ADD - Flying
-	//____register_verb_argupdate_icon(UPDATE_ICON)
-	icon_state = "bat" // DARKPACK EDIT ADD - Flying
-	GRANT_ACTION(/datum/action/innate/togglecorvidflight) // DARKPACK EDIT ADD - Flying
+	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT) // DARKPACK EDIT ADD - FLYING
+	//____register_verb_argupdate_icon(UPDATE_ICON) // DARKPACK EDIT ADD - FLYING
+	icon_state = "bat" // DARKPACK EDIT ADD - FLYING
+	GRANT_ACTION(/datum/action/innate/togglecorvidflight) // DARKPACK EDIT ADD - FLYING
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -54,13 +54,13 @@
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
 
-// DARKPACK EDIT START
+// DARKPACK EDIT ADD START - FLIGHT
 /mob/living/basic/corvid/update_icon_state()
 	. = ..()
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		icon_state = "bat"
 
-/datum/action/innate/togglecorvidflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
+/datum/action/innate/togglecorvidflight
 	name = "Toggle Flight"
 	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
@@ -77,13 +77,16 @@
 		return
 	if (HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
 		to_chat(bat, span_notice("You settle gently back onto the ground..."))
-		// sadly, "is flying animal" does not give us flying traits when life() is called, only during VV or upon Init. We're doing this the hard way.
-		// the corax sprites already animate up-and-down bobbing, no need to float
 		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-		// we set this while we wait for the icons to update, otherwise there is latency
 		bat.icon_state = "bat_ground" // DARKPACK EDIT ADD - Flying
 	else
 		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
 		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 		bat.icon_state = "bat" // DARKPACK EDIT ADD - Flying
-// DARKPACK EDIT END
+// DARKPACK EDIT ADD END - FLIGHT
+
+// DARKPACK EDIT ADD START - Shoulder Perching
+/mob/living/basic/parrot/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+	. = ..()
+	if(!start_perching(over))
+		balloon_alert(user, "not a perching spot!")
