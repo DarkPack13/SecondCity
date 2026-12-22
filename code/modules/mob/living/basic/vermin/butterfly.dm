@@ -25,7 +25,7 @@
 	mob_biotypes = MOB_ORGANIC | MOB_BUG
 	gold_core_spawnable = FRIENDLY_SPAWN
 
-	greyscale_config = /datum/greyscale_config/butterfly // DARKPACK EDIT ADD START - Icon Variety
+	greyscale_config = /datum/greyscale_config/butterfly // DARKPACK EDIT ADD START - ICON VARIETY
 	ai_controller = /datum/ai_controller/basic_controller/butterfly
 	feral_whispers_difficulty = 8 // DARKPACK EDIT ADD - Animalism Rework
 
@@ -33,15 +33,15 @@
 	. = ..()
 	AddElement(/datum/element/simple_flying)
 
-	// DARKPACK EDIT CHANGE START - Icon Variety
+	// DARKPACK EDIT CHANGE START - ICON VARIETY
 	apply_colour()
 	//var/newcolor = rgb(rand(0, 255), rand(0, 255), rand(0, 255))
 	//add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY)
-	// DARKPACK EDIT CHANGE END - Icon Variety
+	// DARKPACK EDIT CHANGE END - ICON VARIETY
 	ADD_TRAIT(src, TRAIT_VENTCRAWLER_ALWAYS, INNATE_TRAIT)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_BUTTERFLY, CELL_VIRUS_TABLE_GENERIC_MOB, cell_line_amount = 1, virus_chance = 5)
 
-// DARKPACK EDIT ADD START - Icon Variety
+// DARKPACK EDIT ADD START - ICON VARIETY
 /mob/living/basic/butterfly/proc/apply_colour()
 	if(!greyscale_config)
 		return
@@ -56,7 +56,7 @@
 			butterfly_color = "#66ff33"
 
 		set_greyscale(colors = list(butterfly_color))
-// DARKPACK EDIT ADD END - Icon Variety
+// DARKPACK EDIT ADD END - ICON VARIETY
 
 /mob/living/basic/butterfly/bee_friendly()
 	return TRUE //treaty signed at the Beeneeva convention

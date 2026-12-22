@@ -34,7 +34,7 @@
 	gold_core_spawnable = FRIENDLY_SPAWN
 	held_w_class = WEIGHT_CLASS_TINY
 	worn_slot_flags = ITEM_SLOT_HEAD
-	head_icon = 'icons/mob/clothing/head/pets_head.dmi'
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head.dmi' // DARKPACK EDIT CHANGE - ICON SOURCE CHANGE
 
 	habitable_atmos = list("min_oxy" = 3, "max_oxy" = 0, "min_plas" = 0, "max_plas" = 15, "min_co2" = 0, "max_co2" = 15, "min_n2" = 0, "max_n2" = 0)
 

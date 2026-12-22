@@ -2,9 +2,8 @@
 	name = "Space Bat"
 	desc = "A rare breed of bat which roosts in spaceships, probably not vampiric."
 	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
-	base_icon_state = "bat" // DARKPACK EDIT ADD - ICON SOURCE CHANGE
-	icon_state = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
-	icon_living = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
+	icon_state = "bat"
+	icon_living = "bat"
 	icon_dead = "bat_dead"
 	icon_gib = "bat_dead"
 
@@ -56,9 +55,13 @@
 	ai_movement = /datum/ai_movement/basic_avoidance
 
 // DARKPACK EDIT ADD START - FLYING
-/mob/living/basic/corvid/update_icon_state()
+/mob/living/basic/bat/update_icon_state()
 	. = ..()
+	if(stat == DEAD)
+		return
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
+		icon_state = "bat_flying"
+	else
 		icon_state = "bat"
 
 /datum/action/innate/toggleflight
@@ -79,12 +82,11 @@
 	if (HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
 		to_chat(bat, span_notice("You settle gently back onto the ground..."))
 		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-		bat.icon_state = "bat_walking"
 	else
 		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
 		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 		bat.buckled.unbuckle_mob(bat)
-		bat.icon_state = "bat_flying"
+	bat.update_icon(UPDATE_ICON)
 // DARKPACK EDIT ADD END - FLYING
 
 // DARKPACK EDIT ADD START - PERCHING

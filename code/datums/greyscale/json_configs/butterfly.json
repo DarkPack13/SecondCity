@@ -44,9 +44,14 @@
 		[
 			{
 				"type": "icon_state",
-				"icon_state": "butterfly_dead_base",
+				"icon_state": "butterfly_dead",
 				"blend_mode": "overlay",
 				"color_ids": [1]
+			},
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay"
 			}
 		],
 		[
