@@ -1,7 +1,7 @@
 /mob/living/basic/axolotl
 	name = "axolotl"
 	desc = "Quite the colorful amphibian!"
-	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "axolotl"
 	icon_living = "axolotl"
 	icon_dead = "axolotl_dead"

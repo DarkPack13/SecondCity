@@ -23,8 +23,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Prevent any data being written to pref for this mob
 #define TRAIT_NO_CANON "no_canon"
 
-// If the entity is perched on something
-#define TRAIT_PERCHED "perched"
 // If the user is unbondable via blood bonds.
 #define TRAIT_UNBONDABLE "unbondable"
 // If the kindred's blood can't bond others.

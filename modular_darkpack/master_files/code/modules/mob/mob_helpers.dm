@@ -5,57 +5,70 @@
 
 
 // Player-controlled Perching
+// Everything is just a weirdly shaped parrot
 
-#define PERCH_SOURCE "perched"
-
-/mob/living/proc/start_perching(atom/target)
-	if(HAS_TRAIT(src, TRAIT_PERCHED))
+/mob/living/proc/perch(atom/target)
+	if (HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
 		balloon_alert(src, "already perched!")
 		return FALSE
 
-	if(ishuman(target))
-		return perch_on_human(target)
+	if (iszulo(target))
+		balloon_alert(src, "can't perch on them!")
+		return FALSE
+
+	if (ishuman(target))
+		return begin_perching(target)
+
+	if (!ishuman(target))
+		return FALSE
 
 	forceMove(get_turf(target))
-	toggle_perched(perched = TRUE)
-	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(after_move))
+	perch_toggle(perched = TRUE)
+	RegisterSignal(src, COMSIG_MOVABLE_MOVED, PROC_REF(after_perch))
 	return TRUE
 
-/mob/living/proc/after_move(atom/source)
+/mob/living/proc/after_perch(atom/source)
 	SIGNAL_HANDLER
 
 	UnregisterSignal(src, COMSIG_MOVABLE_MOVED)
-	toggle_perched(perched = FALSE)
+	perch_toggle(perched = FALSE)
 
-/mob/living/proc/perch_on_human(mob/living/carbon/human/target)
-	if(LAZYLEN(target.buckled_mobs) >= target.max_buckled_mobs)
+/mob/living/proc/begin_perching(mob/living/carbon/human/target)
+	if (LAZYLEN(target.buckled_mobs) >= target.max_buckled_mobs)
 		balloon_alert(src, "can't perch on them!")
 		return FALSE
 
 	forceMove(get_turf(target))
-	if(!target.buckle_mob(src, TRUE))
+	if (!target.buckle_mob(src, TRUE))
 		return FALSE
 
+	if (HAS_TRAIT(src, TRAIT_MOVE_FLYING))
+		src.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+
 	to_chat(src, span_notice("You sit on [target]'s shoulder."))
-	toggle_perched(perched = TRUE)
-	RegisterSignal(src, COMSIG_LIVING_SET_BUCKLED, PROC_REF(on_unbuckle))
+	perch_toggle(perched = TRUE)
+	src.icon_state = "[src.base_icon_state]_perched"
+	RegisterSignal(src, COMSIG_LIVING_SET_BUCKLED, PROC_REF(perch_unbuckle))
 	return TRUE
 
-/mob/living/proc/on_unbuckle(mob/living/source, atom/movable/new_buckled)
+/mob/living/proc/perch_unbuckle(mob/living/source, atom/movable/new_buckled)
 	SIGNAL_HANDLER
 
-	if(new_buckled)
+	if (new_buckled)
 		return
 	UnregisterSignal(src, COMSIG_LIVING_SET_BUCKLED)
-	toggle_perched(perched = FALSE)
+	perch_toggle(perched = FALSE)
 
-/mob/living/proc/toggle_perched(perched)
-	if(!perched)
-		REMOVE_TRAIT(src, TRAIT_PERCHED, PERCH_SOURCE)
+#define PERCH_SOURCE "perched"
+
+// Add/Remove offsets here if needed
+/mob/living/proc/perch_toggle(perched)
+	if (!perched)
+		REMOVE_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
 		remove_offsets(PERCH_SOURCE)
 	else
-		ADD_TRAIT(src, TRAIT_PERCHED, PERCH_SOURCE)
-		add_offsets(PERCH_SOURCE, y_add = 9)
+		ADD_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
+		add_offsets(PERCH_SOURCE)
 	update_appearance(UPDATE_ICON_STATE)
 
 #undef PERCH_SOURCE

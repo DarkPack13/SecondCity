@@ -1,9 +1,10 @@
 /mob/living/basic/bat
 	name = "Space Bat"
 	desc = "A rare breed of bat which roosts in spaceships, probably not vampiric."
-	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
-	icon_state = "bat_ground" // DARKPACK EDIT ADD - Icon Name Change
-	icon_living = "bat_ground" // DARKPACK EDIT ADD - Icon Name Change
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
+	base_icon_state = "bat" // DARKPACK EDIT ADD - ICON SOURCE CHANGE
+	icon_state = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
+	icon_living = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
 	icon_dead = "bat_dead"
 	icon_gib = "bat_dead"
 
@@ -40,9 +41,9 @@
 	AddElement(/datum/element/ai_retaliate)
 	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
 	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT) // DARKPACK EDIT ADD - FLYING
-	//____register_verb_argupdate_icon(UPDATE_ICON) // DARKPACK EDIT ADD - FLYING
 	icon_state = "bat" // DARKPACK EDIT ADD - FLYING
-	GRANT_ACTION(/datum/action/innate/togglecorvidflight) // DARKPACK EDIT ADD - FLYING
+	GRANT_ACTION(/datum/action/innate/toggleflight) // DARKPACK EDIT ADD - FLYING
+	ADD_TRAIT(src, TRAIT_CAN_MOUNT_HUMANS, INNATE_TRAIT) // DARKPACK EDIT ADD - PERCHING
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -54,20 +55,20 @@
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
 
-// DARKPACK EDIT ADD START - FLIGHT
+// DARKPACK EDIT ADD START - FLYING
 /mob/living/basic/corvid/update_icon_state()
 	. = ..()
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		icon_state = "bat"
 
-/datum/action/innate/togglecorvidflight
+/datum/action/innate/toggleflight
 	name = "Toggle Flight"
 	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
 	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
 	button_icon_state = "fly"
 
-/datum/action/innate/togglecorvidflight/Trigger(mob/clicker, trigger_flags)
+/datum/action/innate/toggleflight/Trigger(mob/clicker, trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -78,15 +79,25 @@
 	if (HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
 		to_chat(bat, span_notice("You settle gently back onto the ground..."))
 		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-		bat.icon_state = "bat_ground" // DARKPACK EDIT ADD - Flying
+		bat.icon_state = "bat_walking"
 	else
 		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
 		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-		bat.icon_state = "bat" // DARKPACK EDIT ADD - Flying
-// DARKPACK EDIT ADD END - FLIGHT
+		bat.buckled.unbuckle_mob(bat)
+		bat.icon_state = "bat_flying"
+// DARKPACK EDIT ADD END - FLYING
 
-// DARKPACK EDIT ADD START - Shoulder Perching
-/mob/living/basic/parrot/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+// DARKPACK EDIT ADD START - PERCHING
+/mob/living/basic/bat/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	. = ..()
-	if(!start_perching(over))
+	if(!perch(over))
 		balloon_alert(user, "not a perching spot!")
+
+/datum/component/riding/creature/bat/get_rider_offsets_and_layers(pass_index, mob/offsetter)
+	return list(
+		TEXT_NORTH = list( 0, 0, MOB_BELOW_PIGGYBACK_LAYER),
+		TEXT_SOUTH = list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_EAST =  list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_WEST =  list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+	)
+// DARKPACK EDIT ADD END - PERCHING

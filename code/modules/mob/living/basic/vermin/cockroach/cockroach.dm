@@ -1,9 +1,9 @@
 /mob/living/basic/cockroach
 	name = "cockroach"
 	desc = "This station is just crawling with bugs."
-	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - Icon Source Change
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "cockroach"
-	icon_dead = "cockroach_dead"  // DARKPACK EDIT ADD - Icon Name Change
+	icon_dead = "cockroach_dead"  // DARKPACK EDIT ADD - ICON NAME CHANGE
 	density = FALSE
 	mob_biotypes = MOB_ORGANIC|MOB_BUG
 	mob_size = MOB_SIZE_TINY
@@ -96,7 +96,7 @@
 	name = "bloodroach"
 	desc = "This cockroach has gorged itself on maintenance blood, and has a glistening red sheen to its fatty carapace. Incredibly disgusting."
 	icon_state = "bloodroach"
-	icon_dead = "bloodroach_dead"  // DARKPACK EDIT ADD - Icon Name Change
+	icon_dead = "bloodroach_dead"  // DARKPACK EDIT ADD - ICON NAME CHANGE
 	health = 3
 	maxHealth = 3 // Wow!!
 

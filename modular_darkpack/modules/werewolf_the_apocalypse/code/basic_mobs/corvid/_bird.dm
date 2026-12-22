@@ -41,7 +41,7 @@
 /mob/living/basic/corvid/Initialize(mapload)
 	. = ..()
 	add_verb(src, /mob/living/proc/toggle_resting)
-	GRANT_ACTION(/datum/action/innate/togglecorvidflight)
+	GRANT_ACTION(/datum/action/innate/toggleflight)
 	AddElement(/datum/element/ai_retaliate) // Birds dont forget
 	AddElement(/datum/element/pet_bonus, "caw")
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
@@ -75,14 +75,14 @@
 	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
 	. += emissive_overlay
 
-/datum/action/innate/togglecorvidflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
+/datum/action/innate/toggleflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
 	name = "Toggle Flight"
 	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
 	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
 	button_icon_state = "fly"
 
-/datum/action/innate/togglecorvidflight/Trigger(mob/clicker, trigger_flags)
+/datum/action/innate/toggleflight/Trigger(mob/clicker, trigger_flags)
 	. = ..()
 	if(!.)
 		return

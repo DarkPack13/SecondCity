@@ -3,3 +3,4 @@
 #define is_sabbatist(job_type) (istype(job_type, /datum/job/vampire/sabbatpack) || istype(job_type, /datum/job/vampire/sabbatpriest) || istype(job_type, /datum/job/vampire/sabbatductus))
 #define is_sabbat_priest(job_type) (istype(job_type, /datum/job/vampire/sabbatpriest))
 #define is_sabbat_ductus(job_type) (istype(job_type, /datum/job/vampire/sabbatductus))
+#define iszulo(A) (istype(A, /datum/species/tzimisce_zulo_form))
