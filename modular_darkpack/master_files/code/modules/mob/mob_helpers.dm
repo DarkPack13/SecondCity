@@ -47,7 +47,6 @@
 
 	to_chat(src, span_notice("You sit on [target]'s shoulder."))
 	perch_toggle(perched = TRUE)
-	src.icon_state = "[src.icon_state]_perched"
 	RegisterSignal(src, COMSIG_LIVING_SET_BUCKLED, PROC_REF(perch_unbuckle))
 	return TRUE
 
