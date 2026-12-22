@@ -22,7 +22,7 @@
 	)
 
 /datum/discipline_power/fortitude/post_gain(post_gain_applied)
-	if(!post_gain_applied && CONFIG_GET(string/discipline_dots))
+	if(!post_gain_applied && CONFIG_GET(flag/discipline_dots))
 		owner.st_add_stat_mod(STAT_STAMINA, level, "Fortitude")
 
 /datum/discipline_power/fortitude/post_loss()

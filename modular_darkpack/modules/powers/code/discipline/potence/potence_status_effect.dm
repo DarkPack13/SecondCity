@@ -37,7 +37,7 @@
 	. = ..()
 
 	owner.st_remove_auto_successes(STAT_STRENGTH, "Potence")
-	if(CONFIG_GET(string/discipline_dots))
+	if(CONFIG_GET(flag/discipline_dots))
 		owner.st_add_stat_mod(STAT_STRENGTH, level, "Potence")
 
 	for(var/datum/weakref/limb_weakref in affected_bodyparts)
