@@ -98,7 +98,7 @@
 		return CONTEXTUAL_SCREENTIP_SET
 
 /obj/item/gun/ballistic/rocketlauncher/darkpack/budget
-	name = "\improper Type 69 RPG"
+	name = "\improper Type 69 RPG" //This is apparently what the chinese version of the RPG-7 is called, dont look at me
 	desc = "A reusable rocket propelled grenade launcher. An arrow pointing toward the front of the launcher \
 		alongside the words \"Front Toward Enemy\" are printed on the tube."
 
@@ -144,7 +144,7 @@
 
 /obj/item/ammo_casing/rocket/darkpack/antipersonal
 	name = "Anti-Personal 'Rocket'"
-	desc = "A dubiously sourced rocket with exposed wiring.. apparently the poor construction gives excellent fragmentation"
+	desc = "A dubiously sourced rocket with exposed wiring.. apparently the poor construction material gives excellent fragmentation"
 	icon_state = "exp_chn"
 	projectile_type = /obj/projectile/bullet/darkpack/vamprocket/ap
 
