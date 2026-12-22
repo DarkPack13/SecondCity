@@ -23,8 +23,12 @@
 	toggled = TRUE
 	duration_length = 1 TURNS
 
+	ttrpg_sources = list(
+		/datum/source_book/vtm20 = 192,
+	)
+
 /datum/discipline_power/potence/post_gain(post_gain_applied)
-	if(!post_gain_applied)
+	if(!post_gain_applied && CONFIG_GET(string/discipline_dots))
 		owner.st_add_stat_mod(STAT_STRENGTH, level, "Potence")
 
 /datum/discipline_power/potence/post_loss()

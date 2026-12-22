@@ -120,6 +120,9 @@ DISCIPLINE_TEACHING 0
 ## 3 - Night Extension votes are not called.
 NIGHT_EXTENSION_VOTING 0
 
+## Comment out to prevent Disciplines (Fortitude, Potence, Celerity) from giving additional dice rolls.
+DISCIPLINE_DOTS
+
 ## Configs how long between full moons. Defaults to realtime (default: 29.530588)
 LUNAR_CYCLE_INTERVAL 29.530588
 

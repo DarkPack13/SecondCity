@@ -36,3 +36,6 @@
 	integer = TRUE
 	min_val = EXTEND_NIGHT_PLAYER
 	max_val = EXTEND_NIGHT_DISABLED
+
+/datum/config_entry/flag/discipline_dots
+	default = TRUE

@@ -17,6 +17,17 @@
 	activate_sound = 'modular_darkpack/modules/powers/sounds/celerity_activate.ogg'
 	deactivate_sound = 'modular_darkpack/modules/powers/sounds/celerity_deactivate.ogg'
 
+	ttrpg_sources = list(
+		/datum/source_book/vtm20 = 142,
+	)
+
+/datum/discipline_power/celerity/post_gain(post_gain_applied)
+	if(!post_gain_applied && CONFIG_GET(string/discipline_dots))
+		owner.st_add_stat_mod(STAT_DEXTERITY, level, "Celerity")
+
+/datum/discipline_power/celerity/post_loss()
+	owner.st_remove_stat_mod(STAT_DEXTERITY, "Celerity")
+
 /datum/discipline_power/celerity/proc/temporis_explode(datum/source, datum/discipline_power/power, atom/target)
 	SIGNAL_HANDLER
 
@@ -58,10 +69,6 @@
 	UnregisterSignal(owner, COMSIG_POWER_PRE_ACTIVATION)
 	owner.remove_status_effect(/datum/status_effect/celerity/one)
 
-/datum/discipline_power/celerity/one/post_gain(post_gain_applied)
-	if(!post_gain_applied)
-		owner.st_add_stat_mod(STAT_DEXTERITY, 1, "Celerity")
-
 //CELERITY 2
 /datum/discipline_power/celerity/two
 	name = "Celerity 2"
@@ -90,10 +97,6 @@
 
 	UnregisterSignal(owner, COMSIG_POWER_PRE_ACTIVATION)
 	owner.remove_status_effect(/datum/status_effect/celerity/two)
-
-/datum/discipline_power/celerity/two/post_gain(post_gain_applied)
-	if(!post_gain_applied)
-		owner.st_add_stat_mod(STAT_DEXTERITY, 2, "Celerity")
 
 //CELERITY 3
 /datum/discipline_power/celerity/three
@@ -124,10 +127,6 @@
 	UnregisterSignal(owner, COMSIG_POWER_PRE_ACTIVATION)
 	owner.remove_status_effect(/datum/status_effect/celerity/three)
 
-/datum/discipline_power/celerity/three/post_gain(post_gain_applied)
-	if(!post_gain_applied)
-		owner.st_add_stat_mod(STAT_DEXTERITY, 3, "Celerity")
-
 //CELERITY 4
 /datum/discipline_power/celerity/four
 	name = "Celerity 4"
@@ -157,10 +156,6 @@
 	UnregisterSignal(owner, COMSIG_POWER_PRE_ACTIVATION)
 	owner.remove_status_effect(/datum/status_effect/celerity/four)
 
-/datum/discipline_power/celerity/four/post_gain(post_gain_applied)
-	if(!post_gain_applied)
-		owner.st_add_stat_mod(STAT_DEXTERITY, 4, "Celerity")
-
 //CELERITY 5
 /datum/discipline_power/celerity/five
 	name = "Celerity 5"
@@ -189,7 +184,3 @@
 
 	UnregisterSignal(owner, COMSIG_POWER_PRE_ACTIVATION)
 	owner.remove_status_effect(/datum/status_effect/celerity/five)
-
-/datum/discipline_power/celerity/five/post_gain(post_gain_applied)
-	if(!post_gain_applied)
-		owner.st_add_stat_mod(STAT_DEXTERITY, 5, "Celerity")

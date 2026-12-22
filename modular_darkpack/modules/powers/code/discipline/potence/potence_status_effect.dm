@@ -37,7 +37,8 @@
 	. = ..()
 
 	owner.st_remove_auto_successes(STAT_STRENGTH, "Potence")
-	owner.st_add_stat_mod(STAT_STRENGTH, level, "Potence")
+	if(CONFIG_GET(string/discipline_dots))
+		owner.st_add_stat_mod(STAT_STRENGTH, level, "Potence")
 
 	for(var/datum/weakref/limb_weakref in affected_bodyparts)
 		var/obj/item/bodypart/limb = limb_weakref.resolve()
