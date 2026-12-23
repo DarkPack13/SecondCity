@@ -14,7 +14,7 @@
 	)
 
 	alt_titles = list(
-		"Police Sergeant",
+		JOB_POLICE_SERGEANT,
 		"Police Supervisor",
 		"Training Officer",
 		"Detective",
@@ -27,10 +27,9 @@
 	description = "Enforce the law. Keep the officers in line. Follow what the Captain says."
 	minimum_masquerade = 0
 
-	known_contacts = list(
-		JOB_POLICE_CAPTAIN,
-		JOB_EMERGENCY_DISPATCHER
-	)
+/datum/job/vampire/police_sergeant/after_spawn(mob/living/spawned, client/player_client)
+	. = ..()
+	spawned.add_mob_memory(/datum/memory/key/police_login)
 
 /datum/outfit/job/vampire/police_sergeant
 	name = JOB_POLICE_SERGEANT
@@ -43,8 +42,12 @@
 	belt = /obj/item/storage/belt/holster/detective/darkpack/officer
 	id = /obj/item/card/police/sergeant
 	l_pocket = /obj/item/smartphone/police_sergeant
-	r_pocket = /obj/item/vamp/keys/police/secure
-	backpack_contents = list(/obj/item/card/credit=1, /obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/restraints/handcuffs = 1, /obj/item/melee/baton/vamp = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	r_pocket = /obj/item/storage/wallet/darkpack
+	backpack_contents = list(/obj/item/ammo_box/darkpack/c9mm = 1, /obj/item/restraints/handcuffs = 1, /obj/item/melee/baton/vamp = 1, /obj/item/storage/medkit/darkpack/ifak = 1, /obj/item/bodycam_upgrade = 1)
+	wallet_contents = list(
+		/obj/item/vamp/keys/police/secure,
+		/obj/item/card/credit = 1
+	)
 
 /datum/outfit/job/vampire/police_sergeant/post_equip(mob/living/carbon/human/H)
 	..()
