@@ -3,19 +3,6 @@
 		[
 			{
 				"type": "icon_state",
-				"icon_state": "butterfly",
-				"blend_mode": "overlay",
-				"color_ids": [1]
-			},
-			{
-				"type": "icon_state",
-				"icon_state": "butterfly_base",
-				"blend_mode": "overlay"
-			}
-		],
-		[
-			{
-				"type": "icon_state",
 				"icon_state": "butterfly_base",
 				"blend_mode": "overlay",
 				"color_ids": [1]
@@ -23,7 +10,8 @@
 			{
 				"type": "icon_state",
 				"icon_state": "butterfly_detail",
-				"blend_mode": "overlay"
+				"blend_mode": "overlay",
+				"color_ids": [1]
 			}
 		],
 		[
@@ -41,19 +29,6 @@
 		]
 	],
 	"butterfly_dead_colored": [
-		[
-			{
-				"type": "icon_state",
-				"icon_state": "butterfly_dead",
-				"blend_mode": "overlay",
-				"color_ids": [1]
-			},
-			{
-				"type": "icon_state",
-				"icon_state": "butterfly_dead_base",
-				"blend_mode": "overlay"
-			}
-		],
 		[
 			{
 				"type": "icon_state",

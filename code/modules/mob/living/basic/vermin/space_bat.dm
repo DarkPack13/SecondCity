@@ -60,11 +60,11 @@
 	if(stat == DEAD)
 		return
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
-		icon_state = "bat_flying"
+		icon_state = "bat"
 	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
 		icon_state = "bat_perched"
 	else
-		icon_state = "bat_ground"
+		icon_state = "bat_walking"
 
 /datum/action/innate/toggleflight
 	name = "Toggle Flight"
@@ -93,14 +93,25 @@
 // DARKPACK EDIT ADD START - PERCHING
 /mob/living/basic/bat/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	. = ..()
-	if(!perch(over))
-		balloon_alert(user, "not a perching spot!")
+	//if(!perch(over))
+	//	balloon_alert(user, "not a perching spot!")
+
+/* /datum/component/riding/creature/bat
+	other_unbuckle = CAN_DISARM_UNBUCKLE | CAN_FORCE_UNBUCKLE
 
 /datum/component/riding/creature/bat/get_rider_offsets_and_layers(pass_index, mob/offsetter)
 	return list(
-		TEXT_NORTH = list( 0, 0, MOB_BELOW_PIGGYBACK_LAYER),
-		TEXT_SOUTH = list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
-		TEXT_EAST =  list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
-		TEXT_WEST =  list( 0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_NORTH = list(0, 0),
+		TEXT_SOUTH = list(0, 0),
+		TEXT_EAST =  list(0, 0),
+		TEXT_WEST =  list(0, 0),
 	)
+
+/datum/component/riding/creature/bat/get_parent_offsets_and_layers(pass_index, mob/offsetter)
+	return list(
+		TEXT_NORTH = list(0, 0, MOB_BELOW_PIGGYBACK_LAYER),
+		TEXT_SOUTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_EAST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_WEST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+	)*/
 // DARKPACK EDIT ADD END - PERCHING

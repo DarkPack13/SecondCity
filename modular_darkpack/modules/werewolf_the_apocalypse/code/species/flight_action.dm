@@ -31,8 +31,6 @@
 
 /datum/action/innate/toggle_fera_flight/is_action_active(atom/movable/screen/movable/action_button/current_button)
 	. = ..()
-	if(!.)
-		return
 
 	var/mob/living/carbon/human/fera_mob = owner
 	if (fera_mob.resting == TRUE)

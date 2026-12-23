@@ -35,22 +35,23 @@
 
 /mob/living/proc/begin_perching(mob/living/carbon/human/target)
 	if (LAZYLEN(target.buckled_mobs) >= target.max_buckled_mobs)
-		balloon_alert(src, "can't perch on them!")
+		balloon_alert(src, "there's something in the way!")
 		return FALSE
 
 	forceMove(get_turf(target))
 	if (!target.buckle_mob(src, TRUE))
 		return FALSE
 
+	// Ground flyers if perched
 	if (HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		src.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 
 	to_chat(src, span_notice("You sit on [target]'s shoulder."))
 	perch_toggle(perched = TRUE)
-	RegisterSignal(src, COMSIG_LIVING_SET_BUCKLED, PROC_REF(perch_unbuckle))
+	RegisterSignal(src, COMSIG_LIVING_SET_BUCKLED, PROC_REF(perch_buckling))
 	return TRUE
 
-/mob/living/proc/perch_unbuckle(mob/living/source, atom/movable/new_buckled)
+/mob/living/proc/perch_buckling(mob/living/source, atom/movable/new_buckled)
 	SIGNAL_HANDLER
 
 	if (new_buckled)
@@ -64,9 +65,10 @@
 /mob/living/proc/perch_toggle(perched)
 	if (!perched)
 		REMOVE_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
-		remove_offsets(PERCH_SOURCE)
+		//remove_offsets(get_rider_offsets_and_layers)
 	else
 		ADD_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
+		//remove_offsets(/datum/component/riding/creature/human/get_rider_offsets_and_layers)
 		add_offsets(PERCH_SOURCE)
 	update_appearance(UPDATE_ICON_STATE)
 

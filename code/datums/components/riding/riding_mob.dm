@@ -292,6 +292,15 @@
 
 /datum/component/riding/creature/human/get_rider_offsets_and_layers(pass_index, mob/offsetter)
 	var/mob/living/carbon/human/seat = parent
+
+	// disable offsets for perched animals
+	if((HAS_TRAIT(offsetter, TRAIT_PARROT_PERCHED)))
+		return list(
+		TEXT_NORTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_SOUTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_EAST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		TEXT_WEST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
+		)
 	// fireman carry
 	if(seat.buckle_lying)
 		return list(
