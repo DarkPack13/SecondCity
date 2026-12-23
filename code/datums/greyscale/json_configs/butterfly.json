@@ -39,7 +39,8 @@
 			{
 				"type": "icon_state",
 				"icon_state": "butterfly_dead_detail",
-				"blend_mode": "overlay"
+				"blend_mode": "overlay",
+				"color_ids": [1]
 			}
 		],
 		[

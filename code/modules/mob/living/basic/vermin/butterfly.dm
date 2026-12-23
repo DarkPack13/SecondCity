@@ -47,14 +47,6 @@
 		return
 
 	if(!greyscale_colors)
-		// Generate a random valid lizard color for our plushie friend
-		var/butterfly_color = "#" + random_color()
-		var/list/butterfly_hsv = rgb2hsv(butterfly_color)
-
-		// If our color is too dark, use the classic green lizard plush color
-		if(butterfly_hsv[3] < 50)
-			butterfly_color = "#66ff33"
-
 		set_greyscale(colors = list(butterfly_color))
 // DARKPACK EDIT ADD END - ICON VARIETY
 
