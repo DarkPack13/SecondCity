@@ -1,7 +1,7 @@
 #define ui_zone_hud "WEST:6,SOUTH+5:-16"
 /atom/movable/screen/zone_hud
 	name = "zone"
-	icon = 'modular_darkpack/modules/areas/icons/zone_hud_small.dmi'
+	icon = 'modular_darkpack/modules/areas/icons/zone_hud.dmi'
 	icon_state = "masquerade"
 	alpha = 122
 	screen_loc = ui_zone_hud
