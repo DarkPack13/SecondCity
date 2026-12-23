@@ -48,6 +48,12 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
+"bn" = (
+/obj/effect/mapping_helpers/area_ambience_text{
+	text_to_load = "The scent of steel and salt singes at your nose as you step into the shipping yard."
+	},
+/turf/open/misc/dirt,
+/area/vtm/outside/supply)
 "bo" = (
 /obj/item/paper_bin,
 /obj/item/pen,
@@ -6611,7 +6617,7 @@ ik
 VQ
 HJ
 Fs
-Wa
+bn
 Wa
 bs
 Lb
