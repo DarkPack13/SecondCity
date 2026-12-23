@@ -88,72 +88,88 @@
 	icon_state = "album_blue"
 	persistence_id = "HoS"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/hos/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/rd
 	name = "photo album (Research Director)"
 	icon_state = "album_blue"
 	persistence_id = "RD"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/rd/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/hop
 	name = "photo album (Head of Personnel)"
 	icon_state = "album_blue"
 	persistence_id = "HoP"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/hop/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/captain
 	name = "photo album (Captain)"
 	icon_state = "album_blue"
 	persistence_id = "Captain"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/captain/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/cmo
 	name = "photo album (Chief Medical Officer)"
 	icon_state = "album_blue"
 	persistence_id = "CMO"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/cmo/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/qm
 	name = "photo album (Quartermaster)"
 	icon_state = "album_blue"
 	persistence_id = "QM"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/qm/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/ce
 	name = "photo album (Chief Engineer)"
 	icon_state = "album_blue"
 	persistence_id = "CE"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/ce/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/bar
 	name = "photo album (Bar)"
 	icon_state = "album_blue"
 	persistence_id = "bar"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/bar/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/syndicate
 	name = "photo album (Syndicate)"
@@ -165,18 +181,22 @@
 	icon_state = "album_blue"
 	persistence_id = "library"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/library/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/chapel
 	name = "photo album (Chapel)"
 	icon_state = "album_blue"
 	persistence_id = "chapel"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/chapel/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/listeningstation
 	name = "photo album (Listening Station)"
@@ -193,9 +213,11 @@
 	icon_state = "album_blue"
 	persistence_id = "prison"
 
+/* // DARKPACK EDIT REMOVAL
 /obj/item/storage/photo_album/prison/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/item/storage/photo_album/personal
 	icon_state = "album_green"

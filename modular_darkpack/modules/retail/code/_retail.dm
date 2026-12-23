@@ -19,6 +19,8 @@
 	// Equivlenet to products list if you dont need to pass args. Will likely phase out the evil news in our type path definitions
 	var/list/product_types = list()
 
+	var/ignore_maptest_required_map_items = FALSE
+
 /obj/structure/retail/Initialize(mapload)
 	. = ..()
 	if(owner_needed == TRUE)
@@ -29,6 +31,10 @@
 
 	if(take_area_name)
 		name = get_area_name(src, TRUE)
+
+	if(!ignore_maptest_required_map_items)
+		REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+		pass()
 
 /obj/structure/retail/proc/cleanup_owner()
 	SIGNAL_HANDLER

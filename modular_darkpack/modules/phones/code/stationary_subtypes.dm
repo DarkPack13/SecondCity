@@ -10,6 +10,10 @@
 	always_open = TRUE
 	default_sim_card_type = /obj/item/sim_card/landline
 
+/obj/item/smartphone/payphone/Initialize(mapload)
+	. = ..()
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+
 /obj/item/smartphone/payphone/attack_hand(mob/user, list/modifiers)
 	. = ..()
 	ui_interact(user)

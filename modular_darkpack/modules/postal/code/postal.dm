@@ -10,6 +10,10 @@
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
 	var/money = 0
 
+/obj/lettermachine/Initialize(mapload)
+	. = ..()
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+
 /obj/lettermachine/attack_hand(mob/living/user)
 	. = ..()
 	if(.)

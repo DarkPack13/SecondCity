@@ -1,4 +1,16 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/obj/item/smartphone/payphone,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
+"ab" = (
+/obj/lettermachine,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
+"ac" = (
+/obj/structure/fuelstation,
+/turf/open/misc/beach/vamp,
+/area/vtm/outside/pacificheights)
 "ad" = (
 /obj/effect/turf_decal/bordur{
 	dir = 4
@@ -8,6 +20,22 @@
 	},
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/outside/pacificheights)
+"ae" = (
+/obj/structure/table/countertop/red,
+/obj/structure/retail/occult{
+	pixel_x = -5;
+	pixel_y = -6
+	},
+/obj/item/paper_bin{
+	pixel_x = 9;
+	pixel_y = 8
+	},
+/obj/item/pen{
+	pixel_x = 8;
+	pixel_y = 7
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/shop)
 "ah" = (
 /obj/effect/turf_decal/bordur/corner,
 /turf/open/floor/plating/sidewalk,
@@ -48,12 +76,6 @@
 	},
 /turf/open/floor/plating/sidewalk,
 /area/vtm/outside/pacificheights)
-"bo" = (
-/obj/item/paper_bin,
-/obj/item/pen,
-/obj/structure/table/countertop/red,
-/turf/open/floor/plating/concrete,
-/area/vtm/interior/shop)
 "bp" = (
 /obj/effect/turf_decal/bordur,
 /obj/structure/roadsign/crosswalk,
@@ -1198,6 +1220,9 @@
 /area/vtm/outside/pacificheights)
 "sY" = (
 /obj/structure/table/countertop/black,
+/obj/structure/retail/antique{
+	dir = 8
+	},
 /turf/open/floor/plating/rough,
 /area/vtm/interior/shop)
 "tb" = (
@@ -1246,6 +1271,13 @@
 "tY" = (
 /turf/open/floor/plating/canal,
 /area/vtm/outside/pacificheights)
+"ue" = (
+/obj/structure/table/countertop/bacotell,
+/obj/structure/retail/coffee_shop{
+	dir = 1
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/shop/pharmacy)
 "uf" = (
 /obj/effect/turf_decal/bordur,
 /turf/open/floor/plating/sidewalk/poor,
@@ -1423,10 +1455,12 @@
 /area/vtm/interior/shop/pharmacy)
 "wE" = (
 /obj/structure/table/countertop/yellow,
+/obj/structure/retail/skate_shop,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/clothing_store)
 "wG" = (
 /obj/structure/table/countertop/green,
+/obj/structure/retail/music,
 /turf/open/floor/plating/concrete,
 /area/vtm/interior/shop/gasstation)
 "wK" = (
@@ -2853,6 +2887,13 @@
 /obj/effect/landmark/ert_shuttle_brief_spawn,
 /turf/open/floor/plating/asphalt,
 /area/vtm/outside/pacificheights)
+"RN" = (
+/obj/structure/table/countertop/bubway,
+/obj/structure/retail/deli{
+	dir = 1
+	},
+/turf/open/floor/plating/concrete,
+/area/vtm/interior/shop/bubway)
 "RP" = (
 /obj/effect/decal/cleanable/trash{
 	icon_state = "trash7"
@@ -5177,7 +5218,7 @@ gF
 id
 gF
 Fg
-NR
+aa
 cj
 ik
 VQ
@@ -5245,7 +5286,7 @@ gF
 On
 gF
 Fg
-NR
+aa
 OH
 OB
 VQ
@@ -5299,7 +5340,7 @@ MS
 zA
 NR
 iD
-bo
+ae
 et
 iD
 vj
@@ -5502,7 +5543,7 @@ GF
 eE
 oj
 kO
-wD
+ue
 NR
 NR
 NR
@@ -5573,7 +5614,7 @@ Ug
 FZ
 NR
 NR
-NR
+ab
 uH
 cd
 UX
@@ -5910,7 +5951,7 @@ GF
 Lm
 Si
 ma
-dZ
+RN
 NR
 NR
 NR
@@ -5981,7 +6022,7 @@ dZ
 dZ
 NR
 NR
-NR
+ac
 kP
 rm
 or
