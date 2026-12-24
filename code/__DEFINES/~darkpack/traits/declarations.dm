@@ -177,6 +177,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Mob has had atleast one tooth yanked out while having no method of regenerating it.
 #define TRAIT_TOOTH_PULLED "tooth_pulled"
 
+/// Used when something perches to apply correct offsets
+#define TRAIT_PERCH_ATTEMPT "perch_attempt"
+
 /// Sixth sense restricted to view range
 #define TRAIT_LOCAL_SIXTHSENSE "local_sixth_sense"
 /// If the mob can't have surgery done on it. See: Blood form Tzimisce

@@ -58,7 +58,7 @@
 /mob/living/basic/bat/update_icon_state()
 	. = ..()
 	if(stat == DEAD)
-		return
+		icon_state = icon_dead
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		icon_state = "bat"
 	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
@@ -87,14 +87,14 @@
 	else
 		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
 		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
-	bat.update_icon_state(UPDATE_ICON)
+	bat.update_icon(UPDATE_ICON)
 // DARKPACK EDIT ADD END - FLYING
 
 // DARKPACK EDIT ADD START - PERCHING
-/mob/living/basic/bat/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
+mob/living/basic/bat/mouse_drop_dragged(atom/over, mob/user, src_location, over_location, params)
 	. = ..()
-	//if(!perch(over))
-	//	balloon_alert(user, "not a perching spot!")
+	if(!perch(over))
+		return
 
 /* /datum/component/riding/creature/bat
 	other_unbuckle = CAN_DISARM_UNBUCKLE | CAN_FORCE_UNBUCKLE

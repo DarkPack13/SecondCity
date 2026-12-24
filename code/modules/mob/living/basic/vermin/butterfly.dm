@@ -47,6 +47,7 @@
 		return
 
 	if(!greyscale_colors)
+		var/butterfly_color = "#" + random_color()
 		set_greyscale(colors = list(butterfly_color))
 // DARKPACK EDIT ADD END - ICON VARIETY
 

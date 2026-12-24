@@ -15,6 +15,7 @@
 	response_disarm_simple = "gently push aside"
 	response_harm_continuous = "pecks"
 	response_harm_simple = "peck"
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 	attack_verb_continuous = "pecks"
 	attack_verb_simple = "peck"
 	friendly_verb_continuous = "headbutts"
@@ -175,6 +176,17 @@
 /mob/living/basic/corvid/crow
 	name = "crow"
 	desc = "Unlike a raven, it has a fan shaped tail."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi'
+	icon_state = "crow"
+	icon_living = "crow"
+	icon_dead = "crow"
+	sprite_color = "crow"
+
+/mob/living/basic/corvid/crow/update_overlays()
+	. = ..()
+
+	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
+	. += emissive_overlay
 
 /mob/living/basic/corvid/raven
 	name = "raven"
@@ -182,7 +194,3 @@
 	verb_say = "gronks"
 	verb_exclaim = "gronks"
 	speak_emote = list("gronks")
-
-/mob/living/basic/corvid/raven/Initialize(mapload)
-	. = ..()
-	update_transform(1.2)
