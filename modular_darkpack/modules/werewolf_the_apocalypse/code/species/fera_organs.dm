@@ -108,3 +108,34 @@
 
 /obj/item/organ/tongue/fera/beast/get_possible_languages()
 	return list(/datum/language/garou_tongue, /datum/language/primal_tongue)
+
+// Corax with Cawcaphony get language permissions again
+/obj/item/organ/tongue/fera/corvid_cawcaphony
+	name = "corvid tongue"
+	disliked_foodtypes = GROSS | CLOTH
+
+obj/item/organ/tongue/fera/corvid_cawcaphony/get_possible_languages()
+	return ..() + list(/datum/language/garou_tongue, /datum/language/primal_tongue)
+
+// Feral Corax go caw caw
+/obj/item/organ/vocal_cords/corvid
+	name = "corvid vocal cords"
+	desc = "When."
+	spans = "reallybig"
+	verb_say = list("gronks", "clicks", "croaks", "warbles")
+	verb_ask = "gronks inquisitively"
+	verb_exclaim = "gronks"
+	verb_yell = "shrieks"
+
+/obj/item/organ/vocal_cords/corvid/handle_speech(message)
+	//if(prob(25))
+	var/msg = span_resonate("[span_name("[owner.real_name]")] [verb_say], \"[message]\"")
+	for(var/player in GLOB.player_list)
+		if(iscarbon(player))
+			var/mob/living/carbon/speaker = player
+			if(speaker.get_organ_slot(ORGAN_SLOT_VOICE))
+				playsound(owner, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg', 50, vary = TRUE)
+				to_chat(speaker, msg, type = MESSAGE_TYPE_LOCALCHAT, avoid_highlighting = speaker == owner)
+		else if(isobserver(player))
+			var/link = FOLLOW_LINK(player, owner)
+			to_chat(player, "[link] [msg]", type = MESSAGE_TYPE_LOCALCHAT)

@@ -392,7 +392,20 @@
 		var/datum/action/innate/toggle_fera_flight/ability = new(human_who_gained_species)
 		ability.Grant(human_who_gained_species)
 		human_who_gained_species.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling) //TRAIT_ADVANCEDTOOLUSER
-		human_who_gained_species.AddElementTrait(TRAIT_DISCOORDINATED_TOOL_USER, INNATE_TRAIT)
+		// Tool Usage
+		ADD_TRAIT(human_who_gained_species, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
+		ADD_TRAIT(human_who_gained_species, TRAIT_NOGUNS, INNATE_TRAIT)
+		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
+		// Crow Voice
+		var/obj/item/organ/vocal_cords/corvid/corvid_cords = new()
+		corvid_cords.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
+		// Apply corvid tongue to corax with Cawcaphony
+		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
+			var/tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
+			if(!tongue)
+				return
+			var/obj/item/organ/tongue/fera/corvid_cawcaphony/caw_tongue = new()
+			caw_tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 
 /datum/species/human/shifter/feral/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	. = ..()
@@ -401,7 +414,19 @@
 
 	if(HAS_TRAIT(human, TRAIT_FERA_FLIGHT))
 		REMOVE_TRAIT(human, TRAIT_WADDLING, INNATE_TRAIT)
-		REMOVE_TRAIT(human, TRAIT_DISCOORDINATED_TOOL_USER, INNATE_TRAIT)
+		// Tool Usage
+		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
+		REMOVE_TRAIT(human, TRAIT_NOGUNS, INNATE_TRAIT)
+		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
+		var/obj/item/organ/vocal_cords/corvid/corvid_cords = human.get_organ_slot(ORGAN_SLOT_VOICE)
+		corvid_cords.Remove(human, TRUE, DELETE_IF_REPLACED)
+		// If we have a tongue, switch our bird tongue back to the correct tongue
+		if(HAS_TRAIT(human, TRAIT_CAWCAPHONY))
+			var/tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
+			if(!tongue)
+				return
+			var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
+			restored_tongue.Insert(human, TRUE)
 
 
 /datum/movespeed_modifier/shifter

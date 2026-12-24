@@ -295,7 +295,7 @@
 
 	// Disable offsets for perched animals, default positioning.
 	if (HAS_TRAIT(offsetter, TRAIT_PARROT_PERCHED) || HAS_TRAIT(offsetter, TRAIT_PERCH_ATTEMPT))
-		return perching_offsets_and_layers()
+		return offsetter.perching_offset()
 	// fireman carry
 	if(seat.buckle_lying)
 		return list(
