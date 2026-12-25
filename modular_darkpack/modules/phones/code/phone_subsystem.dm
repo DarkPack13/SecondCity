@@ -1,3 +1,5 @@
+#define PERSISTENT_PHONES_SAVE_PATH "data/persistent_phones.json"
+
 /**
  * Subsystem that is responsible for handling the phone system.
  * Generates a list of all phone numbers roundstart and lists them respectively to who needs them.
@@ -6,6 +8,8 @@ SUBSYSTEM_DEF(phones)
 	name = "Phones"
 	ss_flags = SS_NO_FIRE|SS_NO_INIT
 
+	///List of all persistent phone numbers.
+	var/list/persistent_phone_numbers
 	// Seven digits, always start with 5
 	var/list/assigned_phone_numbers = list()
 	// List of frequencies in use
@@ -66,3 +70,34 @@ SUBSYSTEM_DEF(phones)
 		if(sim_card.phone_number == phone_number)
 			gotten_sim_card = sim_card
 	return gotten_sim_card?.phone_weakref?.resolve()
+
+/datum/controller/subsystem/phones/proc/load_persistent_numbers()
+	if(persistent_phone_numbers)
+		return
+	persistent_phone_numbers = list()
+	var/datum/json_savefile/phone_savefile = new /datum/json_savefile(PERSISTENT_PHONES_SAVE_PATH)
+	var/list/saved = phone_savefile.get_entry("taken")
+	if(saved)
+		for(var/number in saved)
+			persistent_phone_numbers[number] = TRUE
+
+/datum/controller/subsystem/phones/proc/reserve_persistent_number(number)
+	load_persistent_numbers()
+	persistent_phone_numbers[number] = TRUE
+	var/datum/json_savefile/phone_savefile = new /datum/json_savefile(PERSISTENT_PHONES_SAVE_PATH)
+	phone_savefile.set_entry("taken", persistent_phone_numbers)
+	phone_savefile.save()
+
+/datum/controller/subsystem/phones/proc/generate_persistent_number()
+	load_persistent_numbers()
+	for(var/attempt in 1 to 50)
+		var/candidate = random_number()
+		if(persistent_phone_numbers[candidate])
+			continue
+		if(candidate in assigned_phone_numbers)
+			continue
+		reserve_persistent_number(candidate)
+		return candidate
+	CRASH("Failed to generate a unique persistent phone number after 50 attempts.")
+
+#undef PERSISTENT_PHONES_SAVE_PATH
