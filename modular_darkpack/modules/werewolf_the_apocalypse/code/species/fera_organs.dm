@@ -109,33 +109,61 @@
 /obj/item/organ/tongue/fera/beast/get_possible_languages()
 	return list(/datum/language/garou_tongue, /datum/language/primal_tongue)
 
-// Corax with Cawcaphony get language permissions again
-/obj/item/organ/tongue/fera/corvid_cawcaphony
-	name = "corvid tongue"
+/// Corax Tongues //
+
+// Basic Corax tongue
+/obj/item/organ/tongue/fera/advanced_corvid/basic_corvid
+
+/// Apply corvid-tongue to messages said in non-exempt languages
+/obj/item/organ/tongue/fera/advanced_corvid/basic_corvid/modify_speech(datum/source, list/speech_args)
+
+	var/message = speech_args[SPEECH_MESSAGE]
+	if(message[1] != "*")
+
+		// Make a list of words from the sentence
+		var/list/message_word_list = splittext(message, " ")
+		var/list/message_words = list()
+		for(var/word in message_word_list)
+			word = LOWER_TEXT(word)
+			message_words += word ? word : FALSE
+
+		// Pick 3-5 of the words in the message and take a backup of the message itself, words under this pass through as normal
+		var/word_amount = rand(2, 4)
+		var/list/original_message_order = message_words.Copy()
+		var/list/drawn_words = list()
+		for(var/word_draw in 1 to word_amount)
+			drawn_words += pick_n_take(message_words)
+
+		// Remove extra spaces
+		message = replacetext(message, regex(@"(\s+)", "g"), " ")
+		// Ensure the selected words are still in their original order
+		drawn_words = original_message_order & drawn_words
+
+		// Make the new message and caw
+		message = drawn_words.Join(" ")
+		message = capitalize(message)
+		speech_args[SPEECH_MESSAGE] = message
+		playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
+		. = ..()
+
+// Advanced Corax tongue for Cawcophany
+/obj/item/organ/tongue/fera/advanced_corvid
+	name = "corvid beak"
+	attack_verb_continuous = list("pecks", "stabs")
+	attack_verb_simple = list("peck", "stab")
+	say_mod = "gronks"
 	disliked_foodtypes = GROSS | CLOTH
+	modifies_speech = TRUE
+	emote_sounds = list(
+		/datum/emote/living/scream::key = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg',
+		/datum/emote/living/carbon/cry::key = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cry.ogg',
+		/datum/emote/living/laugh::key = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg',
+	)
 
-obj/item/organ/tongue/fera/corvid_cawcaphony/get_possible_languages()
-	return ..() + list(/datum/language/garou_tongue, /datum/language/primal_tongue)
-
-// Feral Corax go caw caw
-/obj/item/organ/vocal_cords/corvid
-	name = "corvid vocal cords"
-	desc = "When."
-	spans = "reallybig"
-	verb_say = list("gronks", "clicks", "croaks", "warbles")
-	verb_ask = "gronks inquisitively"
-	verb_exclaim = "gronks"
-	verb_yell = "shrieks"
-
-/obj/item/organ/vocal_cords/corvid/handle_speech(message)
-	//if(prob(25))
-	var/msg = span_resonate("[span_name("[owner.real_name]")] [verb_say], \"[message]\"")
-	for(var/player in GLOB.player_list)
-		if(iscarbon(player))
-			var/mob/living/carbon/speaker = player
-			if(speaker.get_organ_slot(ORGAN_SLOT_VOICE))
-				playsound(owner, 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg', 50, vary = TRUE)
-				to_chat(speaker, msg, type = MESSAGE_TYPE_LOCALCHAT, avoid_highlighting = speaker == owner)
-		else if(isobserver(player))
-			var/link = FOLLOW_LINK(player, owner)
-			to_chat(player, "[link] [msg]", type = MESSAGE_TYPE_LOCALCHAT)
+/// Do not apply our corvid-tongue to our Fera languages
+/obj/item/organ/tongue/fera/advanced_corvid/should_modify_speech(datum/source, list/speech_args)
+	var/static/list/corax_speech_exemptions = list(/datum/language/garou_tongue, /datum/language/primal_tongue)
+	speech_args[SPEECH_SPANS] |= SPAN_YELL && SPAN_ITALICS
+	if(speech_args[SPEECH_LANGUAGE] in corax_speech_exemptions)
+		return FALSE
+	. = ..()

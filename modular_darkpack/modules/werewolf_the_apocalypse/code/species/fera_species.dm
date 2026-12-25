@@ -397,15 +397,16 @@
 		ADD_TRAIT(human_who_gained_species, TRAIT_NOGUNS, INNATE_TRAIT)
 		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
 		// Crow Voice
-		var/obj/item/organ/vocal_cords/corvid/corvid_cords = new()
-		corvid_cords.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
-		// Apply corvid tongue to corax with Cawcaphony
+		// Apply corvid tongues
+		var/tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
+		if(!tongue)
+			return
 		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
-			var/tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
-			if(!tongue)
-				return
-			var/obj/item/organ/tongue/fera/corvid_cawcaphony/caw_tongue = new()
-			caw_tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
+			var/obj/item/organ/tongue/fera/advanced_corvid/tongue = new()
+			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
+		else
+			var/obj/item/organ/tongue/fera/advanced_corvid/basic_corvid/tongue = new()
+			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 
 /datum/species/human/shifter/feral/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	. = ..()
@@ -418,15 +419,12 @@
 		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
 		REMOVE_TRAIT(human, TRAIT_NOGUNS, INNATE_TRAIT)
 		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
-		var/obj/item/organ/vocal_cords/corvid/corvid_cords = human.get_organ_slot(ORGAN_SLOT_VOICE)
-		corvid_cords.Remove(human, TRUE, DELETE_IF_REPLACED)
-		// If we have a tongue, switch our bird tongue back to the correct tongue
-		if(HAS_TRAIT(human, TRAIT_CAWCAPHONY))
-			var/tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
-			if(!tongue)
-				return
-			var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
-			restored_tongue.Insert(human, TRUE)
+		// If we have a tongue, switch our corvid tongue back to the new intended tongue
+		var/tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
+		if(!tongue)
+			return
+		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
+		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
 
 
 /datum/movespeed_modifier/shifter

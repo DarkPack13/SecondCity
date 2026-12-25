@@ -28,6 +28,7 @@
 		/datum/language/garou_tongue = list(LANGUAGE_ATOM),
 	)
 	spoken_languages = list(
+		/datum/language/common = list(LANGUAGE_ATOM), // Absent unless the tongue is overriden.
 		/datum/language/primal_tongue = list(LANGUAGE_ATOM),
 		/datum/language/garou_tongue = list(LANGUAGE_ATOM), // Garou should be able to speak High Tongue in every form.
 	)

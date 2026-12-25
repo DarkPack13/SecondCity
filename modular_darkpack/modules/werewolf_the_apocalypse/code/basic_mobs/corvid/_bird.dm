@@ -173,6 +173,28 @@
 	vary = TRUE
 	sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg'
 
+/datum/emote/living/scream/corvid
+	key = "scream"
+	key_third_person = "shrieks"
+	message = "shrieks!"
+	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
+	vary = TRUE
+	sounds_by_mobtype = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
+
+	mob_type_allowed_typecache = /mob/living/basic/corvid
+	mob_type_blacklist_typecache = list()
+
+/datum/emote/living/laugh/corvid
+	key = "laugh"
+	key_third_person = "harks"
+	message = "harks!"
+	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
+	vary = TRUE
+	sounds_by_mobtype = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
+
+	mob_type_allowed_typecache = /mob/living/basic/corvid
+	mob_type_blacklist_typecache = list()
+
 /mob/living/basic/corvid/crow
 	name = "crow"
 	desc = "Unlike a raven, it has a fan shaped tail."
