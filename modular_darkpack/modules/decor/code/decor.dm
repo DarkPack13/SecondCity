@@ -30,8 +30,11 @@
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
 	icon_state = "gargoyle"
 	pixel_z = 8
-	layer = ABOVE_ALL_MOB_LAYER
+	layer = SIGN_LAYER
 	anchored = TRUE
+
+/obj/structure/gargoyle/overhead
+	layer = ABOVE_ALL_MOB_LAYER
 
 /obj/machinery/light/floor/lamppost
 	name = "lamppost"
