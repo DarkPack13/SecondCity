@@ -69,6 +69,5 @@
 		// W20 p. 290 - Werewolves dont take silver damage in breed form because they arent spirits
 		if(!shot_pup_splat.is_breed_form() || iscrinos(shot_pup))
 			shot_pup.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
-	else {
+	else
 		target.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
-	}
