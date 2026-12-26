@@ -282,15 +282,6 @@ Methuselah.”
 	if (target != owner)
 		to_chat(owner, span_notice("[target]'s mind begins to restructure itself; it shall open to you once more within 5 minutes."))
 
-// Radial Menu
-/datum/discipline_power/dementation/eyes_of_chaos/proc/display_select_menu(mob/living/carbon/human/target)
-	var/list/choices = update_choices(target)
-	var/chosen_option = show_radial_menu(owner, target, choices, target, radius = 36, tooltips = TRUE)
-	if(!chosen_option)
-		return FALSE
-	if(!do_after(owner, 2 TURNS, interaction_key = disc_interaction_key))
-		return FALSE
-
 #define OPTION_IMMORTAL_AGE "Immortal Age"
 #define OPTION_BIOLOGICAL_AGE "Biological Age"
 #define OPTION_CLAN "Clan"
@@ -357,6 +348,15 @@ Methuselah.”
 #define OPTION_STAKE_RESISTANCE "Stake Resistance" // Stake Resistance or Stake Immunity
 #define OPTION_FANGS "Fangs" // Dulled or Prominent Fangs
 #define OPTIONS_GOLCONDA "Golconda" // Whether they've attained Golconda
+
+// Radial Menu
+/datum/discipline_power/dementation/eyes_of_chaos/proc/display_select_menu(mob/living/carbon/human/target)
+	var/list/choices = update_choices(target)
+	var/chosen_option = show_radial_menu(owner, target, choices, target, radius = 36, tooltips = TRUE)
+	if(!chosen_option)
+		return FALSE
+	if(!do_after(owner, 2 TURNS, interaction_key = disc_interaction_key))
+		return FALSE
 
 	// Add options to the master list if conditions are met. "Information" will draw from "available_options".
 	var/list/available_options = list(OPTION_BIOLOGICAL_AGE, OPTION_WILLPOWER, OPTION_SPLAT, OPTION_CHARACTER_NAME)
@@ -506,6 +506,9 @@ Methuselah.”
 					if (OPTION_CLAN) // NOTE - Potentially expand to a unique message for all clans (that might take a while)
 						if (target.is_clan(/datum/subsplat/vampire_clan/caitiff))
 							message = "No bloodline can be distilled out of [target]... An absence of clan in a place where such is ever-important."
+						else if (target.is_clan(/datum/subsplat/vampire_clan/malkavian))
+							var/malk_stage = target?.client?.prefs.read_preference(/datum/preference/choiced/malkavian_development)
+							message = "Evidently, one of our own, [target] seems to be currently stuck as a [malk_stage]."
 						else if (target_kindred)
 							message = "Blood is thicker than water in this world; the [target.get_clan()] lineage seems to have made [target] their own."
 					if (OPTION_TRIBE) // NOTE - Potentially expand to a unique message for all tribes
