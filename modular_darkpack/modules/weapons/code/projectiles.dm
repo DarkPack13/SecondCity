@@ -17,7 +17,7 @@
 
 /obj/projectile/bullet/darkpack/vamp9mm/silver/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 2)
+	metal_weakness_damage(target, 2, WEAKNESS_SILVER)
 
 // .45 ACP
 /obj/projectile/bullet/darkpack/vamp45acp
@@ -37,7 +37,7 @@
 
 /obj/projectile/bullet/darkpack/vamp45acp/silver/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 3)
+	metal_weakness_damage(target, 3, WEAKNESS_SILVER)
 
 // .44 Magnum
 /obj/projectile/bullet/darkpack/vamp44
@@ -53,7 +53,7 @@
 
 /obj/projectile/bullet/darkpack/vamp44/silver/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 4)
+	metal_weakness_damage(target, 4, WEAKNESS_SILVER)
 
 // .50 BMG/AE
 /obj/projectile/bullet/darkpack/vamp50
@@ -97,7 +97,7 @@
 
 /obj/projectile/bullet/darkpack/vamp556mm/silver/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 2)
+	metal_weakness_damage(target, 2, WEAKNESS_SILVER)
 
 // 5.45x39mm
 /obj/projectile/bullet/darkpack/vamp545mm
@@ -140,7 +140,7 @@
 
 /obj/projectile/bullet/shotgun_slug/vamp/silver/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 3)
+	metal_weakness_damage(target, 3, WEAKNESS_SILVER)
 
 /obj/projectile/bullet/darkpack/rubber
 	name = "12g shotgun rubber shot"
@@ -233,7 +233,7 @@
 
 /obj/projectile/bullet/darkpack/vamp762x51mm/silver/on_hit(atom/target, blocked = FALSE, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 4)
+	metal_weakness_damage(target, 4, WEAKNESS_SILVER)
 
 /obj/projectile/bullet/darkpack/vamp75
 	name = ".75 ball"
@@ -248,4 +248,4 @@
 
 /obj/projectile/bullet/darkpack/vamp75/silver/on_hit(atom/target, blocked = FALSE, pierce_hit)
 	. = ..()
-	fera_silver_damage(target, 5) //Same as silver longsword; it's a solid silver ball. As the founding fathers intended.
+	metal_weakness_damage(target, 5, WEAKNESS_SILVER) //Same as silver longsword; it's a solid silver ball. As the founding fathers intended.

@@ -15,12 +15,24 @@
 	if(splat)
 		splat.adjust_gnosis(-1, TRUE)
 
-
-/obj/projectile/bullet/proc/fera_silver_damage(mob/living/carbon/human/target, dice = 0)
+//Used for things such as garou silver weakness, corax gold, or fae cold iron.
+/obj/projectile/bullet/proc/metal_weakness_damage(mob/living/carbon/human/target, dice = 0, weakness = WEAKNESS_SILVER)
 	if(!istype(target))
 		return
-	if(!HAS_TRAIT(target, TRAIT_SILVER_WEAKNESS))
-		return
+
+	switch(weakness)
+		if(WEAKNESS_SILVER)
+			if(!HAS_TRAIT(target, TRAIT_SILVER_WEAKNESS))
+				return
+		if(WEAKNESS_GOLD)
+			if(!HAS_TRAIT(target, TRAIT_GOLD_WEAKNESS))
+				return
+		if(WEAKNESS_IRON)
+			if(!HAS_TRAIT(target, TRAIT_COLD_IRON_WEAKNESS))
+				return
+		else
+			return
+
 	var/datum/splat/werewolf/shifter/shot_pup_splat = get_shifter_splat(target)
 	if(shot_pup_splat)
 		var/mob/living/carbon/human/shot_pup = target
@@ -29,12 +41,26 @@
 		if(!shot_pup_splat.is_breed_form() || iscrinos(shot_pup))
 			// IDK. This is might TTRPG inaccurate RN because i think it should acctaully convert ALL the damage to agg not just add some agg to it.
 			shot_pup.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
+	else
+		target.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
 
-/obj/item/proc/fera_silver_damage(mob/living/carbon/human/target, dice = 0, gnosis_damage = 0)
+/obj/item/proc/metal_weakness_damage(mob/living/carbon/human/target, dice = 0, weakness = WEAKNESS_SILVER, gnosis_damage = 0)
 	if(!istype(target))
 		return
-	if(!HAS_TRAIT(target, TRAIT_SILVER_WEAKNESS))
-		return
+
+	switch(weakness)
+		if(WEAKNESS_SILVER)
+			if(!HAS_TRAIT(target, TRAIT_SILVER_WEAKNESS))
+				return
+		if(WEAKNESS_GOLD)
+			if(!HAS_TRAIT(target, TRAIT_GOLD_WEAKNESS))
+				return
+		if(WEAKNESS_IRON)
+			if(!HAS_TRAIT(target, TRAIT_COLD_IRON_WEAKNESS))
+				return
+		else
+			return
+
 	var/datum/splat/werewolf/shifter/shot_pup_splat = get_shifter_splat(target)
 	if(shot_pup_splat)
 		var/mob/living/carbon/human/shot_pup = target
@@ -43,3 +69,6 @@
 		// W20 p. 290 - Werewolves dont take silver damage in breed form because they arent spirits
 		if(!shot_pup_splat.is_breed_form() || iscrinos(shot_pup))
 			shot_pup.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
+	else {
+		target
+	}

@@ -189,7 +189,7 @@
 
 /obj/item/claymore/longsword/keeper/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()
-	fera_silver_damage(target, 5, 1)
+	metal_weakness_damage(target, 5, WEAKNESS_SILVER, 1)
 
 /obj/item/melee/baseball_bat/vamp
 	name = "baseball bat"
