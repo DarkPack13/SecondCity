@@ -33,7 +33,7 @@
 	health = 300
 	mob_size = MOB_SIZE_SMALL
 
-/mob/living/basic/corvid/protean
+/mob/living/basic/corvid/crow/protean
 	maxHealth = 300
 	health = 300
 
@@ -45,7 +45,7 @@
 			possible_shapes += list(
 				/mob/living/basic/bear/vampire/protean,
 				/mob/living/basic/pet/dog/darkpack/protean,
-				/mob/living/basic/corvid/protean,
+				/mob/living/basic/corvid/crow/protean,
 			)
 
 /mob/living/basic/gangrel

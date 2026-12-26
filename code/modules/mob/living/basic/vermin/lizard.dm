@@ -7,6 +7,7 @@
 /mob/living/basic/lizard
 	name = "Lizard"
 	desc = "A cute tiny lizard."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "lizard"
 	icon_living = "lizard"
 	icon_dead = "lizard_dead"

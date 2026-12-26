@@ -1,0 +1,60 @@
+{
+	"butterfly_colored": [
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			},
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_detail",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			}
+		],
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			},
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_outline",
+				"blend_mode": "subtract"
+			}
+		]
+	],
+	"butterfly_dead_colored": [
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			},
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_detail",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			}
+		],
+		[
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_base",
+				"blend_mode": "overlay",
+				"color_ids": [1]
+			},
+			{
+				"type": "icon_state",
+				"icon_state": "butterfly_dead_outline",
+				"blend_mode": "subtract"
+			}
+		]
+	]
+}

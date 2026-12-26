@@ -133,9 +133,14 @@
 		if(check_chunky_fingers())
 			balloon_alert(src, "fingers are too big!")
 			return FALSE
+// DARKPACK EDIT CHANGE START - More applicable message for feral Corax
 	if(HAS_TRAIT(src, TRAIT_NOGUNS))
-		to_chat(src, span_warning("You can't bring yourself to use a ranged weapon!"))
-		return FALSE
+		if(get_corax_splat(src) && (HAS_TRAIT(src, TRAIT_FERA_FLIGHT)))
+			to_chat(src, span_warning("Your form is unable to handle firearms!"))
+		else
+			to_chat(src, span_warning("You can't bring yourself to use a ranged weapon!"))
+			return FALSE
+// DARKPACK EDIT CHANGE END - More applicable message for feral Corax
 
 /mob/living/carbon/human/proc/check_chunky_fingers()
 	if(HAS_TRAIT_NOT_FROM(src, TRAIT_CHUNKYFINGERS, RIGHT_ARM_TRAIT) && HAS_TRAIT_NOT_FROM(src, TRAIT_CHUNKYFINGERS, LEFT_ARM_TRAIT))

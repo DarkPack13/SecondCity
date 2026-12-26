@@ -9,7 +9,7 @@
 /mob/living/basic/rabbit
 	name = "rabbit"
 	desc = "The hippiest hop around."
-	icon = 'icons/mob/simple/rabbit.dmi'
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "rabbit_white"
 	icon_living = "rabbit_white"
 	icon_dead = "rabbit_white_dead"
@@ -32,7 +32,8 @@
 	attack_verb_simple = "kick"
 	butcher_results = list(/obj/item/food/meat/slab/grassfed = 1)
 	unsuitable_cold_damage = 0.5 // Cold damage is 0.5 here to account for low health on the rabbit.
-	unsuitable_heat_damage = 0.5 // Heat damage is 0.5 here to account for low health on the rabbit.
+	unsuitable_heat_damage = 0.5
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT // DARKPACK EDIT ADD - Resting
 	ai_controller = /datum/ai_controller/basic_controller/rabbit
 	/// passed to animal_varity as the prefix icon.
 	var/icon_prefix = "rabbit"
@@ -53,9 +54,11 @@
 	. = ..()
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/pet_bonus, "hop")
-	AddElement(/datum/element/animal_variety, icon_prefix, pick("brown", "black", "white"), TRUE)
+	AddElement(/datum/element/animal_variety, icon_prefix, pick("brown", "black", "white", "bella", "daisy"), TRUE)
 	AddElement(/datum/element/can_be_held)
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_RABBIT, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
+	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling) // DARKPACK EDIT ADD - Waddling :D
+	add_verb(src, /mob/living/proc/toggle_resting) // DARKPACK EDIT ADD - Loafing
 	if(prob(20)) // bunny
 		name = "bunny"
 
@@ -135,3 +138,19 @@
 			BB_SPEAK_CHANCE = 10,
 		),
 	)
+
+// DARKPACK EDIT START - Loafing
+/mob/living/basic/rabbit/update_resting()
+	. = ..()
+	if(stat == DEAD)
+		return
+	update_appearance(UPDATE_ICON_STATE)
+
+/mob/living/basic/rabbit/update_icon_state()
+	. = ..()
+	if(stat != DEAD)
+		if(resting)
+			icon_state = "[icon_living]_loaf"
+		else
+			icon_state = "[icon_living]"
+// DARKPACK EDIT END

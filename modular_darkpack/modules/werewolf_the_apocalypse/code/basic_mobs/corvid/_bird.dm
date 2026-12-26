@@ -15,6 +15,7 @@
 	response_disarm_simple = "gently push aside"
 	response_harm_continuous = "pecks"
 	response_harm_simple = "peck"
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 	attack_verb_continuous = "pecks"
 	attack_verb_simple = "peck"
 	friendly_verb_continuous = "headbutts"
@@ -41,16 +42,23 @@
 /mob/living/basic/corvid/Initialize(mapload)
 	. = ..()
 	add_verb(src, /mob/living/proc/toggle_resting)
-	GRANT_ACTION(/datum/action/innate/togglecorvidflight)
+	GRANT_ACTION(/datum/action/innate/toggleflight)
 	AddElement(/datum/element/ai_retaliate) // Birds dont forget
 	AddElement(/datum/element/pet_bonus, "caw")
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
 	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
 	update_appearance(UPDATE_ICON)
+	AddElementTrait(TRAIT_CORVID_TONGUE, INNATE_TRAIT, /datum/element/corvid_tongue)
 
 	// For bird crime (theft).
 	ai_controller.set_blackboard_key(BB_HOARD_LOCATION, get_turf(src))
 	AddElement(/datum/element/dextrous, can_throw = TRUE, hands_count = 1)
+
+/mob/living/basic/corvid/update_resting()
+	. = ..()
+	if(stat == DEAD)
+		return
+	update_appearance(UPDATE_ICON_STATE)
 
 /mob/living/basic/corvid/update_icon_state()
 	. = ..()
@@ -75,14 +83,14 @@
 	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
 	. += emissive_overlay
 
-/datum/action/innate/togglecorvidflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
+/datum/action/innate/toggleflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
 	name = "Toggle Flight"
 	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
 	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
 	button_icon_state = "fly"
 
-/datum/action/innate/togglecorvidflight/Trigger(mob/clicker, trigger_flags)
+/datum/action/innate/toggleflight/Trigger(mob/clicker, trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -172,9 +180,31 @@
 	vary = TRUE
 	sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg'
 
+
+/*datum/emote/living/laugh/get_sound(mob/living/user)
+	if(user == (/mob/living/basic/corvid))
+		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
+		return sound
+
+/datum/emote/living/scream/get_sound(mob/living/user)
+	if(user == (/mob/living/basic/corvid))
+		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
+		return sound*/
+
 /mob/living/basic/corvid/crow
 	name = "crow"
 	desc = "Unlike a raven, it has a fan shaped tail."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi'
+	icon_state = "crow"
+	icon_living = "crow"
+	icon_dead = "crow"
+	sprite_color = "crow"
+
+//mob/living/basic/corvid/crow/update_overlays()
+//	. = ..()
+
+//	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
+//	. += emissive_overlay
 
 /mob/living/basic/corvid/raven
 	name = "raven"
@@ -182,7 +212,3 @@
 	verb_say = "gronks"
 	verb_exclaim = "gronks"
 	speak_emote = list("gronks")
-
-/mob/living/basic/corvid/raven/Initialize(mapload)
-	. = ..()
-	update_transform(1.2)
