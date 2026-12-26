@@ -48,10 +48,17 @@
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
 	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
 	update_appearance(UPDATE_ICON)
+	AddElementTrait(TRAIT_CORVID_TONGUE, INNATE_TRAIT, /datum/element/corvid_tongue)
 
 	// For bird crime (theft).
 	ai_controller.set_blackboard_key(BB_HOARD_LOCATION, get_turf(src))
 	AddElement(/datum/element/dextrous, can_throw = TRUE, hands_count = 1)
+
+/mob/living/basic/corvid/update_resting()
+	. = ..()
+	if(stat == DEAD)
+		return
+	update_appearance(UPDATE_ICON_STATE)
 
 /mob/living/basic/corvid/update_icon_state()
 	. = ..()
@@ -173,27 +180,16 @@
 	vary = TRUE
 	sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg'
 
-/datum/emote/living/scream/corvid
-	key = "scream"
-	key_third_person = "shrieks"
-	message = "shrieks!"
-	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
-	vary = TRUE
-	sounds_by_mobtype = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
 
-	mob_type_allowed_typecache = /mob/living/basic/corvid
-	mob_type_blacklist_typecache = list()
+/*datum/emote/living/laugh/get_sound(mob/living/user)
+	if(user == (/mob/living/basic/corvid))
+		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
+		return sound
 
-/datum/emote/living/laugh/corvid
-	key = "laugh"
-	key_third_person = "harks"
-	message = "harks!"
-	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
-	vary = TRUE
-	sounds_by_mobtype = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
-
-	mob_type_allowed_typecache = /mob/living/basic/corvid
-	mob_type_blacklist_typecache = list()
+/datum/emote/living/scream/get_sound(mob/living/user)
+	if(user == (/mob/living/basic/corvid))
+		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
+		return sound*/
 
 /mob/living/basic/corvid/crow
 	name = "crow"
@@ -204,11 +200,11 @@
 	icon_dead = "crow"
 	sprite_color = "crow"
 
-/mob/living/basic/corvid/crow/update_overlays()
-	. = ..()
+//mob/living/basic/corvid/crow/update_overlays()
+//	. = ..()
 
-	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
-	. += emissive_overlay
+//	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
+//	. += emissive_overlay
 
 /mob/living/basic/corvid/raven
 	name = "raven"

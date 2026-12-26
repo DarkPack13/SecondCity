@@ -398,14 +398,14 @@
 		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
 		// Crow Voice
 		// Apply corvid tongues
-		var/tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
-		if(!tongue)
+		var/has_tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
+		if(!has_tongue)
 			return
 		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
-			var/obj/item/organ/tongue/fera/advanced_corvid/tongue = new()
+			var/obj/item/organ/tongue/fera/corvid/advanced/tongue = new()
 			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 		else
-			var/obj/item/organ/tongue/fera/advanced_corvid/basic_corvid/tongue = new()
+			var/obj/item/organ/tongue/fera/corvid/basic/tongue = new()
 			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 
 /datum/species/human/shifter/feral/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)

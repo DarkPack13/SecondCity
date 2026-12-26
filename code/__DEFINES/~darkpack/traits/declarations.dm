@@ -182,6 +182,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Used when something perches to apply correct offsets
 #define TRAIT_PERCH_ATTEMPT "perch_attempt"
 
+/// Given to those with corvid tongue to apply speech mods
+#define TRAIT_CORVID_TONGUE "corvid_tongue"
+
 /// Sixth sense restricted to view range
 #define TRAIT_LOCAL_SIXTHSENSE "local_sixth_sense"
 /// If the mob can't have surgery done on it. See: Blood form Tzimisce

@@ -78,22 +78,21 @@
 // Also so I remember - fix simplemob raven/crow lay sprites
 // Also maybe check corax gun message l8r might be able to do it outside of that proc
 
-/mob/proc/perching_offset(list/offset_data) // list(dir = x, y, layer)
-	offset_data = list(
+/mob/proc/perching_offset() // list(dir = x, y, layer)
+	return list(
 			TEXT_NORTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
 			TEXT_SOUTH = list(0, 0, MOB_BELOW_PIGGYBACK_LAYER),
 			TEXT_EAST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
 			TEXT_WEST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
 		)
-	return offset_data
 
 //datum/component/riding/creature/human/proc/perching_offsets_and_layers(pass_index, mob/offsetter) as /list // list(dir = x, y, layer)
 //	RETURN_TYPE(/list)
 //		return = offsetter.perching_offset()
 
-/mob/living/basic/bat/perching_offset(list/offset_data)
+/mob/living/basic/bat/perching_offset()
 	// Bats
-	var/static/list/bat = list(
+	return list(
 			TEXT_NORTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
 			TEXT_SOUTH = list(0, 0, MOB_BELOW_PIGGYBACK_LAYER),
 			TEXT_EAST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),

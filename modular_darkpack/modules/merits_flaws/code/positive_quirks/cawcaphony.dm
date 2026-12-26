@@ -10,4 +10,4 @@
 	lose_text = span_notice("You lose your honed corvid mimicry.")
 	allowed_splats = list(SPLAT_CORAX)
 	icon = FA_ICON_CROW
-	// Gives Corax their language permissions back when in feral form
+	// Gives Corax full language permissions back when in feral form
