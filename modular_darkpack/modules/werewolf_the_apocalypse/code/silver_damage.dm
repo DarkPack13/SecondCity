@@ -70,5 +70,5 @@
 		if(!shot_pup_splat.is_breed_form() || iscrinos(shot_pup))
 			shot_pup.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
 	else {
-		target
+		target.apply_damage(dice TTRPG_DAMAGE, AGGRAVATED)
 	}
