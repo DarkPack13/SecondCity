@@ -21,6 +21,9 @@
 	// is this able to be classified as a domain? e.g, territorial flaw, later political implementation
 	var/domain = FALSE
 
+	/// A message pasted to chat upon entering the area for the first time.
+	var/ambience_message
+
 /area/vtm/proc/break_elysium()
 	if (zone_type != ZONE_MASQUERADE)
 		return
