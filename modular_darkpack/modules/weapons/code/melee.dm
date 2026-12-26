@@ -146,6 +146,9 @@
 	// WTA pg. 302
 	force = 2 LETHAL_TTRPG_DAMAGE
 
+/obj/item/claymore/longsword/iron
+	name = "iron longsword"
+
 
 /obj/item/claymore/longsword/Initialize(mapload)
 	. = ..()
@@ -477,3 +480,9 @@
 /obj/item/darkpack/spear/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/selling, 400, "spear", FALSE)
+
+/obj/item/darkpack/spear/silver
+	force = 1.5 LETHAL_TTRPG_DAMAGE	//Silver is not good for fighting non-silver weak enemies.
+
+/obj/item/darkpack/spear/gold
+	force = 1 LETHAL_TTRPG_DAMAGE	//Gold is soft
