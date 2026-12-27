@@ -221,7 +221,7 @@
 	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
 
 	if(prob(25))
-		message = "[pick(potential_mimic_caws_front)][message]
+		message = "[pick(potential_mimic_caws_front)][message]"
 	temp_say_mod = pick(potential_mimic_mods)
 	playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
 	. = ..()

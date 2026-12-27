@@ -70,7 +70,6 @@
 #undef PERCH_SOURCE
 
 /// Offset and layer handling ///
-// Putting a pen in this for a moment
 // Also so I remember - fix simplemob raven/crow lay sprites
 // Also I changed the > on tiny hands check that later
 // resting and standing knocks off perched mobs
