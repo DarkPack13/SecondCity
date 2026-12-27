@@ -34,10 +34,6 @@ the scar is received and an extra Gnosis point is spent.
 
 	if(living_target == owner)
 		return FALSE
-	if(get_kindred_splat(living_target))
-		return FALSE
-	if(living_target.has_status_effect(/datum/status_effect/zombie))
-		return FALSE
 
 	. = ..()
 
@@ -49,7 +45,12 @@ the scar is received and an extra Gnosis point is spent.
 		difficulty = 5
 	var/successes = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/gift/mothers_touch, difficulty = difficulty)
 
-	living_target.heal_storyteller_health(successes, TRUE, TRUE, TRUE)
+	if(get_kindred_splat(living_target)) //Kept in its own block to prevent (free) vampire checks, still rolls the dice, just doesn't do anything
+		return FALSE
+	else if(living_target.has_status_effect(/datum/status_effect/zombie))
+		return FALSE
+	else
+		living_target.heal_storyteller_health(successes, TRUE, TRUE, TRUE)
 
 	SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
 	return TRUE
