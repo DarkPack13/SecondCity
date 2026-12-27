@@ -146,13 +146,18 @@
 	// WTA pg. 302
 	force = 2 LETHAL_TTRPG_DAMAGE
 
-/obj/item/claymore/longsword/iron
-	name = "iron longsword"
-
-
 /obj/item/claymore/longsword/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/selling, 600, "longsword", FALSE)
+
+/obj/item/claymore/longsword/iron
+	name = "iron longsword"
+	desc = "The iron edge makes you feel like reenacting classical era empires."
+	force = 1.8 LETHAL_TTRPG_DAMAGE	//Not as good as steel but not a joke to use like silver or gold.
+
+/obj/item/claymore/longsword/iron/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 5, WEAKNESS_IRON)
 
 /obj/item/claymore/machete
 	name = "machete"
@@ -245,6 +250,10 @@
 	. = ..()
 	AddElement(/datum/element/kneecapping)
 
+/obj/item/melee/vamp/tire/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)	//Would probably NOT be pure iron but I think the pun is funny enough to justify a minor amount of aggravated damage.
+	. = ..()
+	metal_weakness_damage(target, 1, WEAKNESS_IRON)
+
 /obj/item/knife/vamp
 	name = "knife"
 	desc = "Don't cut yourself accidentally."
@@ -258,6 +267,26 @@
 	attack_difficulty = 4
 
 	custom_price = 85
+
+/obj/item/knife/vamp/silver
+	name = "silver knife"
+	desc = "Has anti-microbial properties."
+	force = 0.4 LETHAL_TTRPG_DAMAGE
+	icon_state = "knife_silver"
+
+/obj/item/knife/vamp/silver/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 2, WEAKNESS_SILVER, 1)
+
+/obj/item/knife/vamp/gold
+	name = "gold knife"
+	desc = "The edge is free of any tarnish or rust. Unfortunately there's a bite mark from someone testing if it's real gold."
+	force = 0.3 LETHAL_TTRPG_DAMAGE
+	icon_state = "knife_gold"
+
+/obj/item/knife/vamp/gold/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 2, WEAKNESS_GOLD, 1)
 
 /obj/item/knife/vamp/lasombra_tentacle
 	name = "shadow tentacle"
@@ -482,7 +511,19 @@
 	AddComponent(/datum/component/selling, 400, "spear", FALSE)
 
 /obj/item/darkpack/spear/silver
-	force = 1.5 LETHAL_TTRPG_DAMAGE	//Silver is not good for fighting non-silver weak enemies.
+	icon_state = "spear_silver"
+	force = 1.25 LETHAL_TTRPG_DAMAGE	//Silver is not good for fighting non-silver weak enemies.
+
+/obj/item/darkpack/spear/silver/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 5, WEAKNESS_SILVER, 1)
 
 /obj/item/darkpack/spear/gold
+	name = "gold spear"
+	desc = "You wonder if it would be easier to sell this and just bribe your enemies with the money."
+	icon_state = "spear_gold"
 	force = 1 LETHAL_TTRPG_DAMAGE	//Gold is soft
+
+/obj/item/darkpack/spear/gold/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 5, WEAKNESS_GOLD, 1)
