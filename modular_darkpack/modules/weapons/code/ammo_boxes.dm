@@ -126,7 +126,7 @@
 /obj/item/ammo_box/darkpack/c12g/gold
 	name = "golden birdshot box (12g)"
 	icon_state = "12box_gold"
-	ammo_type = /obj/item/ammo_casing/vampire/c12g/gold
+	ammo_type = /obj/item/ammo_casing/vampire/c12g/buck/gold
 	max_ammo = 30
 
 /obj/item/ammo_box/darkpack/c12g/buck
