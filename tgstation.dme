@@ -8362,7 +8362,7 @@
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\gauntlet.dm"
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\glyphs.dm"
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\hud.dm"
-#include "modular_darkpack\modules\werewolf_the_apocalypse\code\silver_damage.dm"
+#include "modular_darkpack\modules\werewolf_the_apocalypse\code\metal_weakness.dm"
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\werewolf_globals.dm"
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\basic_mobs\wolf.dm"
 #include "modular_darkpack\modules\werewolf_the_apocalypse\code\basic_mobs\banes\_banes.dm"
