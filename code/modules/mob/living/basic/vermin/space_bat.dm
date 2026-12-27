@@ -92,28 +92,8 @@
 
 // DARKPACK EDIT ADD START - PERCHING
 /mob/living/basic/bat/mouse_drop_dragged(atom/over)
-	var/mob/living/living_perch = astype(atom/over)
+	var/mob/living/living_perch = astype(over)
 	if(!living_perch)
 		return
 	if(!perch(over))
 		return
-
-/* /datum/component/riding/creature/bat
-	other_unbuckle = CAN_DISARM_UNBUCKLE | CAN_FORCE_UNBUCKLE
-
-/datum/component/riding/creature/bat/get_rider_offsets_and_layers(pass_index, mob/offsetter)
-	return list(
-		TEXT_NORTH = list(0, 0),
-		TEXT_SOUTH = list(0, 0),
-		TEXT_EAST =  list(0, 0),
-		TEXT_WEST =  list(0, 0),
-	)
-
-/datum/component/riding/creature/bat/get_parent_offsets_and_layers(pass_index, mob/offsetter)
-	return list(
-		TEXT_NORTH = list(0, 0, MOB_BELOW_PIGGYBACK_LAYER),
-		TEXT_SOUTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
-		TEXT_EAST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
-		TEXT_WEST =  list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
-	)*/
-// DARKPACK EDIT ADD END - PERCHING

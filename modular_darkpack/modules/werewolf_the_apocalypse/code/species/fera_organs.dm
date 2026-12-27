@@ -146,7 +146,7 @@
 	caw_the_sees[regex(@"(?<=[A-Za-z])c\b", "g")] = "caw"
 	owner.AddComponent(/datum/component/speechmod, replacements = caw_the_sees)
 
-/obj/item/organ/tongue/fera/corvid/on_bodypart_remove(obj/item/bodypart/head)
+//obj/item/organ/tongue/fera/corvid/on_bodypart_remove(obj/item/bodypart/head)
 	//. = ..()
 	//remove_organ_trait(TRAIT_CORVID_TONGUE)
 
@@ -217,10 +217,11 @@
 
 // Our Corvid-tongue is present but far less restricting
 /obj/item/organ/tongue/fera/corvid/advanced/modify_speech(datum/source, list/speech_args)
+	var/message = speech_args[SPEECH_MESSAGE]
 	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
+
 	if(prob(25))
 		message = "[pick(potential_mimic_caws_front)][message]
-
 	temp_say_mod = pick(potential_mimic_mods)
 	playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
 	. = ..()

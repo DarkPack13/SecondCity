@@ -74,6 +74,9 @@
 // Also so I remember - fix simplemob raven/crow lay sprites
 // Also I changed the > on tiny hands check that later
 // resting and standing knocks off perched mobs
+// Corax still regeow lost tongues
+// Fix wyrmtainted Kinfolk
+// Fix emotes for simplemob corvids
 
 // This looks scuffed but otherwise our perch-spot has to physically move to update our offsets
 /mob/living/proc/offset_application()
