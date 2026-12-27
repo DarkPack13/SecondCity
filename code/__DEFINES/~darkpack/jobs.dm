@@ -41,7 +41,7 @@
 #define JOB_SWEEPER "Sweeper"
 
 //Tremere
-#define JOB_CHANTRY_ARCHIVIST "Chantry Archivist"
+#define JOB_CHANTRY_APPRENTICE "Chantry Apprentice"
 #define JOB_CHANTRY_REGENT "Chantry Regent"
 #define JOB_CHANTRY_GARGOYLE "Chantry Gargoyle"
 
