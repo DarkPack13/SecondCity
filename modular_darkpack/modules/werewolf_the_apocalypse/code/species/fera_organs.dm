@@ -128,21 +128,7 @@
 	var/static/list/potential_mimic_mods = list("mimics", "repeats", "copies")
 	var/static/list/potential_mimic_caws_front = list("|Caw|, ", "+Hark!+ ", "|Ca-caw|, ", "+CAAAW!+ ", "|Cawwww|, ", "+Caw, caw!+ ")
 	var/static/list/potential_mimic_caws_middle = list("|caw|", "|hark|", "|ca-caw|", "+CAAAW!+", "|caw, caw|")
-	//var/static/list/corax_speech_exemptions = list(/datum/language/garou_tongue, /datum/language/primal_tongue)
-
-/// Advanced Corax tongue for Cawcophany ///
-/obj/item/organ/tongue/fera/corvid/advanced
-
-/// Do not apply our corvid-tongue to our Fera languages
-
-/obj/item/organ/tongue/fera/corvid/advanced/modify_speech(datum/source, list/speech_args)
-	playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
-	say_mod = pick(potential_mimic_mods)
-	. = ..()
-
-
-/// Basic Corax tongue given on feral shift ///
-/obj/item/organ/tongue/fera/corvid/basic
+	var/list/caw_the_sees = new(list())
 
 /*
 					|	To try to convey corvid mimicry over actual full speech we limit
@@ -150,11 +136,28 @@
 					|	alongside some other quirks. Please use the element for non-carbons.
 */
 
+/obj/item/organ/tongue/fera/corvid/on_bodypart_insert(obj/item/bodypart/head)
+	. = ..()
+	add_organ_trait(TRAIT_CORVID_TONGUE)
+	// Logic for c -> caws - formatting for Cc's at the start/middle and Cc's at the end
+	caw_the_sees[regex(@"C(?=[B-Zb-z])", "g")] = list("Caw-", "Ca-")
+	caw_the_sees[regex(@"c(?=[B-Zb-z])", "g")] = list("caw-", "ca-")
+	caw_the_sees[regex(@"(?<=[A-Za-z])C\b", "g")] = "Caw"
+	caw_the_sees[regex(@"(?<=[A-Za-z])c\b", "g")] = "caw"
+	owner.AddComponent(/datum/component/speechmod, replacements = caw_the_sees)
+
+/obj/item/organ/tongue/fera/corvid/on_bodypart_remove(obj/item/bodypart/head)
+	//. = ..()
+	//remove_organ_trait(TRAIT_CORVID_TONGUE)
+
+
+/// Basic Corax tongue given on feral shift ///
+/obj/item/organ/tongue/fera/corvid/basic
+
 /// Speech modification logic for our tongue's non-native languages
 /obj/item/organ/tongue/fera/corvid/basic/modify_speech(datum/source, list/speech_args)
 
 	var/message = speech_args[SPEECH_MESSAGE]
-	var/whispering
 	if(message[1] == "*")
 		return
 
@@ -162,16 +165,12 @@
 	//if(message[1] == ",w " || ",p ") FIGURE OUT A WAY TO NICELY DO LANGUAGE KEYS
 	//	return
 
-	speech_args[SPEECH_SPANS] |= SPAN_YELL
+	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
 
 	// Safeguarding some things for speech jumbles
 	message = replacetext(message, regex(@"(?:^| )[+|_^]+(?: |$)", "ig"), " ") // Strips text span modifiers surrounded in whitespace
 	message = replacetext(message, regex(@"(^|\s)([+|_^])([^\s]*(?!\2)[^\s])(?=\s|$)", "g"), "$1$3") // Filters non-pair text span modifiers in a word from the start
 	message = replacetext(message, regex(@"(^|\s)([^\s+|_^][^\s]*)([+|_^])(?=\s|$)", "g"), "$1$2") // Filters non-pair text span modifiers in a word from the end
-	if(message[1] == "#") // Apply whisper later after shuffle
-		message = replacetext(message, regex(@"^[#]", "ig"), "")
-		whispering = TRUE
-	// Make a list of words from the filtered sentence
 	var/list/message_word_list = splittext(message, " ")
 	var/list/message_words = list()
 	for(var/word in message_word_list)
@@ -198,7 +197,7 @@
 	/// Let's make the message!
 	message = drawn_words.Join(" ")
 	// Handling punctuation a little differently to preserve the original text after jumble
-	var/static/regex/ending_punctuation = regex(@"([!?.~;:,-]{1,3})([|+_]*)$")
+	var/static/regex/ending_punctuation = regex(@"([!?.~;:,-]{1,3})([+|_^]*)$")
 	message = replacetext(message, ending_punctuation, "$2")
 	message = "[message][find_last_punctuation(speech_args[SPEECH_MESSAGE])]" // Test if I can remove this im too eepy rn
 	// Self Explanatory
@@ -207,9 +206,21 @@
 	message = capitalize(message)
 	if(!length(message))
 		message = "[pick(potential_mimic_caws_middle)]"
-	if(whispering)
-		message = "#"[message]
 	speech_args[SPEECH_MESSAGE] = message
 	playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
 
 //	Regex is a visual nightmare that haunts my eyeballs with horrors not designed to be comprehended - Rhys
+
+
+/// Advanced Corax tongue for Cawcophany ///
+/obj/item/organ/tongue/fera/corvid/advanced
+
+// Our Corvid-tongue is present but far less restricting
+/obj/item/organ/tongue/fera/corvid/advanced/modify_speech(datum/source, list/speech_args)
+	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
+	if(prob(25))
+		message = "[pick(potential_mimic_caws_front)][message]
+
+	temp_say_mod = pick(potential_mimic_mods)
+	playsound(owner, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)
+	. = ..()

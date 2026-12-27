@@ -277,6 +277,10 @@
 	SIGNAL_HANDLER
 
 	for(var/mob/living/rider as anything in human_parent.buckled_mobs)
+		// DARKPACK EDIT ADD START - PERCHING
+		if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
+			continue
+		// DARKPACK EDIT ADD END - PERCHING
 		human_parent.unbuckle_mob(rider)
 		rider.Paralyze(1 SECONDS)
 		rider.Knockdown(4 SECONDS)
@@ -293,9 +297,12 @@
 /datum/component/riding/creature/human/get_rider_offsets_and_layers(pass_index, mob/offsetter)
 	var/mob/living/carbon/human/seat = parent
 
-	// Disable offsets for perched animals, default positioning.
-	if (HAS_TRAIT(offsetter, TRAIT_PARROT_PERCHED) || HAS_TRAIT(offsetter, TRAIT_PERCH_ATTEMPT))
-		return offsetter.perching_offset()
+	// DARKPACK EDIT ADD START - PERCHING
+	var/mob/living/living_offsetter = offsetter
+	if(HAS_TRAIT(offsetter, TRAIT_PARROT_PERCHED) || HAS_TRAIT(offsetter, TRAIT_PERCH_ATTEMPT))
+		return living_offsetter.perching_offset(seat, living_offsetter.resting)
+	// DARKPACK EDIT ADD END - PERCHING
+
 	// fireman carry
 	if(seat.buckle_lying)
 		return list(

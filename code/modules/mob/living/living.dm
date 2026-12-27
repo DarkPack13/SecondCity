@@ -1387,7 +1387,7 @@ GAME_VERB_PROC(/mob/living, mob_sleep, "Sleep", null)
 
 /mob/living/can_hold_items(obj/item/I)
 	// DARKPACK EDIT ADD START
-	if(I && (I.w_class <= WEIGHT_CLASS_SMALL) && HAS_TRAIT(src, TRAIT_SMALL_HANDS))
+	if(I && (I.w_class > WEIGHT_CLASS_SMALL) && HAS_TRAIT(src, TRAIT_SMALL_HANDS))
 		return FALSE
 	// DARKPACK EDIT ADD END
 	return (mobility_flags & MOBILITY_PICKUP) && ..() && usable_hands

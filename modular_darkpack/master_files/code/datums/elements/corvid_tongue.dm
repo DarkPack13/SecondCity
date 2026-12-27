@@ -4,6 +4,7 @@
 	|				|	alongside some other quirks. Use the related organ for carbons.
 */
 /datum/element/corvid_tongue
+	var/list/caw_the_sees = new(list())
 
 /datum/element/corvid_tongue/Attach(datum/target)
 	. = ..()
@@ -15,8 +16,6 @@
 		return ELEMENT_INCOMPATIBLE
 	// Message Jumbling
 	RegisterSignal(target, COMSIG_MOB_SAY, PROC_REF(modify_speech))
-	// C-c-cawwww
-	var/list/caw_the_sees = list()
 	// Logic for c -> caws - formatting for Cc's at the start/middle and Cc's at the end
 	caw_the_sees[regex(@"C(?=[B-Zb-z])", "g")] = list("Caw-", "Ca-")
 	caw_the_sees[regex(@"c(?=[B-Zb-z])", "g")] = list("caw-", "ca-")
@@ -26,7 +25,7 @@
 
 /datum/element/corvid_tongue/Detach(datum/source)
 	. = ..()
-	source.AddComponent(/datum/component/speechmod) // PROPERLY DELETE THIS TMMR
+	qdel(source.GetComponent(/datum/component/speechmod))
 	UnregisterSignal(source, COMSIG_MOB_SAY)
 
 /// Speech modification logic for our source mob
@@ -41,11 +40,9 @@
 	var/static/list/potential_mimic_caws_middle = list("|caw|", "|hark|", "|ca-caw|", "+CAAAW!+", "|caw, caw|")
 
 	/// How should our message be spoken?
-	speech_args[SPEECH_SPANS] |= SPAN_YELL
+	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
 	/// Our message
 	var/message = speech_args[SPEECH_MESSAGE]
-	/// Are we whispering?
-	var/whispering
 
 	// Emote check
 	if(message[1] != "*")
@@ -54,9 +51,6 @@
 		message = replacetext(message, regex(@"(?:^| )[+|_^]+(?: |$)", "ig"), " ") // Strips text span modifiers surrounded in whitespace
 		message = replacetext(message, regex(@"(^|\s)([+|_^])([^\s]*(?!\2)[^\s])(?=\s|$)", "g"), "$1$3") // Filters non-pair text span modifiers in a word from the start
 		message = replacetext(message, regex(@"(^|\s)([^\s+|_^][^\s]*)([+|_^])(?=\s|$)", "g"), "$1$2") // Filters non-pair text span modifiers in a word from the end
-		if(message[1] == "#") // Apply whisper later after shuffle
-			message = replacetext(message, regex(@"^[#]", "ig"), "")
-			whispering = TRUE
 		// Make a list of words from the filtered sentence
 		var/list/message_word_list = splittext(message, " ")
 		var/list/message_words = list()
@@ -81,8 +75,8 @@
 
 		// Make the new message and caw
 		message = drawn_words.Join(" ")
-		// Handling punctuation a little differently to preserve the original text after jumble
-		var/static/regex/ending_punctuation = regex(@"([!?.~;:,-]{1,3})([|+_]*)$")
+		// Handling punctuation a little differently to preserve the original ending after jumble, excludes text modifiers.
+		var/static/regex/ending_punctuation = regex(@"([!?.~;:,-]{1,3})([+|_^]*)$")
 		message = replacetext(message, ending_punctuation, "$2")
 		message = "[message][find_last_punctuation(speech_args[SPEECH_MESSAGE])]"
 		if(prob(25))
@@ -90,7 +84,5 @@
 		message = capitalize(message)
 		if(!length(message))
 			message = "[pick(potential_mimic_caws_middle)]"
-		if(whispering)
-			message = "#"[message]
 		speech_args[SPEECH_MESSAGE] = message
 		playsound(speaker, 'modular_darkpack/modules/emotes/sound/caw.ogg', 50, vary = TRUE)

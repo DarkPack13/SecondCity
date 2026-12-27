@@ -52,6 +52,9 @@
 	if(mob_size_override)
 		human_who_gained_species.mob_size = mob_size_override
 
+	if(LAZYLEN(human_who_gained_species.buckled_mobs) >= human_who_gained_species.max_buckled_mobs)
+		human_who_gained_species.offset_application()
+
 	add_buffs(human_who_gained_species)
 
 /datum/species/human/shifter/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
@@ -391,12 +394,10 @@
 	if(HAS_TRAIT(human_who_gained_species, TRAIT_FERA_FLIGHT))
 		var/datum/action/innate/toggle_fera_flight/ability = new(human_who_gained_species)
 		ability.Grant(human_who_gained_species)
-		human_who_gained_species.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling) //TRAIT_ADVANCEDTOOLUSER
-		// Tool Usage
+		human_who_gained_species.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
+		// Tool Traits
 		ADD_TRAIT(human_who_gained_species, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
-		ADD_TRAIT(human_who_gained_species, TRAIT_NOGUNS, INNATE_TRAIT)
 		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
-		// Crow Voice
 		// Apply corvid tongues
 		var/has_tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
 		if(!has_tongue)
@@ -417,15 +418,17 @@
 		REMOVE_TRAIT(human, TRAIT_WADDLING, INNATE_TRAIT)
 		// Tool Usage
 		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
-		REMOVE_TRAIT(human, TRAIT_NOGUNS, INNATE_TRAIT)
 		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
-		// If we have a tongue, switch our corvid tongue back to the new intended tongue
+		// Restore Tongue
 		var/tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
 		if(!tongue)
 			return
 		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
 		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
 
+/mob/living/carbon/human/shifter/feral/can_use_guns(obj/item/G)
+	to_chat(src, span_warning("Your form is unable to handle firearms!"))
+	return FALSE
 
 /datum/movespeed_modifier/shifter
 	abstract_type = /datum/movespeed_modifier/shifter
