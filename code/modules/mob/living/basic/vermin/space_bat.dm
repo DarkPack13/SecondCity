@@ -92,7 +92,7 @@
 
 // DARKPACK EDIT ADD START - PERCHING
 /mob/living/basic/bat/mouse_drop_dragged(atom/over)
-	var/mob/living/living_perch = astype(atom/over))
+	var/mob/living/living_perch = astype(atom/over)
 	if(!living_perch)
 		return
 	if(!perch(over))
