@@ -30,13 +30,25 @@ the scar is received and an extra Gnosis point is spent.
 	if(!(target in range(1, owner)))
 		return FALSE
 
+	var/mob/living/living_target = target
+
+	if(living_target == owner)
+		return FALSE
+	if(get_kindred_splat(living_target))
+		return FALSE
+	if(living_target.has_status_effect(/datum/status_effect/zombie))
+		return FALSE
+
 	. = ..()
 
-	var/datum/splat/werewolf/werewolf_splat = get_werewolf_splat(owner)
-	var/difficulty = werewolf_splat.uses_rage ? werewolf_splat.rage : 5
+	var/difficulty = 0
+	if(get_shifter_splat(living_target))
+		var/datum/splat/werewolf/werewolf_splat = get_werewolf_splat(target)
+		difficulty = werewolf_splat.uses_rage ? werewolf_splat.rage : 5
+	else
+		difficulty = 5
 	var/successes = SSroll.storyteller_roll_datum(owner, target, /datum/storyteller_roll/gift/mothers_touch, difficulty = difficulty)
 
-	var/mob/living/living_target = target
 	living_target.heal_storyteller_health(successes, TRUE, TRUE, TRUE)
 
 	SEND_SIGNAL(owner, COMSIG_MASQUERADE_VIOLATION)
