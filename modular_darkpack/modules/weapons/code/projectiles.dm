@@ -162,6 +162,15 @@
 	exposed_wound_bonus = 10
 	wound_bonus = -5
 
+/obj/projectile/bullet/darkpack/shotpellet/gold
+	name = "12g golden birdshot pellet"
+	damage = 6
+	armour_penetration = 0
+
+/obj/projectile/bullet/darkpack/shotpellet/gold/on_hit(atom/target, blocked = 0, pierce_hit)
+	. = ..()
+	metal_weakness_damage(target, 0.5, WEAKNESS_GOLD)	//12 pellets, so full blast is 60 damage.
+
 /obj/projectile/bullet/darkpack/shotpellet/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
 	if(iscarbon(target))
@@ -195,6 +204,14 @@
 	wound_bonus = 30 //We're gonna make this hurt as much as possible.
 	sharpness = SHARP_POINTY
 	embed_type = /datum/embedding/crossbolt //YEEEEOUCH!!!!
+
+/obj/projectile/bullet/crossbow_bolt/iron
+	name = "iron bolt"
+	armour_penetration = 70
+
+/obj/projectile/bullet/crossbow_bolt/iron/on_hit(atom/target, blocked = FALSE, pierce_hit)
+	. = ..()
+	metal_weakness_damage(target, 5, WEAKNESS_IRON)
 
 /datum/embedding/crossbolt
 	embed_chance = 90
