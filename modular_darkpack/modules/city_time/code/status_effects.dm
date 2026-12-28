@@ -12,7 +12,11 @@
 	. = ..()
 	. += span_notice("You are currently [user.visible_to_sky() ? "visible" : "not visible"] to the sun.")
 	if(get_kindred_splat(user))
-		. += span_warning("The sun will sear your flesh and bring final death.")
+		var/mob/living/kindred = user
+		if(HAS_TRAIT(src, TRAIT_GOLCONDA) || (CONFIG_GET(flag/humanity_sunlight_resistance) && !kindred.is_enlightenment() && (kindred.st_get_stat(STAT_MORALITY) >= 10)))
+			. += span_green("Your dedication perserves you, the sun will not sear you.")
+		else
+			. += span_warning("The sun will sear your flesh and bring final death.")
 
 /datum/status_effect/sunlight_burning
 	id = "sunlight_burning"
@@ -21,14 +25,17 @@
 /datum/status_effect/sunlight_burning/on_apply()
 	if(!SScity_time.daytime_started)
 		return FALSE
-	if(!owner.visible_to_sky())
+
+	var/datum/splat/werewolf/shifter/corax/corax_owner = get_corax_splat(owner)
+	if(!owner.visible_to_sky() && !corax_owner)
 		return FALSE
 
 	var/datum/splat/vampire/kindred/kindred_owner = get_kindred_splat(owner)
 	if(!kindred_owner)
 		return FALSE
+
 	// Humanity 10 vamps are immume to the light. atleast for the amount of time our day lasts.
-	if(CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10))
+	if(HAS_TRAIT(owner, TRAIT_GOLCONDA) || (CONFIG_GET(flag/humanity_sunlight_resistance) && !owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10) && !corax_owner))	//Helios hates corax abominations and burns them even if they have 10 humanity.
 		return FALSE
 
 	to_chat(owner, span_danger("THE SUN SEARS YOUR FLESH"))
@@ -37,10 +44,13 @@
 /datum/status_effect/sunlight_burning/tick(seconds_per_tick)
 	. = ..()
 	if(SScity_time.daytime_started)
-		if(owner.visible_to_sky() && get_kindred_splat(owner))
-			owner.apply_damage(1 TTRPG_DAMAGE, BURN)
+		if((owner.visible_to_sky() || get_corax_splat(owner)) && get_kindred_splat(owner))
+			var/damage_taken = 1 TTRPG_DAMAGE
+			if(!owner.is_enlightenment() && (owner.st_get_stat(STAT_MORALITY) >= 10)) //if sunlight resistance is off
+				damage_taken *= 0.5
 			if(HAS_TRAIT(owner, TRAIT_LIGHT_WEAKNESS))
-				owner.apply_damage(2 TTRPG_DAMAGE, BURN)
+				damage_taken *= 2
+			owner.apply_damage(damage_taken, BURN)
 			return TRUE
 	qdel(src)
 
