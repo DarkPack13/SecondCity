@@ -61,6 +61,12 @@
 	. = TRUE
 	var/mob/living/living_parent = parent
 
+	// DARKPACK EDIT ADD START - PERCHING
+	if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED) && iszulo(parent) || (get_corax_splat(parent) && islupus(parent) || iscrinos(parent)))
+		. = FALSE
+	else if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
+		return
+	// DARKPACK EDIT ADD END - PERCHING
 	if(living_parent.body_position != STANDING_UP) // if we move while on the ground, the rider falls off
 		. = FALSE
 	// for piggybacks and (redundant?) borg riding, check if the rider is stunned/restrained

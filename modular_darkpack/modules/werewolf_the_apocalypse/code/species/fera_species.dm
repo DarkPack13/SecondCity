@@ -52,8 +52,9 @@
 	if(mob_size_override)
 		human_who_gained_species.mob_size = mob_size_override
 
-	if(LAZYLEN(human_who_gained_species.buckled_mobs) >= human_who_gained_species.max_buckled_mobs)
-		human_who_gained_species.offset_application()
+	if(length(human_who_gained_species.buckled_mobs))
+		for(var/mob/living/buckled in human_who_gained_species.buckled_mobs)
+			buckled.offset_application()
 
 	add_buffs(human_who_gained_species)
 
@@ -278,6 +279,8 @@
 		TRAIT_NO_LYING_ANGLE,
 		TRAIT_TRANSFORM_UPDATES_ICON,
 		TRAIT_HARDENED_SOLES,
+		TRAIT_CHUNKYFINGERS,
+		TRAIT_CHUNKYFINGERS_IGNORE_BATON,
 	)
 	form_causes_delirium = TRUE
 	veil_breaching_form = TRUE
@@ -420,15 +423,11 @@
 		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
 		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
 		// Restore Tongue
-		var/tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
-		if(!tongue)
+		var/has_tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
+		if(!has_tongue)
 			return
 		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
 		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
-
-/mob/living/carbon/human/shifter/feral/can_use_guns(obj/item/G)
-	to_chat(src, span_warning("Your form is unable to handle firearms!"))
-	return FALSE
 
 /datum/movespeed_modifier/shifter
 	abstract_type = /datum/movespeed_modifier/shifter

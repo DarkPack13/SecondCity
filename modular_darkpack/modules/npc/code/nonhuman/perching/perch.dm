@@ -4,13 +4,17 @@
 */
 
 /mob/living/proc/perch(atom/target)
+	var/mob/living/living_target = astype(target)
+	if(!living_target)
+		return
+
 	offset_application()
 
 	if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
 		balloon_alert(src, "already perched!")
 		return FALSE
 
-	if(iszulo(target) || (get_corax_splat(target) && islupus(target)))
+	if(iszulo(target) || (get_corax_splat(target) && islupus(target) || iscrinos(target)))
 		balloon_alert(src, "can't perch on them!")
 		return FALSE
 
@@ -63,26 +67,40 @@
 /mob/living/proc/perch_toggle(perched)
 	if(!perched)
 		REMOVE_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
+		UnregisterSignal(src.buckled, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(offset_application))
 	else
 		ADD_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
+		RegisterSignal(src.buckled, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(offset_application))
 	update_appearance(UPDATE_ICON_STATE)
 
 #undef PERCH_SOURCE
 
 /// Offset and layer handling ///
-// Also so I remember - fix simplemob raven/crow lay sprites
-// Also I changed the > on tiny hands check that later
-// resting and standing knocks off perched mobs
-// Corax still regeow lost tongues
-// Fix wyrmtainted Kinfolk
-// Fix emotes for simplemob corvids
+// Simplemob Corvid overlays need to account for resting
+// Corax still regrow lost tongues (re-check)
+// Losing your tongue as Fera removes language restrictions (but that's a bit out of scope for another time)
+// Fix wyrmtainted Kinfolk (should work now)
 
-// This looks scuffed but otherwise our perch-spot has to physically move to update our offsets
+// Offsets don't get re-applied on shift/rest/stand before action which looks really weird
+// Rapidly changing directions reveals fallback 0, 0 offset - maybe remove?
+// Zulo + Corvid/Crinos Corax do not knock off percher if sat before transformations
+// Bats get deleted on death somehow?
+// Find a standard offset adjustment for giant/short traited characters
+
+// Otherwise need non-code-wise;
+// 4x Bunny held ; crow perched and flying sprites ; dog held
+// add pet collars to vets too IG
+// and also offset measurements
+// fix component removal on element
+
+
+// This looks scuffed but otherwise either the main perched trait won't apply in time for offsets or changing states won't immediately update offsets
 /mob/living/proc/offset_application()
 	ADD_TRAIT(src, TRAIT_PERCH_ATTEMPT, REF(src))
 	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_PERCH_ATTEMPT, REF(src)), 1 SECONDS)
+	src.update_transform()
 
-/mob/living/proc/perching_offset(seat) // X, Y, under/over perch sprite // BUG rapid rotation will reveal the default setting briefly, Zulo and Corax can still be ridden if ridden before shifts
+/mob/living/proc/perching_offset(seat) // X, Y, under/over perch sprite
 	return list(
 			TEXT_NORTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
 			TEXT_SOUTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),
@@ -94,6 +112,4 @@
 /mob/living/basic/bat/perching_offset(mob/living/carbon/human/seat)
 	var/list/bat_offsets = GLOB.perching_offsets[/mob/living/basic/bat]
 	var/species = bat_offsets[seat.dna.species.type] || bat_offsets[PERCH_ON_HUMANOID]
-	if(species != PERCH_ON_HUMANOID && seat.resting)
-		src.setDir(WEST)
 	return species[seat.resting ? PERCH_ON_RESTING : PERCH_ON_STANDING]

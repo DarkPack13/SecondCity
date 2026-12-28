@@ -181,15 +181,15 @@
 	sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg'
 
 
-/*datum/emote/living/laugh/get_sound(mob/living/user)
-	if(user == (/mob/living/basic/corvid))
-		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
-		return sound
+/datum/emote/living/laugh/get_sound(mob/living/user)
+	if(istype(user,(/mob/living/basic/corvid)))
+		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
+	return ..()
 
 /datum/emote/living/scream/get_sound(mob/living/user)
-	if(user == (/mob/living/basic/corvid))
-		sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
-		return sound*/
+	if(istype(user,(/mob/living/basic/corvid)))
+		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
+	return ..()
 
 /mob/living/basic/corvid/crow
 	name = "crow"

@@ -161,10 +161,6 @@
 	if(message[1] == "*")
 		return
 
-	// Language keys
-	//if(message[1] == ",w " || ",p ") FIGURE OUT A WAY TO NICELY DO LANGUAGE KEYS
-	//	return
-
 	speech_args[SPEECH_SPANS] |= SPAN_ITALICS
 
 	// Safeguarding some things for speech jumbles
@@ -201,7 +197,7 @@
 	message = replacetext(message, ending_punctuation, "$2")
 	message = "[message][find_last_punctuation(speech_args[SPEECH_MESSAGE])]" // Test if I can remove this im too eepy rn
 	// Self Explanatory
-	if(prob(25))
+	if(prob(50))
 		message = "[pick(potential_mimic_caws_front)][message]"
 	message = capitalize(message)
 	if(!length(message))
