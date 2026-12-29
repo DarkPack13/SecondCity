@@ -1060,3 +1060,22 @@
 	spread = 25		//+25 from sawing off anyway, good fucking luck
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_BELT
+
+/obj/item/gun/ballistic/automatic/darkpack/flintlock
+	name = "flintlock pistol"
+	desc = "A antique flintlock pistol, be careful to not nail the neighbors dog!"
+	icon_state = "pistol_flintlock"
+	inhand_icon_state = "pistol_flintlock"
+	worn_icon_state = "pistol_flintlock"
+	w_class = WEIGHT_CLASS_SMALL
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/vampire/musket
+	bolt_type = BOLT_TYPE_NO_BOLT
+	semi_auto = TRUE	//This is so it ejects/destroys the casing on firing.
+	internal_magazine = TRUE
+	fire_sound = 'modular_darkpack/modules/weapons/sounds/musket.ogg'
+	vary_fire_sound = FALSE
+	fire_delay = 50
+	burst_size = 1
+	recoil = 10
+	spread = 16
+	serial_shown = FALSE	//No serial, it's a flintlock.

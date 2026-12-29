@@ -228,6 +228,13 @@
 	contains = list(/obj/item/gun/ballistic/automatic/darkpack/fal/automatic, /obj/item/ammo_box/magazine/darkpack762x51fal)
 	crate_name = "weapon crate"
 
+/datum/supply_pack/weapons/flintlock
+	name = "Weapon (flintlock)"
+	desc = "Contains a .75 caliber flintlock."
+	cost = 2000
+	contains = list(/obj/item/gun/ballistic/automatic/darkpack/flintlock, /obj/item/ammo_box/darkpack/c75)
+	crate_name = "weapon crate"
+
 /datum/supply_pack/weapons/musket
 	name = "Weapon (antique musket)"
 	desc = "Contains a .75 caliber antique musket."
