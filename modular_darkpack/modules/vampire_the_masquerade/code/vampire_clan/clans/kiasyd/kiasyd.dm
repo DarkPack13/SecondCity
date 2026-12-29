@@ -11,7 +11,8 @@
 		/datum/discipline/mytherceria
 	)
 	subsplat_traits = list(
-		TRAIT_MASQUERADE_VIOLATING_EYES, TRAIT_COLD_IRON_WEAKNESS
+		TRAIT_MASQUERADE_VIOLATING_EYES, 
+		TRAIT_COLD_IRON_WEAKNESS
 	)
 	alt_sprite = "kiasyd"
 	no_facial = TRUE
