@@ -35,6 +35,7 @@
 	/// Fallback dmi to refrence if we fail to get one from our splat
 	var/fallback_icon
 	var/has_flight_icon_states = FALSE
+	var/has_perch_icon_states = FALSE
 	/// Speed mod applied and removed upon gaining this species
 	var/speed_mod
 	/// Causes delirium, which if the user is affected by, does not cause breaches
@@ -54,7 +55,8 @@
 
 	if(length(human_who_gained_species.buckled_mobs))
 		for(var/mob/living/buckled in human_who_gained_species.buckled_mobs)
-			buckled.offset_application()
+			buckled.perch_offset_application()
+
 
 	add_buffs(human_who_gained_species)
 
@@ -147,6 +149,8 @@
 	main_icon_state += fur_color
 	if(should_append_flying_to_icon(human))
 		postfix_info += "_flying"
+	if(should_append_perch_to_icon(human))
+		postfix_info += "_perching"
 	else if(human.body_position == LYING_DOWN)
 		postfix_info += "_rest"
 
@@ -190,6 +194,9 @@
 
 /datum/species/human/shifter/proc/should_append_flying_to_icon(mob/living/carbon/human/human)
 	return has_flight_icon_states && HAS_TRAIT(human, TRAIT_FERA_FLIGHT) && HAS_TRAIT(human, TRAIT_MOVE_FLYING) && HAS_TRAIT(human, TRAIT_NO_FLOATING_ANIM)
+
+/datum/species/human/shifter/proc/should_append_perch_to_icon(mob/living/carbon/human/human)
+	return has_perch_icon_states && HAS_TRAIT(human, TRAIT_PARROT_PERCHED)
 
 /datum/species/human/shifter/update_damage_overlays(mob/living/carbon/human/human)
 	if(!custom_damage_render)
@@ -383,6 +390,7 @@
 	custom_damage_render = TRUE
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/lupus.dmi'
 	has_flight_icon_states = TRUE
+	has_perch_icon_states= TRUE
 	speed_mod = /datum/movespeed_modifier/shifter/feral
 
 /datum/species/human/shifter/feral/visible_gender_override(mob/living/carbon/human/holder)
@@ -391,6 +399,12 @@
 		return shifter_splat.mimmicing_animal::name
 
 	return "beast"
+
+/mob/living/carbon/human/mouse_drop_dragged(atom/over)
+	var/mob/living/living_perch = astype(over)
+	if(islupus(src) && get_corax_splat(src))
+		if(!perch(living_perch))
+			return
 
 /datum/species/human/shifter/feral/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
@@ -405,7 +419,7 @@
 		var/has_tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
 		if(!has_tongue)
 			return
-		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
+		else if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
 			var/obj/item/organ/tongue/fera/corvid/advanced/tongue = new()
 			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 		else
@@ -426,8 +440,9 @@
 		var/has_tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
 		if(!has_tongue)
 			return
-		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
-		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
+		else
+			var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
+			restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
 
 /datum/movespeed_modifier/shifter
 	abstract_type = /datum/movespeed_modifier/shifter

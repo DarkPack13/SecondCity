@@ -1,14 +1,13 @@
 /mob/living/basic/snail
 	name = "snail"
 	desc = "Is petting this thing sanitary?"
-	//icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "snail"
 	icon_living = "snail"
 	icon_dead = "snail_dead"
 	base_icon_state = "snail"
 	held_state = "snail"
-	head_icon = 'icons/mob/clothing/head/pets_head.dmi'
-	icon = 'icons/mob/simple/pets.dmi'
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head.dmi' // DARKPACK EDIT CHANGE - ICON SOURCE CHANGE
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT CHANGE - ICON SOURCE CHANGE
 	butcher_results = list(/obj/item/food/meat/slab/bugmeat = 1)
 	mob_biotypes = MOB_ORGANIC
 	density = FALSE
@@ -30,6 +29,9 @@
 	var/minion_path = /mob/living/basic/snail/angry
 	/// Are we able to be held by a player?
 	var/should_be_holdable = TRUE
+	/// Match our shell to our state
+	var/mutable_appearance/shelly // DARKPACK EDIT ADD - OVERLAYS - Shells are now overlays
+	var/shell_mode // DARKPACK EDIT ADD - OVERLAYS - Shells are now overlays
 
 /mob/living/basic/snail/Initialize(mapload)
 	. = ..()
@@ -51,6 +53,7 @@
 	create_reagents(100, REAGENT_HOLDER_ALIVE)
 	RegisterSignal(reagents, COMSIG_REAGENTS_HOLDER_UPDATED, PROC_REF(on_reagents_update))
 	AddElement(/datum/element/swabable, CELL_LINE_TABLE_SNAIL, CELL_VIRUS_TABLE_GENERIC_MOB, 1, 5)
+	update_appearance(UPDATE_ICON) // DARKPACK EDIT ADD - OVERLAYS - Shells are now overlays
 
 	if (minion_path)
 		AddElement(/datum/element/regal_rat_minion, converted_path = minion_path, success_balloon = "gurgle", pet_commands = GLOB.regal_rat_minion_commands)
@@ -93,7 +96,8 @@
 
 /mob/living/basic/snail/update_icon_state()
 	if(stat != DEAD)
-		icon_state = HAS_TRAIT(src, TRAIT_SHELL_RETREATED) ? "snail_shell" : "[base_icon_state]"
+		icon_state = HAS_TRAIT(src, TRAIT_SHELL_RETREATED) ? "snail_hidden" : "[base_icon_state]" // DARKPACK EDIT CHANGE - ICON NAME
+		//src.shell_overlay() // DARKPACK EDIT ADD - OVERLAYS - Shells are now overlays
 	return ..()
 
 
@@ -136,3 +140,49 @@
 
 	forceMove(interacting_with)
 	return ITEM_INTERACT_SUCCESS
+
+// DARKPACK EDIT ADD START - OVERLAYS - Shells are now overlays
+/*mob/living/basic/snail/proc/shell_overlay(datum/source, list/overlay_list)
+	SIGNAL_HANDLER
+
+	if(stat == DEAD)
+		shell_mode = ""
+		return
+
+	else if(base_icon_state == "snail")
+		if(HAS_TRAIT(src, TRAIT_SHELL_RETREATED))
+			shell_mode = "snail_shell_hidden"
+		else
+			shell_mode = "snail_shell"
+
+	else if(base_icon_state == "snail_maints")
+		if(HAS_TRAIT(src, TRAIT_SHELL_RETREATED))
+			shell_mode = "snail_shell_maints_hidden"
+		else
+			shell_mode = "snail_shell_maints"
+
+	src.update_overlays()*/
+
+/mob/living/basic/snail/update_overlays()
+	. = ..()
+
+	if(stat == DEAD)
+		shell_mode = ""
+		return
+
+	else if(base_icon_state == "snail")
+		if(HAS_TRAIT(src, TRAIT_SHELL_RETREATED))
+			shell_mode = "snail_shell_hidden"
+		else
+			shell_mode = "snail_shell"
+
+	else if(base_icon_state == "snail_maints")
+		if(HAS_TRAIT(src, TRAIT_SHELL_RETREATED))
+			shell_mode = "snail_shell_maints_hidden"
+		else
+			shell_mode = "snail_shell_maints"
+
+	shelly = mutable_appearance(icon, shell_mode)
+	. = shell_mode
+
+// DARKPACK EDIT ADD END - OVERLAYS - Shells are now overlays

@@ -6,6 +6,8 @@
 	icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi'
 	var/random_dog_color = TRUE
 	var/color_id = 1
+	collar_icon_state = "dog"
+	worn_slot_flags = FALSE
 	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 
 /mob/living/basic/pet/dog/darkpack/Initialize(mapload)
@@ -16,6 +18,7 @@
 	icon_state = "[base_icon_state][color_id]"
 	icon_living = "[base_icon_state][color_id]"
 	icon_dead = "[base_icon_state][color_id]_dead"
+	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]")//, collar_resting_icon_state = TRUE)
 
 /mob/living/basic/pet/dog/darkpack/update_icon_state()
 	. = ..()

@@ -112,7 +112,7 @@
 
 /// Corax Tongues ///
 
-/// Generic Corax tongue ///
+/// Generic Corax tongue
 /obj/item/organ/tongue/fera/corvid
 	name = "corvid beak"
 	attack_verb_continuous = list("pecks", "stabs")
@@ -146,15 +146,10 @@
 	caw_the_sees[regex(@"(?<=[A-Za-z])c\b", "g")] = "caw"
 	owner.AddComponent(/datum/component/speechmod, replacements = caw_the_sees)
 
-//obj/item/organ/tongue/fera/corvid/on_bodypart_remove(obj/item/bodypart/head)
-	//. = ..()
-	//remove_organ_trait(TRAIT_CORVID_TONGUE)
-
-
-/// Basic Corax tongue given on feral shift ///
+/// Basic Corax tongue given on feral shift
 /obj/item/organ/tongue/fera/corvid/basic
 
-/// Speech modification logic for our tongue's non-native languages
+/// Speech modification logic for our Corvid-tongue's non-native languages
 /obj/item/organ/tongue/fera/corvid/basic/modify_speech(datum/source, list/speech_args)
 
 	var/message = speech_args[SPEECH_MESSAGE]
@@ -208,10 +203,10 @@
 //	Regex is a visual nightmare that haunts my eyeballs with horrors not designed to be comprehended - Rhys
 
 
-/// Advanced Corax tongue for Cawcophany ///
+/// Advanced Corax tongue for Cawcophany
 /obj/item/organ/tongue/fera/corvid/advanced
 
-// Our Corvid-tongue is present but far less restricting
+/// Our Corvid-tongue is present but far less restricting
 /obj/item/organ/tongue/fera/corvid/advanced/modify_speech(datum/source, list/speech_args)
 	var/message = speech_args[SPEECH_MESSAGE]
 	speech_args[SPEECH_SPANS] |= SPAN_ITALICS

@@ -1,7 +1,7 @@
 /*
 					|	To try to convey corvid (or other) mimicry over actual full speech we
 	Corvid-tongue	|	limit their wording and pick out random (but still in-order) words
-	|				|	alongside some other quirks. Use the related organ for carbons.
+					|	alongside some other quirks. Use the related organ for carbons.
 */
 /datum/element/corvid_tongue
 	var/list/caw_the_sees = new(list())

@@ -73,7 +73,12 @@
 	. = ..()
 	AddComponent(/datum/component/obeys_commands, pet_commands)
 	AddElement(/datum/element/cultist_pet, pet_cult_icon_state = cult_icon_state)
-	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]", collar_resting_icon_state = TRUE) // DARKPACK EDIT CHANGE - Collar Icons
+	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]")//, collar_resting_icon_state = TRUE) // DARKPACK EDIT CHANGE - COLLAR ICONS
+	// DARKPACK EDIT ADD START - DEXTROUS
+	AddElement(/datum/element/dextrous, hands_count = 1)
+	AddElement(/datum/element/pick_and_drop_only)
+	ADD_TRAIT(src, TRAIT_SMALL_HANDS, INNATE_TRAIT)
+	// DARKPACK EDIT ADD END - DEXTROUS
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/pet_bonus, "purr", /datum/mood_event/pet_animal)
 	AddElement(/datum/element/footstep, footstep_type = FOOTSTEP_MOB_CLAW)

@@ -57,8 +57,8 @@
 // DARKPACK EDIT ADD START - FLYING
 /mob/living/basic/bat/update_icon_state()
 	. = ..()
-	if(stat == DEAD)
-		icon_state = icon_dead
+	//if(stat == DEAD)
+	//	icon_state = icon_dead
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		icon_state = "bat"
 	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
@@ -81,7 +81,7 @@
 	var/mob/living/basic/bat/bat = owner
 	if(!istype(bat))
 		return
-	if (HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
+	if(HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
 		to_chat(bat, span_notice("You settle gently back onto the ground..."))
 		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 	else
@@ -94,3 +94,4 @@
 /mob/living/basic/bat/mouse_drop_dragged(atom/over)
 	if(!perch(over))
 		return
+// DARKPACK EDIT ADD END - PERCHING
