@@ -17,9 +17,9 @@
 	. = ..()
 	update_appearance()
 	// random money placing on the map init
-	if(src.pixel_x == 0 && src.pixel_y == 0)
-		src.pixel_x = rand(-16, 16)
-		src.pixel_y = rand(-16, 16)
+	if(mapload && pixel_x == 0 && pixel_y == 0)
+		pixel_x = rand(-16, 16)
+		pixel_y = rand(-16, 16)
 
 /obj/item/stack/dollar/update_icon_state()
 	. = ..()
