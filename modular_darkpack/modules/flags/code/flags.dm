@@ -5,6 +5,7 @@
 	buildable_sign = FALSE
 	mouse_drag_pointer = MOUSE_ACTIVE_POINTER
 	var/item_flag = /obj/item/sign/flag
+	var/flag_skin
 
 /obj/structure/sign/flag/wrench_act(mob/living/user, obj/item/wrench/I)
 	return
@@ -21,6 +22,9 @@
 		user.visible_message(span_notice("[user] grabs and folds \the [src.name]."), span_notice("You grab and fold \the [src.name]."))
 		var/obj/item/flag_item = new item_flag(loc)
 		TransferComponents(flag_item)
+		if(flag_skin)
+			var/datum/atom_skin/skin = get_atom_skins()[flag_skin]
+			skin.apply(flag_item, user)
 		user.put_in_hands(flag_item)
 		qdel(src)
 
@@ -66,7 +70,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/california, 32)
 /obj/structure/sign/flag/california/rare
 	var/always = FALSE
 
-MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/califorina/rare, 32)
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/california/rare, 32)
 
 /obj/structure/sign/flag/california/rare/Initialize(mapload)
 	. = ..()
