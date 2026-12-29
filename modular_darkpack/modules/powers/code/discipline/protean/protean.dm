@@ -191,7 +191,7 @@
 		owner.adjust_blood_pool(-1)
 		skipped_over = TRUE
 	//Otherwise, 3 TURN wait.
-	else if(!do_after(owner, 3 TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, \
+	else if(!do_after(owner, 3 FAST_TURNS, timed_action_flags = IGNORE_USER_LOC_CHANGE|IGNORE_HELD_ITEM, \
 			extra_checks = CALLBACK(src, PROC_REF(still_transforming)), interaction_key = disc_interaction_key))
 		return FALSE
 
