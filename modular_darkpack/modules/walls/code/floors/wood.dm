@@ -43,6 +43,7 @@
 
 /turf/open/floor/wood/smooth/old
 	icon_state = "wood_smooth_old"
+	base_icon_state = "wood_smooth_old"
 
 /turf/open/floor/wood/ornate
 	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
