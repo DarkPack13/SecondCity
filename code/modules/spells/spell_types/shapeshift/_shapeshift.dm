@@ -172,6 +172,8 @@
 
 	new_shape.replace_storyteller_stats(caster.storyteller_stats) // DARKPACK EDIT ADD - STORYTELLER_STATS
 
+	SEND_SIGNAL(caster, COMSIG_ON_SHAPESHIFT)
+
 	return new_shape
 
 /// Actually does the un-shapeshift, from the caster. (Caster is a shapeshifted mob.)

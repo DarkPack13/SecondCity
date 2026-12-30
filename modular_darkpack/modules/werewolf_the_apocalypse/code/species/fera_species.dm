@@ -45,6 +45,9 @@
 
 /datum/species/human/shifter/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
+
+	SEND_SIGNAL(human_who_gained_species, COMSIG_ON_SHAPESHIFT)
+
 	if(speed_mod)
 		human_who_gained_species.add_movespeed_modifier(speed_mod)
 
@@ -52,10 +55,6 @@
 
 	if(mob_size_override)
 		human_who_gained_species.mob_size = mob_size_override
-
-	if(length(human_who_gained_species.buckled_mobs))
-		for(var/mob/living/buckled in human_who_gained_species.buckled_mobs)
-			buckled.perch_offset_application()
 
 
 	add_buffs(human_who_gained_species)

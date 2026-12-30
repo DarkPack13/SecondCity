@@ -63,7 +63,9 @@
 
 	// DARKPACK EDIT ADD START - PERCHING
 	if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
-		if(iszulo(parent) || (get_corax_splat(parent) && ((islupus(parent) || iscrinos(parent)))))
+		if(iszulo(living_parent) || (get_corax_splat(living_parent) && (islupus(living_parent) || iscrinos(living_parent)))) // Zulo or non-human Corax
+			. = FALSE
+		else if(get_corax_splat(rider) && !islupus(rider)) // Kick off non-corvid Corax
 			. = FALSE
 		else
 			return
@@ -251,6 +253,7 @@
 	. = ..()
 	RegisterSignal(parent, COMSIG_LIVING_UNARMED_ATTACK, PROC_REF(on_host_unarmed_melee))
 	RegisterSignal(parent, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(check_carrier_fall_over))
+	RegisterSignal(parent, COMSIG_ON_SHAPESHIFT, PROC_REF(vehicle_moved)) // DARKPACK EDIT ADD - PERCHING
 
 /datum/component/riding/creature/human/log_riding(mob/living/living_parent, mob/living/rider)
 	if(!istype(living_parent) || !istype(rider))
@@ -286,6 +289,7 @@
 	for(var/mob/living/rider as anything in human_parent.buckled_mobs)
 		// DARKPACK EDIT ADD START - PERCHING
 		if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
+			vehicle_moved()
 			continue
 		// DARKPACK EDIT ADD END - PERCHING
 		human_parent.unbuckle_mob(rider)

@@ -8,7 +8,9 @@
 	if(!living_target)
 		return
 
-	perch_offset_application()
+	// Perch process takes too long to apply offsets on first perch
+	ADD_TRAIT(src, TRAIT_PERCH_ATTEMPT, REF(src))
+	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_PERCH_ATTEMPT, REF(src)), 1 SECONDS)
 
 	if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
 		balloon_alert(src, "already perched!")
@@ -67,19 +69,15 @@
 /mob/living/proc/perch_toggle(perched)
 	if(!perched)
 		REMOVE_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
-		UnregisterSignal(src.buckled, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(perch_offset_application))
 	else
 		ADD_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
-		RegisterSignal(src.buckled, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(perch_offset_application))
 	update_appearance(UPDATE_ICON_STATE)
 
 #undef PERCH_SOURCE
 
 /// Offset and layer handling ///
 // Simplemob Corvid overlays need to account for resting - INVESTIGATE
-// Corax still regrow lost tongues (re-check)
 
-// Offsets don't get re-applied on shift/rest/stand before action which looks really weird
 // Bats get deleted on death somehow?
 // Find a standard offset adjustment for giant/short traited characters
 
@@ -88,19 +86,9 @@
 // and also offset measurements
 // fix component removal on element
 
-// rest and dead collars look at corgi
+// HANDLE GANGREL AND FERA SHAPESHIFTS ON SHOULDER
 // check icon state updating for corax otherwise it works
 
-
-// This looks scuffed but otherwise either the main perched trait won't apply in time for offsets or changing states won't immediately update offsets
-/mob/living/proc/perch_offset_application()
-	//addtimer(CALLBACK(src, PROC_REF(perch_offset_application_update), 2 SECONDS))
-	ADD_TRAIT(src, TRAIT_PERCH_ATTEMPT, REF(src))
-	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_PERCH_ATTEMPT, REF(src)), 1 SECONDS)
-	update_appearance(UPDATE_OVERLAYS)
-
-//mob/living/proc/perch_offset_application_update()
-	//src.update_transform()
 
 /mob/living/proc/perching_offset(seat) // X, Y, under/over perch sprite
 	return list(

@@ -18,7 +18,7 @@
 	icon_state = "[base_icon_state][color_id]"
 	icon_living = "[base_icon_state][color_id]"
 	icon_dead = "[base_icon_state][color_id]_dead"
-	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]")//, collar_resting_icon_state = TRUE)
+	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]", collar_resting_icon_state = TRUE)
 
 /mob/living/basic/pet/dog/darkpack/update_icon_state()
 	. = ..()
