@@ -148,7 +148,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/england, 32)
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/flag/wales, 32)
 
 /obj/structure/sign/flag/ireland
-	name = "flag of Ireand"
+	name = "flag of Ireland"
 	desc = "The flag of the Republic of Ireland."
 	icon_state = "flag_ireland"
 	icon = 'modular_darkpack/modules/flags/icons/flags.dmi'
