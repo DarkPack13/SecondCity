@@ -1,5 +1,6 @@
 #define HUD_MOB_BLOODPOOL "mob_bloodpool"
 #define HUD_MOB_ZONE "mob_zone"
+#define HUD_MOB_ZONE_SECRET "mob_zone_secret"
 
 #define HUD_MOB_DICE_ROLL "mob_dice_roll" // STORYTELLER_STATS
 
