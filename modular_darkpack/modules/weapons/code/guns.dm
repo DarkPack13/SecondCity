@@ -1063,7 +1063,7 @@
 
 /obj/item/gun/ballistic/automatic/darkpack/flintlock
 	name = "flintlock pistol"
-	desc = "A antique flintlock pistol, be careful to not nail the neighbors dog!"
+	desc = "An antique flintlock pistol, be careful to not nail the neighbors dog!"
 	icon_state = "pistol_flintlock"
 	inhand_icon_state = "pistol_flintlock"
 	worn_icon_state = "pistol_flintlock"
