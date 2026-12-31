@@ -95,6 +95,9 @@
 // and also offset measurements
 // fix component removal on element
 
+// unfuckle snails and make protean crow not mute
+// make non-cawcaphony default to primal
+
 /mob/living/proc/perching_offset(seat) // X, Y, under/over perch sprite
 	return list(
 			TEXT_NORTH = list(0, 0, MOB_ABOVE_PIGGYBACK_LAYER),

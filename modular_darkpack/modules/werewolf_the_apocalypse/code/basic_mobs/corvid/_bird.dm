@@ -205,6 +205,13 @@
 	icon_dead = "crow"
 	sprite_color = "crow"
 
+/mob/living/basic/corvid/update_overlays()
+	. = ..()
+
+	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes" + sprite_state, src, effect_type = EMISSIVE_SPECULAR)
+	. += emissive_overlay
+
+
 /mob/living/basic/corvid/raven
 	name = "raven"
 	desc = "Unlike a crow, it has a wedge shaped tail."
