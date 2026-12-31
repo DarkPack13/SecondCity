@@ -7,7 +7,10 @@
 	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
 
 
-/// Attacks the target mob; SUCCEEDED when target is gone, FAILED when target goes down (Which lets us flush the fucker instead)
+/// Warrants and retaliation can select a target who shares the NPC's faction.
+/datum/targeting_strategy/basic/npc_attack
+	ignore_faction = TRUE
+
 /datum/bt_node/ai_behavior/human_attack_mob
 	var/target_key
 	/// seconds_per_tick from the perform() that kicked off the current async attack.
@@ -20,11 +23,15 @@
 	if(async_flags)
 		return async_flags
 
-	var/mob/living/target = controller.blackboard[target_key]
 	var/mob/living/living_pawn = controller.pawn
-	var/datum/targeting_strategy/strategy = GET_TARGETING_STRATEGY(controller.blackboard[BB_TARGETING_STRATEGY])
+	if(living_pawn.next_move > world.time)
+		return AI_BEHAVIOR_FAILED
 
-	if(QDELETED(target) || !strategy.is_valid_target(living_pawn, target))
+	var/mob/living/target = controller.blackboard[target_key]
+	var/datum/targeting_strategy/strategy = GET_TARGETING_STRATEGY(/datum/targeting_strategy/basic/npc_attack)
+	if(!istype(target) || target == living_pawn || QDELETED(target))
+		return AI_BEHAVIOR_FAILED
+	if(!strategy.is_valid_target(living_pawn, target, /datum/bt_node/ai_behavior/acquire_target::vision_range, controller))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	var/obj/item/holding_weapon
@@ -51,13 +58,8 @@
 	attack_seconds_per_tick = 0
 	attack_holding_weapon = null
 
-/// Attack with held weapon or bite; try to disarm if target is holding something
 /datum/bt_node/ai_behavior/human_attack_mob/proc/human_attack(datum/ai_controller/controller, mob/living/target, seconds_per_tick, disarm, holding_weapon)
 	var/mob/living/living_pawn = controller.pawn
-
-	if(living_pawn.next_move > world.time)
-		return FALSE
-
 	living_pawn.face_atom(target)
 
 	var/obj/item/potential_weapon = living_pawn.is_holding_item_of_type(/obj/item)
@@ -70,30 +72,40 @@
 		else
 			if(potential_weapon != living_pawn.get_active_held_item())
 				living_pawn.swap_hand(living_pawn.get_inactive_hand_index())
-			controller.ai_interact(target = target, combat_mode = TRUE)
+			var/obj/item/gun/held_gun = astype(potential_weapon)
+			var/bash = held_gun && !held_gun.can_shoot()
+			controller.ai_interact(target = target, modifiers = bash ? list(RIGHT_CLICK = TRUE) : null, combat_mode = TRUE)
 		return TRUE
 
 	if(!potential_weapon)
 		return FALSE
 
 	// target out of melee reach — try ranged or throw
+	var/obj/item/gun/gun
+	for(var/obj/item/gun/held_gun in living_pawn.get_hand_slots())
+		if(held_gun.can_shoot())
+			gun = held_gun
+			break
+	if(!gun)
+		var/obj/item/throwable = living_pawn.get_active_held_item()
+		if(!throwable || isgun(throwable) || prob(95))
+			return FALSE
+
 	var/atom/real_target = target
 	if(prob(10)) // artificial miss
 		real_target = pick(oview(2, target))
 
-	var/obj/item/gun/gun = living_pawn.is_holding_item_of_type(/obj/item/gun)
-	var/can_shoot = gun?.can_shoot() || FALSE
-	if(gun || (!can_shoot && prob(95)))
+	if(gun)
 		if(gun != living_pawn.get_active_held_item())
-			living_pawn.swap_hand(living_pawn.get_inactive_hand_index())
-		controller.ai_interact(target = real_target, combat_mode = TRUE)
-	else
-		living_pawn.throw_item(real_target)
-	return TRUE
+			living_pawn.swap_hand(living_pawn.get_held_index_of_item(gun))
+		return controller.ai_interact(target = real_target, combat_mode = TRUE)
+
+	return living_pawn.throw_item(real_target)
 
 
 /// Prepare the held item for immeditate combat
 /datum/bt_node/ai_behavior/human_ready_weapon
+	time_between_perform = 2 SECONDS
 
 /datum/bt_node/ai_behavior/human_ready_weapon/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
@@ -101,104 +113,94 @@
 	if(living_pawn.next_move > world.time)
 		return AI_BEHAVIOR_FAILED
 
-	var/obj/item/potential_weapon = living_pawn.is_holding_item_of_type(/obj/item)
+	var/obj/item/gun/ballistic/firearm = living_pawn.is_holding_item_of_type(/obj/item/gun/ballistic)
+	var/obj/item/potential_weapon = firearm || living_pawn.is_holding_item_of_type(/obj/item)
 	if(!potential_weapon)
 		return AI_BEHAVIOR_FAILED
 
 	var/datum/component/two_handed/twohanded = potential_weapon.GetComponent(/datum/component/two_handed)
 	if(twohanded && !twohanded.wielded)
 		twohanded.wield(living_pawn)
-		return AI_BEHAVIOR_SUCCEEDED
+		return twohanded.wielded ? AI_BEHAVIOR_SUCCEEDED : (AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED)
 	var/datum/component/transforming/transforming = potential_weapon.GetComponent(/datum/component/transforming)
 	if(transforming && !transforming.active)
 		transforming.set_active(potential_weapon)
 		return AI_BEHAVIOR_SUCCEEDED
 
-	if(istype(potential_weapon, /obj/item/gun/ballistic))
-		if(handle_gun(potential_weapon, controller))
+	if(firearm && !firearm.can_shoot())
+		if(handle_gun(firearm, controller))
 			return AI_BEHAVIOR_SUCCEEDED
-		else
-			return AI_BEHAVIOR_FAILED
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	return AI_BEHAVIOR_FAILED
 
 /datum/bt_node/ai_behavior/human_ready_weapon/proc/handle_gun(obj/item/gun/ballistic/weapon, datum/ai_controller/controller)
-	var/mob/living/living_pawn = controller.pawn
-	if(weapon.can_shoot())
-		return FALSE
+	if(!weapon.magazine?.ammo_count(FALSE))
+		return try_reload(weapon, controller)
 
-	if(!weapon?.magazine.ammo_count())
-		if(try_reload(weapon, controller))
-			return TRUE
+	if(weapon.bolt_type == BOLT_TYPE_NO_BOLT)
+		weapon.chamber_round()
+	else if(weapon.bolt_type == BOLT_TYPE_LOCKING && weapon.bolt_locked)
+		weapon.drop_bolt(controller.pawn)
 	else
-		// This is not fullproof, I think.
-		weapon.rack(living_pawn)
-		if(!weapon.chambered)
-			weapon.chamber_round()
-
-	/*
-		weapon.rack(living_pawn)
-		if(!weapon.chambered)
-			weapon.chamber_round()
-	*/
+		weapon.rack(controller.pawn)
+	return TRUE
 
 /datum/bt_node/ai_behavior/human_ready_weapon/proc/try_reload(obj/item/gun/ballistic/weapon, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
+	var/obj/item/ammo = weapon.find_npc_ammo(living_pawn)
+	if(!ammo)
+		return FALSE
+	if(weapon.internal_magazine)
+		return weapon.load_gun(ammo, living_pawn)
+	if(!weapon.magazine)
+		return weapon.insert_magazine(living_pawn, ammo)
+	weapon.eject_magazine(living_pawn, TRUE, ammo, mag_retention = FALSE)
+	return weapon.magazine == ammo
 
-	var/list/possible_ammo = list()
-	for(var/obj/item/worn_item in living_pawn.get_equipped_items(INCLUDE_POCKETS))
-		possible_ammo |= worn_item
-		if(istype(worn_item, /obj/item/storage/backpack)) // 100% a better way to do this....
-			for(var/obj/item/backpack_content in worn_item.contents)
-				possible_ammo |= backpack_content
+/obj/item/gun/ballistic/proc/find_npc_ammo(mob/living/user)
+	var/list/possible_ammo = user.get_equipped_items(INCLUDE_POCKETS|INCLUDE_HELD)
+	for(var/obj/item/storage/backpack/backpack in possible_ammo)
+		possible_ammo += backpack.contents
 
-	var/offhand = living_pawn.get_inactive_held_item()
-	if(offhand)
-		possible_ammo += offhand
+	if(internal_magazine)
+		for(var/obj/item/ammo_casing/round in possible_ammo)
+			if(round.loaded_projectile && magazine?.is_compatible_round(round))
+				return round
+		return null
 
-	if(istype(weapon.magazine, /obj/item/ammo_box/magazine/internal))
-		var/obj/item/ammo_box/magazine/internal_mag = weapon.magazine
-		var/desired_ammo_type = internal_mag.ammo_type
-		for(var/obj/item/stuff in possible_ammo)
-			if(istype(stuff, desired_ammo_type))
-				weapon.load_gun(stuff, living_pawn)
-				return TRUE
-	else
-		var/mag_type = weapon.accepted_magazine_type
-		for(var/obj/item/stuff in possible_ammo)
-			if(istype(stuff, mag_type))
-				if (!weapon.magazine)
-					weapon.insert_magazine(living_pawn, stuff)
-				weapon.eject_magazine(living_pawn, TRUE, stuff, mag_retention = FALSE)
-				return TRUE
-
-/datum/bt_node/ai_behavior/human_ready_weapon/proc/rack_held_gun(obj/item/gun/ballistic/weapon, mob/user)
-	if(weapon.bolt_locked)
-		weapon.drop_bolt()
-	weapon.rack(user)
+	for(var/obj/item/ammo_box/magazine/spare in possible_ammo)
+		if(istype(spare, accepted_magazine_type) && spare.ammo_count(FALSE))
+			return spare
+	return null
 
 
-// Were holding something? DO something with it if we dont need it.
 /datum/bt_node/ai_behavior/human_stow_weapon
+	time_between_perform = 2 SECONDS
 	var/owned_items_key = BB_ITEMS_OWNED
 
 /datum/bt_node/ai_behavior/human_stow_weapon/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
-	for(var/obj/item/held_item in living_pawn.get_held_items())
+	if(!living_pawn.is_holding_items())
+		return AI_BEHAVIOR_FAILED
+
+	for(var/index in 1 to living_pawn.get_num_hand_slots())
+		var/obj/item/held_item = living_pawn.get_item_for_held_index(index)
+		if(!held_item)
+			continue
 		if(!(held_item in controller.blackboard[owned_items_key]))
 			if(prob(controller.get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY)))
-				if(living_pawn.dropItemToGround(held_item)) // Not mine, i dont want it.
-					return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
-				return AI_BEHAVIOR_FAILED
-			else
-				controller.add_blackboard_key_lazylist(owned_items_key, held_item) // MINE now.
+				if(living_pawn.dropItemToGround(held_item))
+					return AI_BEHAVIOR_SUCCEEDED
+				continue
+			controller.add_blackboard_key_lazylist(owned_items_key, held_item)
 
 		var/datum/component/transforming/transforming = held_item.GetComponent(/datum/component/transforming)
 		if(transforming?.active)
 			transforming.set_inactive(held_item)
-			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+			return AI_BEHAVIOR_SUCCEEDED
 
 		if(held_item.equip_to_best_slot(living_pawn))
-			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+			return AI_BEHAVIOR_SUCCEEDED
 
-	return AI_BEHAVIOR_FAILED
+	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED

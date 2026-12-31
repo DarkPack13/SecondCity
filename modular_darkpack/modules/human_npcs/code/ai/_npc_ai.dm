@@ -1,5 +1,5 @@
 /datum/ai_controller/npc
-	ai_movement = /datum/ai_movement/basic_avoidance // /datum/ai_movement/jps
+	ai_movement = /datum/ai_movement/basic_avoidance
 	movement_delay = 0.8 SECONDS
 
 	ai_traits = parent_type::ai_traits | RUN_WHILE_UNWATCHED
@@ -17,6 +17,8 @@
 	)
 
 	COOLDOWN_DECLARE(car_dodge)
+	var/datum/weakref/dodged_car
+	COOLDOWN_DECLARE(kill_credit)
 
 /datum/ai_controller/npc/PossessPawn(atom/new_pawn)
 	if(!isliving(new_pawn))
@@ -27,12 +29,10 @@
 	movement_delay = living_pawn.cached_multiplicative_slowdown
 
 	RegisterSignal(new_pawn, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_attacked))
-	RegisterSignal(new_pawn, COMSIG_LIVING_START_PULL, PROC_REF(on_startpulling))
+	RegisterSignal(new_pawn, COMSIG_LIVING_GET_PULLED, PROC_REF(on_get_pulled))
 	RegisterSignals(new_pawn, list(COMSIG_LIVING_TRY_SYRINGE_INJECT, COMSIG_LIVING_TRY_SYRINGE_WITHDRAW), PROC_REF(on_try_syringe))
 	RegisterSignal(new_pawn, COMSIG_CARBON_CUFF_ATTEMPTED, PROC_REF(on_attempt_cuff))
-	// Annoy the NPC when pushed around
 	RegisterSignal(new_pawn, COMSIG_LIVING_MOB_BUMPED, PROC_REF(handle_bumped))
-	// Be annoyed if helped
 	RegisterSignal(new_pawn, COMSIG_CARBON_HELP_ACT, PROC_REF(handle_helped))
 
 	RegisterSignal(new_pawn, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
@@ -41,23 +41,24 @@
 
 	RegisterSignal(new_pawn, COMSIG_LIVING_DEATH, PROC_REF(on_death))
 
-	return ..() //Run parent at end
+	return ..()
 
 /datum/ai_controller/npc/UnpossessPawn(destroy)
 	UnregisterSignal(pawn, list(
 		COMSIG_MOB_MOVESPEED_UPDATED,
 		COMSIG_ATOM_WAS_ATTACKED,
-		COMSIG_LIVING_START_PULL,
+		COMSIG_LIVING_GET_PULLED,
 		COMSIG_LIVING_TRY_SYRINGE_INJECT,
 		COMSIG_LIVING_TRY_SYRINGE_WITHDRAW,
 		COMSIG_CARBON_CUFF_ATTEMPTED,
 		COMSIG_LIVING_MOB_BUMPED,
 		COMSIG_CARBON_HELP_ACT,
+		COMSIG_ATOM_EXAMINE,
 		COMSIG_CAR_NEAR_IMPACT,
 		COMSIG_LIVING_DEATH,
 	))
 
-	return ..() //Run parent at end
+	return ..()
 
 /datum/ai_controller/npc/proc/update_movespeed(mob/living/pawn)
 	SIGNAL_HANDLER
@@ -82,14 +83,42 @@
 		return AI_UNABLE_TO_RUN
 	return ..()
 
-///Reactive events to being hit
+/datum/ai_controller/npc/note_unreachable_target(atom/target)
+	if(QDELETED(target) || LAZYACCESS(blackboard[BB_TEMPORARY_IGNORE_LIST], target))
+		return
+	set_blackboard_key_assoc_lazylist(BB_TEMPORARY_IGNORE_LIST, target, TRUE)
+	addtimer(CALLBACK(src, PROC_REF(retry_unreachable_target), WEAKREF(target)), 15 SECONDS)
+
+/datum/ai_controller/npc/proc/retry_unreachable_target(datum/weakref/target_ref)
+	var/atom/target = target_ref.resolve()
+	if(target)
+		remove_from_blackboard_lazylist_key(BB_TEMPORARY_IGNORE_LIST, target)
+
 /datum/ai_controller/npc/proc/retaliate(mob/living/living_mob, rep_loss = 25)
-	// just to be safe
-	if(QDELETED(living_mob))
+	if(QDELETED(living_mob) || living_mob == pawn)
 		return
 
+	set_blackboard_key_assoc_lazylist(BB_BASIC_MOB_RETALIATE_LIST, living_mob, world.time)
 	if(rep_loss)
 		change_npc_reputation(living_mob, -rep_loss)
+
+/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list/npc
+	target_loss_distance = 0
+	vision_range = DEFAULT_BASIC_FLEE_DISTANCE
+	check_faction = TRUE
+	targeting_strategy = /datum/targeting_strategy/basic/npc_attack
+
+/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list/npc/can_search(datum/ai_controller/controller)
+	var/list/attackers = controller.blackboard[BB_BASIC_MOB_RETALIATE_LIST]
+	for(var/atom/attacker as anything in attackers)
+		if(attackers[attacker] + NPC_RETALIATION_DURATION > world.time)
+			continue
+		var/mob/living/carbon/human/human_attacker = astype(attacker)
+		if(human_attacker?.warrant && istype(controller.pawn, /mob/living/carbon/human/npc/police))
+			controller.remove_from_blackboard_lazylist_key(BB_BASIC_MOB_RETALIATE_LIST, attacker)
+		else
+			controller.forget_target(attacker)
+	return length(attackers) || controller.blackboard_key_exists(target_key)
 
 /datum/ai_controller/npc/proc/react_annoyed(mob/living/annoyer, rep_loss = 5)
 	if(!able_to_run)
@@ -97,14 +126,23 @@
 
 	if(rep_loss)
 		change_npc_reputation(annoyer, -rep_loss)
+	var/last_annoyed = blackboard[BB_LAST_ANNOYED]
+	if(!isnull(last_annoyed) && world.time < last_annoyed + 5 SECONDS)
+		return
 	set_blackboard_key(BB_LAST_ANNOYED, world.time)
 	set_blackboard_key(BB_CURRENT_ANNOYER, annoyer)
 
-/datum/ai_controller/npc/proc/on_attacked(datum/source, mob/attacker, attack_flags)
+/datum/ai_controller/npc/proc/record_attacker(atom/attacker)
+	set_blackboard_key(BB_LAST_ATTACKER, attacker)
+	COOLDOWN_START(src, kill_credit, 30 SECONDS)
+
+/datum/ai_controller/npc/proc/on_attacked(mob/living/source, mob/attacker, attack_flags)
 	SIGNAL_HANDLER
 
+	if(source.stat == DEAD || attacker == source || QDELETED(attacker))
+		return
 	if(attack_flags & ATTACKER_DAMAGING_ATTACK)
-		set_blackboard_key(BB_LAST_ATTACKER, attacker)
+		record_attacker(attacker)
 		alert_crime_bystanders(CRIME_BATTERY, pawn, attacker)
 		if((get_npc_reputation(attacker) < 100) && prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 1.5))
 			retaliate(attacker)
@@ -112,18 +150,15 @@
 		if((get_npc_reputation(attacker) < 75) && prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 1.5))
 			retaliate(attacker)
 
-/datum/ai_controller/npc/proc/on_startpulling(datum/source, atom/movable/puller, state, force)
+/datum/ai_controller/npc/proc/on_get_pulled(mob/living/source, mob/living/puller)
 	SIGNAL_HANDLER
-	var/mob/living/living_pawn = pawn
-	if(get_npc_reputation(living_pawn.pulledby) >= 75)
+	if(get_npc_reputation(puller) >= 75)
 		return
 
-	if(!living_pawn.incapacitated && prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 0.75)) // nuh uh you don't pull me!
-		retaliate(living_pawn.pulledby)
-		return TRUE
+	if(!source.incapacitated && prob(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) * 0.75))
+		retaliate(puller)
 	else
-		react_annoyed(living_pawn.pulledby)
-		return TRUE
+		react_annoyed(puller)
 
 /datum/ai_controller/npc/proc/on_try_syringe(datum/source, mob/user)
 	SIGNAL_HANDLER
@@ -187,16 +222,16 @@
 /datum/ai_controller/proc/get_npc_attribute(target_key)
 	if(target_key in blackboard)
 		return clamp(blackboard[target_key], 0, 100)
-	return 50 // Average.
+	return 50
 
 /datum/ai_controller/proc/get_npc_reputation(mob/living/target, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
 	if(target == pawn)
-		return 100 // Thats me..
+		return 100
 
 	if(!istype(target))
 		return NPC_STARTING_REPUTATION
 
-	. = 0
+	. = NPC_STARTING_REPUTATION + LAZYACCESS(blackboard[target_key], target)
 
 	var/atom/movable/movable_pawn = astype(pawn)
 	if(movable_pawn?.faction_check_atom(target))
@@ -218,41 +253,48 @@
 	if(highest_social_attribute)
 		. += highest_social_attribute * 5
 
-	var/social_ability = blackboard_key_exists(BB_FAVORED_SOCIAL_ABILITY) ? target.st_get_stat(BB_FAVORED_SOCIAL_ABILITY) : target.st_get_stat(STAT_EXPRESSION)
+	var/social_ability = target.st_get_stat(blackboard[BB_FAVORED_SOCIAL_ABILITY] || STAT_EXPRESSION)
 	if(social_ability)
 		. += social_ability * 5
-
-	if(target_key in blackboard)
-		. += blackboard[target_key][target]
-	else
-		. += NPC_STARTING_REPUTATION // Average. Because we have no other opinion yet.
 
 	. = clamp(., 0, 100)
 
 /datum/ai_controller/proc/change_npc_reputation(mob/living/target, reputation_change, target_key = BB_HUMAN_ASSOC_ATTRIBUTE_REPUTATION)
 	if(target == pawn)
-		return // Thats me..
-
-	if(!(target_key in blackboard))
-		set_blackboard_key_assoc_lazylist(target_key, target, NPC_STARTING_REPUTATION + reputation_change)
 		return
 
 	add_blackboard_key_assoc_lazylist(target_key, target, reputation_change)
 
 
-/datum/ai_controller/npc/proc/car_near_impact(atom/source, atom/car)
+/datum/ai_controller/npc/proc/car_near_impact(atom/source, obj/darkpack_car/car)
 	SIGNAL_HANDLER
 
-	set_blackboard_key(BB_INCOMING_CAR, car) // Causes them to dodge via a behavoir node. Could maybe swap to a direct planning but i forgot the proc.
+	if(!able_to_run || (!COOLDOWN_FINISHED(src, car_dodge) && dodged_car?.resolve() == car))
+		return
+	set_blackboard_key(BB_INCOMING_CAR, car)
+
+/datum/ai_controller/npc/proc/can_return_home()
+	if(!dodged_car)
+		return TRUE
+	if(!COOLDOWN_FINISHED(src, car_dodge))
+		return FALSE
+	var/obj/darkpack_car/car = dodged_car.resolve()
+	if(car?.threatens_turf(blackboard[BB_CURRENT_HOME]))
+		return FALSE
+	dodged_car = null
+	return TRUE
 
 /datum/ai_controller/npc/proc/on_death(mob/living/target, gibbed)
 	SIGNAL_HANDLER
 
-	if(!blackboard_key_exists(BB_LAST_ATTACKER))
+	var/mob/living/last_attacker = blackboard[BB_LAST_ATTACKER]
+	clear_blackboard_key(BB_LAST_ATTACKER)
+	if(QDELETED(last_attacker) || COOLDOWN_FINISHED(src, kill_credit))
 		return
 
-	var/mob/living/last_attacker = blackboard[BB_LAST_ATTACKER]
-	if (!last_attacker || (get_dist(pawn, last_attacker) >= 10))
+	var/turf/victim_turf = get_turf(target)
+	var/turf/attacker_turf = get_turf(last_attacker)
+	if(!victim_turf || victim_turf.z != attacker_turf?.z || get_dist(victim_turf, attacker_turf) >= 10)
 		return
 
 	if(get_npc_attribute(BB_HUMAN_ATTRIBUTE_AGGRESSION) >= 75) // Im lowkey evil. Players and cops dont care if i bite it..
@@ -265,7 +307,8 @@
 	if(!istype(killer))
 		return
 
-	SEND_SIGNAL(killer, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
+	if(!blackboard[BB_KILLED_BY_OVERFEEDING])
+		SEND_SIGNAL(killer, COMSIG_PATH_HIT, -1, 0, FALSE, 8)
 	killer.killed_count += 1
 	if(!killer.warrant && !killer.ignores_warrant)
 		if(killer.killed_count >= 5)

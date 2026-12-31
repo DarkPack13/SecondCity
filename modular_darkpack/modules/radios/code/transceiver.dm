@@ -81,7 +81,6 @@
 	radio_network = NETWORK_POLICE
 	radio_frequency = FREQ_POLICE
 	var/obj/item/radio/headset/darkpack/police/radio
-	var/list/reported_crimes = list() // Primarly here right now to ensure a ref to crimes are held for topic calls.
 	COOLDOWN_DECLARE(crime_reporting_cooldown)
 
 /obj/machinery/radio_tranceiver/police/Initialize(mapload)
@@ -115,7 +114,8 @@
 	crime.reported = TRUE
 
 	COOLDOWN_START(src, crime_reporting_cooldown, 5 SECONDS)
-	var/gps = "<a href='byond://?src=[REF(crime)];navigate_to=1'>\[GPS\]</a>"
+	addtimer(CALLBACK(crime, TYPE_PROC_REF(/datum/crime_report, expire_gps)), 5 MINUTES)
+	var/gps = "<a href='byond://?src=[REF(crime)];navigate_to=[crime.creation_time]'>\[GPS\]</a>"
 	var/description = crime.clothing_desc ? "Suspect last seen wearing [crime.clothing_desc]. " : ""
 	switch(crime.crime_type)
 		if(CRIME_GUNSHOTS)
@@ -132,8 +132,6 @@
 			radio.talk_into(src, "A burglary has been reported [vauge_post_location(location)]. [description][gps]", FREQ_POLICE, list(SPAN_ROBOT))
 		if(CRIME_ATM_TAMPERING)
 			radio.talk_into(src, "An ATM was tampered with [vauge_post_location(location)]. [description][gps]]", FREQ_POLICE, list(SPAN_ROBOT))
-
-	reported_crimes |= crime
 
 /obj/machinery/radio_tranceiver/police/proc/vauge_post_location(turf/location)
 	return "[pick("at", "in the area of", "near")] [get_area_name(location, TRUE)]"

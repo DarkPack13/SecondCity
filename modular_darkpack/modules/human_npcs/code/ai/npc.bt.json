@@ -52,7 +52,7 @@
 							},
 							{
 								"type": "subtree",
-								"subtype": "/datum/bt_node/subtree/run_away_from_target",
+								"subtype": "/datum/bt_node/subtree/npc_flee",
 								"bindings": {
 									"byk9gqj4": "BB_CURRENT_FLEE_TARGET"
 								}
@@ -72,6 +72,7 @@
 					"type": "decorator",
 					"decorator": "/datum/bt_node/decorator/bb_key_set",
 					"vars": {
+						"observer_abort": "BT_ABORT_LOWER_PRIORITY",
 						"key": "BB_WITNESSED_CRIME"
 					},
 					"child": {
@@ -112,13 +113,34 @@
 						"key": "BB_CURRENT_HOME"
 					},
 					"child": {
-						"type": "leaf",
-						"behavior": "/datum/bt_node/ai_behavior/move_to_target",
-						"vars": {
-							"target_key": "BB_CURRENT_HOME",
-							"required_dist": 0,
-							"finish_on_arrival": true
-						}
+						"type": "selector",
+						"children": [
+							{
+								"type": "decorator",
+								"decorator": "/datum/bt_node/decorator/is_at_distance",
+								"vars": {
+									"target_key": "BB_CURRENT_HOME",
+									"maximum_distance": 0
+								},
+								"child": {
+									"type": "leaf",
+									"behavior": "/datum/bt_node/ai_behavior/succeed"
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_home",
+								"vars": {
+									"target_key": "BB_CURRENT_HOME",
+									"required_dist": 0,
+									"finish_on_arrival": true
+								}
+							},
+							{
+								"type": "leaf",
+								"behavior": "/datum/bt_node/ai_behavior/succeed"
+							}
+						]
 					}
 				},
 				{
@@ -133,17 +155,11 @@
 						"vars": {
 							"invert": false,
 							"key": "BB_HUMAN_ATTRIBUTE_ENERGY",
-							"minimum": 30
+							"minimum": "NPC_PATROL_MIN_ENERGY"
 						},
 						"child": {
 							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/move_to_target",
-							"vars": {
-								"target_key": "BB_TRAVEL_DESTINATION",
-								"required_dist": 0,
-								"movement_type": "/datum/ai_movement/jps",
-								"clear_key_on_arrival": true
-							}
+							"behavior": "/datum/bt_node/ai_behavior/move_to_target/npcbeacon"
 						}
 					}
 				},
@@ -198,7 +214,7 @@
 						},
 						{
 							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list",
+							"behavior": "/datum/bt_node/ai_behavior/acquire_target/target_from_retaliate_list/npc",
 							"vars": {
 								"target_key": "BB_CURRENT_TARGET",
 								"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
@@ -216,6 +232,7 @@
 								"behavior": "/datum/bt_node/ai_behavior/acquire_target/update_combat_targets",
 								"vars": {
 									"target_key": "BB_CURRENT_TARGET",
+									"target_loss_distance": 0,
 									"hiding_location_key": "BB_CURRENT_TARGET_HIDING_LOCATION"
 								}
 							}

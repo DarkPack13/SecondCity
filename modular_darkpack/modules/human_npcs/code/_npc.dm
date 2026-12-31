@@ -6,8 +6,6 @@
 	// NPC humans get the area of effect, player humans dont.
 	violation_aoe = TRUE
 
-	COOLDOWN_DECLARE(car_dodge)
-
 	/// Used to hold a bunch of global lists for stuff like speech
 	var/datum/socialrole/socialrole
 	/// Default path to use for social role
@@ -58,7 +56,9 @@
 
 /mob/living/carbon/human/npc/revive(full_heal_flags, excess_healing, force_grab_ghost)
 	. = ..()
-	GLOB.alive_human_npc_list |= src
+	if(. && stat != DEAD && !QDELETED(src))
+		ai_controller?.clear_blackboard_key(BB_LAST_ATTACKER)
+		GLOB.alive_human_npc_list |= src
 
 /mob/living/carbon/human/npc/death(gibbed)
 	. = ..()

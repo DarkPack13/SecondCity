@@ -895,7 +895,7 @@
 /turf/open/misc/grass/random/grass,
 /area/vtm/westfield_mall)
 "adh" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/westfield_mall)
 "adi" = (
@@ -1257,10 +1257,6 @@
 	},
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
-"aem" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/westfield_mall)
 "aen" = (
 /obj/structure/closet/secure_closet/freezer/fridge/all_access,
 /obj/item/reagent_containers/blood/vitae,
@@ -2161,7 +2157,7 @@
 /area/vtm/westfield_mall/interior/supply)
 "ahx" = (
 /obj/effect/turf_decal/bordur/corner,
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/westfield_mall)
 "ahy" = (
@@ -2539,7 +2535,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 4
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/westfield_mall)
 "aiz" = (
@@ -3301,11 +3297,6 @@
 	},
 /turf/open/floor/plating/asphalt,
 /area/vtm/westfield_mall/parking_lot)
-"ali" = (
-/obj/effect/turf_decal/asphalt,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/westfield_mall)
 "alj" = (
 /obj/structure/closet/crate/bin{
 	pixel_x = 7;
@@ -3570,7 +3561,7 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
 "alY" = (
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/westfield_mall)
 "alZ" = (
@@ -3935,7 +3926,7 @@
 /turf/open/floor/city/plating_mono,
 /area/vtm/westfield_mall/interior)
 "anl" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "anm" = (
@@ -4182,11 +4173,6 @@
 /obj/structure/flora/rock/pile/darkpack,
 /turf/open/misc/dirt,
 /area/vtm/westfield_mall/forest)
-"aod" = (
-/obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/westfield_mall)
 "aoe" = (
 /obj/effect/spawner/random/vending/colavend,
 /turf/open/floor/city/plating,
@@ -4877,7 +4863,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 9
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "aqf" = (
@@ -6674,13 +6660,6 @@
 /obj/machinery/light/blacklight/directional/north,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop)
-"avZ" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/westfield_mall)
 "awa" = (
 /obj/structure/table/wood,
 /turf/open/floor/carpet/darkpack/bluegold,
@@ -8123,7 +8102,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 1
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/westfield_mall)
 "aAT" = (
@@ -8332,7 +8311,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 5
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "aBG" = (
@@ -9176,7 +9155,7 @@
 /area/vtm/interior/sewer)
 "aEp" = (
 /obj/effect/decal/cleanable/trash,
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "aEq" = (
@@ -9767,7 +9746,7 @@
 /area/vtm/westfield_mall/interior/maintenance)
 "aGj" = (
 /obj/effect/turf_decal/asphalt,
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "aGk" = (
@@ -10190,7 +10169,7 @@
 /turf/open/floor/plating/rough,
 /area/vtm/interior/bianchiBank)
 "aHC" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/city/plating,
 /area/vtm/westfield_mall/interior)
 "aHD" = (
@@ -10470,10 +10449,6 @@
 	},
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/westfield_mall)
-"aIy" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/city/plating,
-/area/vtm/westfield_mall/interior)
 "aIz" = (
 /turf/open/floor/plating/stone,
 /area/vtm/westfield_mall/interior)
@@ -12260,13 +12235,6 @@
 /obj/machinery/vending/boozeomat/private,
 /turf/open/floor/wood/smooth/old,
 /area/vtm/interior/shop)
-"aOA" = (
-/obj/effect/turf_decal/bordur{
-	dir = 1
-	},
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/westfield_mall)
 "aOB" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -12589,10 +12557,6 @@
 	},
 /turf/open/floor/carpet/darkpack/blackgold,
 /area/vtm/interior/church)
-"aPI" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk,
-/area/vtm/westfield_mall)
 "aPJ" = (
 /obj/structure/rack/food{
 	dir = 8;
@@ -12641,7 +12605,7 @@
 /area/vtm/westfield_mall/interior/anarch)
 "aPM" = (
 /obj/machinery/sprinkler,
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/city/plating,
 /area/vtm/westfield_mall/interior)
 "aPN" = (
@@ -12934,7 +12898,7 @@
 /turf/open/floor/city/plating_stone,
 /area/vtm/westfield_mall/interior/techshop)
 "aQJ" = (
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/westfield_mall/parking_lot)
 "aQK" = (
@@ -13100,7 +13064,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/old,
 /area/vtm/westfield_mall)
 "aRi" = (
@@ -13353,11 +13317,6 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/wood/smooth,
 /area/vtm/interior/clinic)
-"aRS" = (
-/obj/machinery/sprinkler,
-/obj/effect/landmark/npcability,
-/turf/open/floor/city/plating,
-/area/vtm/westfield_mall/interior)
 "aRT" = (
 /obj/machinery/light/prince/directional/north,
 /turf/open/floor/carpet/darkpack/bluegold,
@@ -13652,7 +13611,7 @@
 /obj/effect/turf_decal/bordur{
 	dir = 1
 	},
-/obj/effect/landmark/npcactivity,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk,
 /area/vtm/westfield_mall)
 "aTa" = (
@@ -14215,7 +14174,7 @@
 /obj/effect/turf_decal/bordur/corner{
 	dir = 8
 	},
-/obj/effect/landmark/npcability,
+/obj/effect/landmark/npcbeacon,
 /turf/open/floor/plating/sidewalk/rich,
 /area/vtm/westfield_mall)
 "aVc" = (
@@ -15726,10 +15685,6 @@
 /obj/structure/glowshroom/single,
 /turf/open/misc/grass,
 /area/vtm/westfield_mall/forest)
-"aZV" = (
-/obj/effect/landmark/npcability,
-/turf/open/floor/plating/sidewalk/old,
-/area/vtm/westfield_mall/parking_lot)
 "aZW" = (
 /obj/machinery/light/prince/broken/directional/south,
 /turf/open/floor/wood/smooth/old,
@@ -42416,9 +42371,9 @@ aLD
 aLD
 ags
 aSw
-avZ
-aPI
-aPI
+aSZ
+anl
+anl
 aNg
 aXo
 aXo
@@ -42434,9 +42389,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD
@@ -47584,9 +47539,9 @@ ahL
 aoR
 aSw
 ags
-avZ
-aPI
-aod
+aSZ
+anl
+aEp
 aNg
 aXo
 aXo
@@ -47754,9 +47709,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD
@@ -47888,9 +47843,9 @@ ahL
 ahL
 ahL
 ahL
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aNg
 aXo
 aXo
@@ -48058,9 +48013,9 @@ alB
 aXo
 aXo
 aDd
-aod
-aPI
-ali
+aEp
+anl
+aGj
 aTg
 tMt
 aLD
@@ -48344,9 +48299,9 @@ ahL
 ahL
 ahL
 ahL
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aNg
 aXo
 aXo
@@ -48648,9 +48603,9 @@ aoR
 ags
 aSw
 ags
-avZ
-aPI
-aPI
+aSZ
+anl
+anl
 aNg
 aXo
 aXo
@@ -52296,9 +52251,9 @@ adg
 adg
 adg
 aSw
-aOA
-aem
-aem
+aRh
+adh
+adh
 aNg
 aXo
 aXo
@@ -52314,9 +52269,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD
@@ -52600,9 +52555,9 @@ adg
 adg
 adg
 ags
-aOA
-aem
-aem
+aRh
+adh
+adh
 aNg
 aXo
 aXo
@@ -52618,9 +52573,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD
@@ -52811,7 +52766,7 @@ aws
 avF
 aJW
 aPM
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -52838,9 +52793,9 @@ aXr
 aXr
 aXr
 aXr
-aIy
 aHC
-aIy
+aHC
+aHC
 aXr
 aUb
 aXr
@@ -52859,11 +52814,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
 aHC
-aIy
+aHC
+aHC
 aXr
-aIy
+aHC
 aPM
 akW
 aYl
@@ -52962,7 +52917,7 @@ avi
 asp
 avF
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -52991,7 +52946,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -53012,11 +52967,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 aXO
 aYl
 aRB
@@ -53295,7 +53250,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -53316,11 +53271,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 agZ
 aXr
-aIy
+aHC
 akW
 avN
 avl
@@ -53423,7 +53378,7 @@ aXr
 aMC
 aXr
 aHC
-aRS
+aPM
 aXr
 aXr
 aXr
@@ -53446,9 +53401,9 @@ aXr
 aXr
 aXr
 aXr
-aIy
 aHC
-aIy
+aHC
+aHC
 aXr
 aXr
 aXr
@@ -53467,11 +53422,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aPM
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 akW
 aVf
@@ -53574,7 +53529,7 @@ aXr
 aXr
 aMC
 aXr
-aIy
+aHC
 akW
 akW
 akk
@@ -53624,7 +53579,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 akW
 aVf
 avl
@@ -54685,9 +54640,9 @@ aBl
 avF
 akW
 aHC
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 aXr
 aXr
@@ -54836,11 +54791,11 @@ aCX
 aaq
 avF
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -54988,11 +54943,11 @@ aCX
 aKT
 avF
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -55141,9 +55096,9 @@ aCX
 avF
 akW
 aHC
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 aXr
 aXr
@@ -55155,7 +55110,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aHC
 aXr
 aXr
@@ -55308,7 +55263,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -56508,11 +56463,11 @@ aUk
 tJK
 aci
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 akW
 aNu
 akW
@@ -56524,7 +56479,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -56661,9 +56616,9 @@ aJH
 aJH
 akW
 aHC
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 aXr
 aXr
@@ -56675,7 +56630,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aHC
 aXr
 aXr
@@ -56812,11 +56767,11 @@ aLM
 anm
 aLG
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -57920,9 +57875,9 @@ aho
 aGt
 aho
 ats
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aXo
@@ -58224,9 +58179,9 @@ aGt
 aGt
 aGt
 aGQ
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aXo
@@ -58242,9 +58197,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aod
+anl
+anl
+aEp
 aTg
 tMt
 aLD
@@ -58332,11 +58287,11 @@ awu
 awu
 awu
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 akW
 aXr
 awz
@@ -58459,35 +58414,35 @@ aDb
 aYl
 akW
 aPM
-aIy
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aXr
-aIy
 aHC
-aIy
 aXr
-aIy
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aXr
+aHC
+aHC
+aHC
+aXr
+aHC
 aHC
 akW
 aXr
@@ -58546,9 +58501,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD
@@ -58610,7 +58565,7 @@ aJl
 aJl
 aYl
 akW
-aIy
+aHC
 aXr
 aXr
 aXr
@@ -58636,11 +58591,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 agZ
 aXr
-aIy
+aHC
 akW
 aXr
 aUx
@@ -58738,11 +58693,11 @@ aJl
 ako
 acY
 akW
-aIy
+aHC
 aMC
 aMC
 aMC
-aIy
+aHC
 akW
 aEQ
 aEQ
@@ -58832,9 +58787,9 @@ aho
 aGt
 aho
 aGQ
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aXo
@@ -58891,9 +58846,9 @@ aJl
 asy
 akW
 aHC
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 akW
 aak
@@ -58940,11 +58895,11 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aXr
 aXr
 aXr
-aIy
+aHC
 akW
 aNL
 aNL
@@ -59071,7 +59026,7 @@ aXr
 aMC
 aXr
 aHC
-aRS
+aPM
 aXr
 aXr
 aXr
@@ -59093,9 +59048,9 @@ aXr
 aXr
 aXr
 aHC
-aIy
+aHC
 aXr
-aIy
+aHC
 aHC
 akW
 aIN
@@ -59136,9 +59091,9 @@ aho
 aGt
 aho
 aGQ
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aXo
@@ -59222,7 +59177,7 @@ aXr
 aXr
 aMC
 aXr
-aIy
+aHC
 akW
 akW
 akW
@@ -59674,7 +59629,7 @@ akW
 aUk
 akW
 akW
-aIy
+aHC
 aXr
 aMC
 aXr
@@ -59818,14 +59773,14 @@ apa
 apa
 abf
 aHC
-aIy
+aHC
 aXr
 aXr
 aTb
 aXr
 aXr
 aXr
-aIy
+aHC
 aHC
 aXr
 aMC
@@ -59969,7 +59924,7 @@ aLC
 aLC
 aAv
 abf
-aIy
+aHC
 aMC
 aMC
 aMC
@@ -60273,7 +60228,7 @@ apa
 apa
 apa
 abf
-aIy
+aHC
 aMC
 aMC
 aMC
@@ -60286,7 +60241,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 akW
 agq
 agq
@@ -60426,7 +60381,7 @@ apa
 apa
 abf
 aHC
-aIy
+aHC
 aXr
 aXr
 aTb
@@ -60437,7 +60392,7 @@ aXr
 aXr
 aXr
 aXr
-aIy
+aHC
 aHC
 akW
 agq
@@ -61112,9 +61067,9 @@ aho
 aGt
 aho
 aGQ
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aeS
@@ -61416,9 +61371,9 @@ aho
 aGt
 aho
 aGQ
-aZV
-aem
-aem
+aQJ
+adh
+adh
 aNg
 aXo
 aXo
@@ -63544,9 +63499,9 @@ adg
 adg
 adg
 aqf
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aNg
 aXo
 aXo
@@ -63562,9 +63517,9 @@ alB
 aXo
 aXo
 aDd
-aPI
-aPI
-aPI
+anl
+anl
+anl
 aTg
 tMt
 aLD

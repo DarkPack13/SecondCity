@@ -10,6 +10,7 @@
 		"vision_range": 5,
 		"ignore_list_key": "BB_TEMPORARY_IGNORE_LIST",
 		"must_be_reachable": true,
+		"minimum_distance": 1,
 		"reach_distance": 15
 	}
 }

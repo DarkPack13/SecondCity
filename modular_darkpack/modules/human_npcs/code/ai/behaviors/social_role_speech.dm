@@ -7,25 +7,15 @@
 	var/speech_type
 
 /datum/bt_node/ai_behavior/realistic_speech/perform(seconds_per_tick, datum/ai_controller/controller)
-	if(HAS_TRAIT_FROM(src, TRAIT_THINKING_IN_CHARACTER, REF(src)))
-		return AI_BEHAVIOR_DELAY
-
-	if(!prob(speech_chance))
-		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-
 	var/mob/living/pawn = controller.pawn
-	if(!istype(pawn))
+	if(!istype(pawn) || HAS_TRAIT(pawn, TRAIT_THINKING_IN_CHARACTER) || !prob(speech_chance))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
 	var/phrase = controller.get_socialrole_reaction(speech_type)
-	if(!phrase)
+	if(!phrase || !pawn.realistic_say(phrase, stop_moving = FALSE, source = REF(src)))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 
-	INVOKE_ASYNC(src, PROC_REF(speak), pawn, phrase)
-	return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
-
-/datum/bt_node/ai_behavior/realistic_speech/proc/speak(mob/living/pawn, text)
-	pawn.realistic_say(text, source = REF(src))
+	return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_SUCCEEDED
 
 
 /datum/ai_controller/proc/get_socialrole_reaction(speech_type)

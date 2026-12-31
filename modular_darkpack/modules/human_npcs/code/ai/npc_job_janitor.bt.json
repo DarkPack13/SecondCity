@@ -11,7 +11,7 @@
 		"children": [
 			{
 				"type": "leaf",
-				"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+				"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_interaction",
 				"vars": {
 					"target_key": "BB_CURRENT_CLEAN_TARGET"
 				}
@@ -22,6 +22,10 @@
 				"vars": {
 					"target_key": "BB_CURRENT_CLEAN_TARGET"
 				}
+			},
+			{
+				"type": "leaf",
+				"behavior": "/datum/bt_node/ai_behavior/wait_for_cleaning"
 			}
 		]
 	}

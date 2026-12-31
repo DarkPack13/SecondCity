@@ -1,6 +1,9 @@
 /datum/bt_node/subtree/npc_combat
 	behavior_tree_json = "modular_darkpack/modules/human_npcs/code/ai/npc_combat.bt.json"
 
+/datum/bt_node/subtree/npc_flee
+	behavior_tree_json = "modular_darkpack/modules/human_npcs/code/ai/npc_flee.bt.json"
+
 
 // Job Subtrees
 /datum/bt_node/subtree/npc_job_bouncer

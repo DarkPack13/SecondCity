@@ -1,4 +1,15 @@
-// Pickup that can.
+/datum/ai_movement/jps/npc_pickup/start_moving_towards(datum/ai_controller/controller, atom/current_movement_target, min_distance, delay_override)
+	. = ..()
+	if(.)
+		RegisterSignal(., COMSIG_MOVELOOP_JPS_FINISHED_PATHING, PROC_REF(on_pickup_path))
+
+/datum/ai_movement/jps/npc_pickup/proc/on_pickup_path(datum/move_loop/has_target/jps/source, list/path)
+	SIGNAL_HANDLER
+	if(length(path) || get_dist(source.moving, source.target) <= source.minimum_distance)
+		return
+	var/datum/ai_controller/controller = source.extra_info
+	if(controller && moving_controllers[controller] == source.target)
+		fail_movement(controller)
 
 /// Base equip behavior; handles blacklist updates and key cleanup on finish
 /datum/bt_node/ai_behavior/human_equip
@@ -6,9 +17,12 @@
 
 /datum/bt_node/ai_behavior/human_equip/finish_action(datum/ai_controller/controller, success)
 	. = ..()
-	if(!success) // Don't try to pick this item up again
-		controller.set_blackboard_key_assoc(BB_ITEMS_BLACKLISTED, controller.blackboard[target_key], TRUE)
-	controller.clear_blackboard_key(BB_ITEM_PICKUP_TARGET)
+	var/obj/item/target = controller.blackboard[target_key]
+	if(QDELETED(target) || controller.cancelled_during_tick)
+		return
+	if(!success)
+		controller.set_blackboard_key_assoc(BB_ITEMS_BLACKLISTED, target, TRUE)
+	controller.clear_blackboard_key(target_key)
 
 /// Equip a weapon off the ground
 /datum/bt_node/ai_behavior/human_equip/ground_or_self
@@ -24,8 +38,12 @@
 
 	// Someone may have picked it up while we walked over, don't yank it out of their inventory.
 	var/obj/item/target = controller.blackboard[target_key]
-	if(QDELETED(target) || !(isturf(target.loc) || (controller.pawn && (controller.pawn in get_nested_locs(target)))))
+	if(QDELETED(target) || (!isturf(target.loc) && !controller.pawn.contains(target)))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+	if(isturf(target.loc) && !controller.pawn.Adjacent(target))
+		controller.note_unreachable_target(target)
+		controller.clear_blackboard_key(target_key)
+		return AI_BEHAVIOR_FAILED
 
 	return start_async()
 
@@ -38,29 +56,26 @@
 /// Shared item equip proc
 /datum/bt_node/ai_behavior/human_equip/proc/equip_item(datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
-	var/obj/item/target = controller.blackboard[BB_ITEM_PICKUP_TARGET]
+	var/obj/item/target = controller.blackboard[target_key]
 	var/best_force = controller.blackboard[BB_BEST_WEAPON_STATS]
 
-	if(!isturf(living_pawn.loc))
-		return FALSE
-	if(!target)
-		return FALSE
-	if(target.anchored)
+	if(!isturf(living_pawn.loc) || QDELETED(target) || target.anchored)
 		return FALSE
 
 	var/our_force = target.rough_combat_value(living_pawn)
-	if(our_force > best_force) // better weapon
-		living_pawn.drop_all_held_items()
-		living_pawn.put_in_hands(target)
+	var/upgrading = our_force > best_force || (isgun(target) && living_pawn.st_get_stat(STAT_FIREARMS) > 0)
+	if(!living_pawn.is_holding(target))
+		if(!(living_pawn.mobility_flags & MOBILITY_PICKUP))
+			return FALSE
+		if(target.loc == living_pawn && !living_pawn.temporarilyRemoveItemFromInventory(target))
+			return FALSE
+		if(upgrading)
+			living_pawn.drop_all_held_items()
+		if(!living_pawn.put_in_hands(target) || QDELETED(target) || !living_pawn.is_holding(target))
+			return FALSE
+
+	if(target != living_pawn.get_active_held_item())
+		living_pawn.swap_hand(living_pawn.get_held_index_of_item(target))
+	if(upgrading)
 		controller.set_blackboard_key(BB_BEST_WEAPON_STATS, our_force)
-		return TRUE
-
-	if(living_pawn.put_in_hands(target))
-		if(target != living_pawn.get_active_held_item())
-			living_pawn.swap_hand(living_pawn.get_held_index_of_item(target))
-		return TRUE
-
-	if(target.equip_to_best_slot(living_pawn))
-		return TRUE
-
-	return FALSE
+	return TRUE

@@ -23,7 +23,7 @@
 		src.emote("moan")
 		Immobilize(30, TRUE)
 
-	drunk_from.ai_controller?.forget_target()
+	drunk_from.ai_controller?.forget_target(src)
 	if(isnpc(drunk_from))
 		drunk_from.Stun(1 TURNS) //NPCs don't get to resist
 

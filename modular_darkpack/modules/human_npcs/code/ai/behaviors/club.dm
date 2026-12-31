@@ -1,4 +1,5 @@
 /datum/bt_node/ai_behavior/dance_at_jukebox
+	time_between_perform = 2 SECONDS
 	var/search_range = 7
 
 /datum/bt_node/ai_behavior/dance_at_jukebox/perform(seconds_per_tick, datum/ai_controller/controller)

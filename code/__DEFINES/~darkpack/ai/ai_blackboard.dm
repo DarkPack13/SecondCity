@@ -12,6 +12,7 @@
 #define BB_CURRENT_ANNOYER "BB_current_annoyer"
 #define BB_LAST_ANNOYED "BB_last_annoyed"
 #define BB_LAST_ATTACKER "BB_last_attacker"
+#define BB_KILLED_BY_OVERFEEDING "BB_killed_by_overfeeding"
 #define BB_CURRENT_FLEE_TARGET "BB_current_flee_target"
 #define BB_STALE_PATROL_BEACONS "BB_stale_patrol_beacons"
 

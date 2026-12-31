@@ -14,17 +14,17 @@
 			},
 			"child": {
 				"type": "decorator",
-				"decorator": "/datum/bt_node/decorator/bb_key_set",
+				"decorator": "/datum/bt_node/decorator/is_at_distance",
 				"vars": {
-					"observer_abort": "BT_ABORT_NONE",
-					"key": "BB_CURRENT_HOME"
+					"target_key": "BB_CURRENT_HOME",
+					"min_distance": 1
 				},
 				"child": {
 					"type": "sequence",
 					"children": [
 						{
 							"type": "leaf",
-							"behavior": "/datum/bt_node/ai_behavior/move_to_target",
+							"behavior": "/datum/bt_node/ai_behavior/move_to_target/npc_home",
 							"vars": {
 								"target_key": "BB_CURRENT_HOME",
 								"required_dist": 0,

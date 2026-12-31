@@ -314,7 +314,12 @@
 			var/list/another_pocket = socialrole.pockets.Copy()
 			another_pocket -= O.l_pocket
 			O.r_pocket = pick(another_pocket)
+	var/outfit_hand = O.r_hand ? get_empty_held_index_for_side(RIGHT_HANDS) : null
 	equipOutfit(O)
+	if(outfit_hand)
+		var/obj/item/outfit_item = get_item_for_held_index(outfit_hand)
+		if(istype(outfit_item, O.r_hand))
+			ai_controller?.insert_blackboard_key_lazylist(BB_ITEMS_OWNED, outfit_item)
 	qdel(O)
 
 	bind_weapon(pick_weight(socialrole.primary_weapons))
@@ -338,13 +343,13 @@
 	ai_controller.add_blackboard_key_lazylist(BB_ITEMS_OWNED, my_weapon)
 
 	var/obj/item/gun/ballistic/firearm = astype(my_weapon)
-	if(firearm)
-		if(istype(firearm.magazine, /obj/item/ammo_box/magazine/internal))
-			var/obj/item/ammo_box/magazine/internal_mag = firearm.magazine
-			for(var/i in 1 to extra_loaded_rounds)
-				var/obj/item/boolet = new internal_mag.ammo_type(src)
-				equip_to_appropriate_slot(boolet)
-		else
-			for(var/i in 1 to extra_mags)
-				var/obj/item/maggy = new firearm.spawn_magazine_type(src)
-				equip_to_appropriate_slot(maggy)
+	if(!firearm)
+		return
+	var/ammo_type = firearm.internal_magazine ? firearm.magazine?.ammo_type : firearm.spawn_magazine_type
+	if(!ispath(ammo_type))
+		return
+	var/spares = firearm.internal_magazine ? extra_loaded_rounds : extra_mags
+	for(var/index in 1 to spares)
+		var/obj/item/spare = new ammo_type(src)
+		if(!equip_to_appropriate_slot(spare))
+			equip_to_storage(spare, ITEM_SLOT_BACK, indirect_action = TRUE, del_on_fail = TRUE)

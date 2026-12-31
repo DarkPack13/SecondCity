@@ -4,6 +4,7 @@
 /mob/living/carbon/human/npc/bandit/Initialize(mapload)
 	. = ..()
 	st_set_stat(STAT_FIREARMS, rand(1, 2))
+	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_AGGRESSION, 50)
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY, 0)
 	ai_controller?.set_blackboard_key(BB_HUMAN_ATTRIBUTE_CONFIDENCE, 75)
 

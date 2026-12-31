@@ -1,37 +1,42 @@
 // I'd like to expand this to walk to a station/phone if you dont own one.
 /datum/bt_node/ai_behavior/human_report_crime
-	time_between_perform = 5 SECONDS
 	var/crime_key = BB_WITNESSED_CRIME
+	COOLDOWN_DECLARE(call_cooldown)
+	/// A cancelled do_after can return during the next call on this leaf.
+	var/call_generation = 0
 
+/datum/bt_node/ai_behavior/human_report_crime/finish_action(datum/ai_controller/controller, succeeded)
+	call_generation++
+	return ..()
 
 /datum/bt_node/ai_behavior/human_report_crime/perform(seconds_per_tick, datum/ai_controller/controller)
 	var/async_flags = handle_async()
 	if(async_flags)
 		return async_flags
 
-	var/mob/living/living_pawn = controller.pawn
-
-	if(!controller.blackboard_key_exists(crime_key))
+	var/datum/crime_report/crime = controller.blackboard[crime_key]
+	if(QDELETED(crime) || crime.reported)
+		controller.clear_blackboard_key(crime_key)
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 
-	if(HAS_TRAIT(living_pawn, TRAIT_RESTRAINED)) // I cant pickup my phone (i should prob just acctually try and pull it out tho..)
-		return
-	if(!length(living_pawn.get_all_contents_type(/obj/item/smartphone)))
+	if(!COOLDOWN_FINISHED(src, call_cooldown) || HAS_TRAIT(controller.pawn, TRAIT_RESTRAINED))
 		return AI_BEHAVIOR_INSTANT | AI_BEHAVIOR_FAILED
 
 	return start_async()
 
 /datum/bt_node/ai_behavior/human_report_crime/perform_async(datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
-	var/mob/living/carbon/human/npc/npc_pawn = astype(living_pawn)
-	var/datum/socialrole/my_socialrole
-	if(npc_pawn)
-		my_socialrole = npc_pawn.socialrole
+	var/list/phones = living_pawn.get_all_contents_type(/obj/item/smartphone)
+	if(!length(phones))
+		controller.clear_blackboard_key(crime_key)
+		finish_async(AI_BEHAVIOR_FAILED)
+		return
+	var/obj/item/smartphone/phone = phones[1]
+	var/this_call = call_generation
+	COOLDOWN_START(src, call_cooldown, 5 SECONDS)
 
 	var/datum/crime_report/crime = controller.blackboard[crime_key]
 	var/mob/living/criminal = crime.criminal?.resolve()
-	// var/mob/living/victim = crime.victim?.resolve()
-	// var/turf/crime_location = crime.crime_location?.resolve()
 	var/crime_type = crime.crime_type
 
 	var/clothing_desc
@@ -59,27 +64,31 @@
 			if(!length(worn))
 				break
 			var/obj/item/picked_item = pick_weight(worn)
-			worn[picked_item] = null
+			worn -= picked_item
 			seen_items += picked_item.name
 		if(length(seen_items))
 			clothing_desc = english_list(seen_items)
 
-	if(clothing_desc)
-		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(my_socialrole.get_phrase("help_phrases"), "Wearing [clothing_desc]!")]")
-	else
-		living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [pick(my_socialrole.get_phrase("help_phrases"))]")
+	var/mob/living/carbon/human/npc/npc_pawn = astype(living_pawn)
+	var/help_phrase = npc_pawn?.socialrole?.get_phrase("help_phrases") || "Help!"
+	if(clothing_desc && prob(50))
+		help_phrase = "Wearing [clothing_desc]!"
+	living_pawn.realistic_say("[pick("Police!", "Hello, police?!")] [help_phrase]")
 
-	if(!do_after(living_pawn, rand(4.5 SECONDS, 5.5 SECONDS), cog_icon = 'modular_darkpack/modules/phones/icons/phone.dmi', cog_iconstate = "phone_old_on"))
+	var/completed = do_after(living_pawn, rand(4.5 SECONDS, 5.5 SECONDS), cog_icon = 'modular_darkpack/modules/phones/icons/phone.dmi', cog_iconstate = "phone_old_on")
+	if(this_call != call_generation || !async_still_valid())
+		return
+	if(!completed)
 		finish_async(AI_BEHAVIOR_FAILED)
 		return
 
-	if(!async_still_valid())
-		return
-
-	if(!crime.reported)
+	var/can_call = !QDELETED(phone) && living_pawn.contains(phone) && !HAS_TRAIT(living_pawn, TRAIT_RESTRAINED)
+	if(!crime.reported && can_call)
+		crime.crime_type = crime_type
 		if(clothing_desc)
 			crime.clothing_desc = clothing_desc
 		SEND_SIGNAL(SSdcs, COMSIG_GLOB_REPORT_CRIME, crime)
 
-	controller.clear_blackboard_key(crime_key)
-	finish_async(AI_BEHAVIOR_SUCCEEDED)
+	if(controller.blackboard[crime_key] == crime)
+		controller.clear_blackboard_key(crime_key)
+	finish_async(can_call ? AI_BEHAVIOR_SUCCEEDED : AI_BEHAVIOR_FAILED)

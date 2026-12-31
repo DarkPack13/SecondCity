@@ -6,23 +6,13 @@
 	var/mob/living/victim = report.victim?.resolve()
 
 	var/ai_responsibility = ai_controller.get_npc_attribute(BB_HUMAN_ATTRIBUTE_RESPONSIBILITY)
-
-	var/should_report = TRUE
-
-	if(ai_responsibility <= NPC_RESPONSIBILITY_CRIMINAL)
-		should_report = FALSE
-
-	var/ai_reputation = criminal ? ai_controller.get_npc_reputation(criminal) : 0
-	if(ai_responsibility <= 90)
-		if(ai_reputation < ai_responsibility)
-			should_report = FALSE // We can let you slide because your our friend.
-
+	var/should_report = ai_responsibility > NPC_RESPONSIBILITY_CRIMINAL
+	if(should_report && ai_responsibility <= 90)
 		var/chance_to_report = ai_responsibility
-		if(victim == src) // THATS ME. HELP!!
+		if(victim == src)
 			chance_to_report *= 2
 
-		if(!prob(chance_to_report))
-			should_report = FALSE
+		should_report = prob(chance_to_report) && (!criminal || ai_controller.get_npc_reputation(criminal) < NPC_REPUTATION_LEVEL_GREAT)
 
 	if(criminal)
 		if(victim == src)
@@ -31,12 +21,27 @@
 			ai_controller.change_npc_reputation(criminal, -5)
 
 	if(should_report)
-		ai_controller.set_blackboard_key(BB_WITNESSED_CRIME, report)
+		// Deletion signals would retain shared, reference-counted reports.
+		ai_controller.set_blackboard_key(BB_WITNESSED_CRIME, report, track_datum = FALSE)
 
 /proc/alert_crime_bystanders(crime_type, mob/living/victim, mob/living/criminal, search_range = DEFAULT_SIGHT_DISTANCE)
 	var/turf/location = get_turf(victim) || get_turf(criminal)
-	var/datum/crime_report/crime = new(crime_type, location, criminal, victim)
+	if(!location)
+		return
+	if(crime_type == CRIME_GUNSHOTS && isliving(criminal))
+		if(!COOLDOWN_FINISHED(criminal, gunshot_report_cooldown))
+			return
+		COOLDOWN_START(criminal, gunshot_report_cooldown, 1 SECONDS)
+	var/datum/crime_report/crime
+	var/mob/living/carbon/human/npc/npc_victim = astype(victim)
+	if(npc_victim && npc_victim != criminal && npc_victim.stat != DEAD)
+		crime = new(crime_type, location, criminal, victim)
+		npc_victim.witness_crime(crime)
 	for(var/mob/living/carbon/human/npc/nearby_npc in oviewers(search_range, victim || criminal))
+		if(nearby_npc == criminal || nearby_npc == victim || nearby_npc.stat == DEAD)
+			continue
+		if(!crime)
+			crime = new(crime_type, location, criminal, victim)
 		nearby_npc.witness_crime(crime)
 
 
@@ -49,7 +54,6 @@
 	/// If an NPC reports this, what clothing they saw.
 	var/clothing_desc
 
-	/// Report has hit the police already.
 	var/reported = FALSE
 
 /datum/crime_report/New(crime_type, crime_location, criminal, victim)
@@ -61,8 +65,13 @@
 
 	creation_time = world.time
 
+/datum/crime_report/proc/expire_gps()
+	crime_location = null
+
 /datum/crime_report/Topic(href, href_list)
 	if(href_list["navigate_to"])
+		if(!reported || href_list["navigate_to"] != "[creation_time]")
+			return
 		var/mob/living/carbon/human/clicker = astype(usr)
 		if(!clicker)
 			return
@@ -78,7 +87,7 @@
 	return ..()
 
 
-/obj/item/proc/is_scary_weapon() // NPCs don't like seeing scary weapons
+/obj/item/proc/is_scary_weapon()
 	if(item_flags & NEEDS_PERMIT)
 		return TRUE
 	if(masquerade_violating)
@@ -87,6 +96,4 @@
 
 /obj/item/gun/ballistic/is_scary_weapon()
 	// we check for a serial number so NPCs dont freak out over donksoft foam guns
-	// This is kinda mid tho and the lack of a serial number is a terrible check for "scary gun"
 	return !!serial_type
-	// What i will acctually suggest is removing it entirely in favor of checking for permit or masquerade violating instead.

@@ -6,7 +6,7 @@ GLOBAL_LIST_EMPTY(alive_human_npc_list)
 
 /// Landmarks that NPCs will spawn at
 GLOBAL_LIST_EMPTY(npc_spawn_points)
-GLOBAL_LIST_EMPTY(npc_beacons)
+GLOBAL_ALIST_EMPTY(npc_beacons)
 
 
 /// Assoc list of npc social rolls by paths: instances

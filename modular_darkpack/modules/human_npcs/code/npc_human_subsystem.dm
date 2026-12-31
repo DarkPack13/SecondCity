@@ -1,9 +1,11 @@
 SUBSYSTEM_DEF(humannpcpool)
 	name = "Human NPC Pool"
-	ss_flags = SS_BACKGROUND|SS_NO_FIRE
+	ss_flags = SS_BACKGROUND
 	priority = FIRE_PRIORITY_NPC
 	runlevels = RUNLEVEL_GAME
 	wait = 5 SECONDS
+
+	var/replacements_per_fire = 3
 
 	dependencies = list(
 		/datum/controller/subsystem/mapping,
@@ -20,14 +22,14 @@ SUBSYSTEM_DEF(humannpcpool)
 
 
 /datum/controller/subsystem/humannpcpool/fire(resumed)
-	. = ..()
-	try_repopulate()
+	try_repopulate(replacements_per_fire)
 
-/datum/controller/subsystem/humannpcpool/proc/try_repopulate()
+/datum/controller/subsystem/humannpcpool/proc/try_repopulate(limit = INFINITY)
 	if(!length(GLOB.npc_spawn_points))
 		return
 
-	while(length(GLOB.alive_human_npc_list) < SSmapping.current_map.max_npcs)
+	var/missing = SSmapping.current_map.max_npcs - length(GLOB.alive_human_npc_list)
+	for(var/index in 1 to min(missing, limit))
 		var/atom/chosen_spawn_point = pick(GLOB.npc_spawn_points)
 		var/creating_npc = pick(
 			/mob/living/carbon/human/npc/poor,

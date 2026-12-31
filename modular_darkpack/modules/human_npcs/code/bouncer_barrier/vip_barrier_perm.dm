@@ -3,7 +3,7 @@
 	var/name
 	var/list/linked_barriers = list()
 	var/list/linked_bouncers = list()
-	var/actively_guarded = TRUE
+	var/actively_guarded = FALSE
 
 	var/guard_recheck_lag = 1 SECONDS
 
@@ -18,19 +18,29 @@
 	name = protected_zone_id
 
 //registers bouncer with the perms
-/datum/vip_barrier_perm/proc/add_bouncer(mob/living/carbon/human/target_bouncer)
+/datum/vip_barrier_perm/proc/add_bouncer(mob/living/carbon/human/npc/bouncer/target_bouncer)
+	if(!target_bouncer.ai_controller || (target_bouncer in linked_bouncers))
+		return
 	linked_bouncers += target_bouncer
 	RegisterSignals(target_bouncer, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH), PROC_REF(remove_bouncer))
+	RegisterSignal(target_bouncer.ai_controller, COMSIG_AI_CONTROLLER_UNPOSSESSED_PAWN, PROC_REF(on_guard_unpossessed))
+	target_bouncer.ai_controller.set_blackboard_key(BB_BOUNCER_LINKED_PERMS, src)
+	target_bouncer.refresh_guarding_state()
+
+/datum/vip_barrier_perm/proc/on_guard_unpossessed(datum/ai_controller/source)
+	SIGNAL_HANDLER
+	remove_bouncer(source.pawn)
 
 /datum/vip_barrier_perm/proc/remove_bouncer(mob/living/carbon/human/target_bouncer)
 	SIGNAL_HANDLER
 
-	target_bouncer.ai_controller?.set_blackboard_key(BB_BOUNCER_IS_GUARDING, FALSE)
+	if(target_bouncer.ai_controller)
+		UnregisterSignal(target_bouncer.ai_controller, COMSIG_AI_CONTROLLER_UNPOSSESSED_PAWN)
+		target_bouncer.ai_controller.set_blackboard_key(BB_BOUNCER_IS_GUARDING, FALSE)
+		target_bouncer.ai_controller.clear_blackboard_key(BB_BOUNCER_LINKED_PERMS)
 	linked_bouncers -= target_bouncer
 	UnregisterSignal(target_bouncer, list(COMSIG_QDELETING, COMSIG_LIVING_DEATH))
-	if(!length(linked_bouncers))
-		for(var/obj/effect/vip_barrier/barrier in linked_barriers)
-			UnregisterSignal(barrier, list(COMSIG_BARRIER_NOTIFY_GUARD_BLOCKED, COMSIG_BARRIER_NOTIFY_GUARD_ENTRY))
+	check_barrier_guarded()
 
 //registers barrier with the perms
 /datum/vip_barrier_perm/proc/add_barrier(target_barrier)

@@ -17,19 +17,22 @@
 
 /obj/effect/landmark/npcbeacon/Initialize(mapload)
 	. = ..()
-	LAZYADD(GLOB.npc_beacons["[z]"], src)
+	if(z)
+		LAZYADD(GLOB.npc_beacons[z], src)
 
 /obj/effect/landmark/npcbeacon/Destroy(force)
 	glob_lists_deregister()
 	. = ..()
 
 /obj/effect/landmark/npcbeacon/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents)
-	LAZYREMOVE(GLOB.npc_beacons["[old_turf?.z]"], src)
-	LAZYADD(GLOB.npc_beacons["[new_turf?.z]"], src)
+	if(old_turf)
+		LAZYREMOVE(GLOB.npc_beacons[old_turf.z], src)
+	if(new_turf && !QDELETED(src))
+		LAZYADD(GLOB.npc_beacons[new_turf.z], src)
 	return ..()
 
 /obj/effect/landmark/npcbeacon/proc/glob_lists_deregister()
-	LAZYREMOVE(GLOB.npc_beacons["[z]"], src)
+	LAZYREMOVE(GLOB.npc_beacons[z], src)
 
 /obj/effect/landmark/ai_avoid_turf
 	name = "AI avoidant turf landmark"

@@ -28,6 +28,7 @@
 	var/masquerade_score = 5
 
 	var/killed_count = 0
+	COOLDOWN_DECLARE(gunshot_report_cooldown)
 
 	/// Cops will beat the shit out of you.
 	var/warrant = FALSE

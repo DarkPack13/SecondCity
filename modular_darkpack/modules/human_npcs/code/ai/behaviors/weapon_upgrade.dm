@@ -1,4 +1,3 @@
-/// Gathers weapon upgrade candidates
 /datum/target_source/human_weapon_upgrade
 
 /datum/target_source/human_weapon_upgrade/collect_candidates(mob/living/pawn, datum/ai_controller/controller, range)
@@ -8,7 +7,7 @@
 
 	for(var/obj/item/worn_item in pawn.get_equipped_items(INCLUDE_POCKETS))
 		candidates |= worn_item
-		if(istype(worn_item, /obj/item/storage/backpack)) // 100% a better way to do this....
+		if(istype(worn_item, /obj/item/storage/backpack))
 			for(var/obj/item/backpack_content in worn_item.contents)
 				candidates |= backpack_content
 
@@ -18,7 +17,6 @@
 
 	return candidates
 
-/// Weapon upgrade candidate: not two-handed, not blacklisted, and hits harder than our brawl.
 /datum/targeting_strategy/human_weapon_upgrade
 
 /datum/targeting_strategy/human_weapon_upgrade/is_valid_target(mob/living/living_mob, atom/target, vision_range, datum/ai_controller/controller = null)
@@ -26,54 +24,57 @@
 	if(!.)
 		return FALSE
 	var/obj/item/candidate = target
-	/*
-	if(HAS_TRAIT(candidate, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_ITEMS_BLACKLISTED][candidate])
+	if(candidate.anchored || controller.blackboard[BB_ITEMS_BLACKLISTED][candidate])
 		return FALSE
-	*/
-	if(controller.blackboard[BB_ITEMS_BLACKLISTED][candidate])
+	if(!isturf(candidate.loc) && !living_mob.contains(candidate))
 		return FALSE
 
-	if(isgun(candidate) && (living_mob.st_get_stat(STAT_FIREARMS) > 0))
-		return TRUE
+	if(isgun(candidate))
+		var/obj/item/gun/gun = candidate
+		if(living_mob.is_holding(gun) || !gun.npc_has_ammo(living_mob))
+			return FALSE
+		if(living_mob.st_get_stat(STAT_FIREARMS) > 0)
+			return TRUE
+	return candidate.force >= 3
 
-	if(candidate.force < 3) // True dogshit
-		return FALSE
+/obj/item/gun/proc/npc_has_ammo(mob/living/user)
+	return can_shoot()
 
-	var/weapon_value = candidate.rough_combat_value(living_mob)
-	if(weapon_value < living_mob.rough_combat_value())
-		return FALSE
-
-	return TRUE
+/obj/item/gun/ballistic/npc_has_ammo(mob/living/user)
+	return can_shoot() || magazine?.ammo_count(FALSE) || find_npc_ammo(user)
 
 
-/// Scans nearby items and mobs for a better weapon and sets BB_ITEM_PICKUP_TARGET
 /datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon
 	target_source = /datum/target_source/human_weapon_upgrade
 	targeting_strategy = /datum/targeting_strategy/human_weapon_upgrade
+	ignore_list_key = BB_TEMPORARY_IGNORE_LIST
 
 /datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon/can_search(datum/ai_controller/controller)
 	var/mob/living/living_pawn = controller.pawn
 	if(!living_pawn.is_holding_items())
 		controller.set_blackboard_key(BB_BEST_WEAPON_STATS, 0)
-	if((living_pawn.st_get_stat(STAT_FIREARMS) > 0) && living_pawn.is_holding_item_of_type(/obj/item/gun))
-		return FALSE // already have a gun
+	else if(living_pawn.st_get_stat(STAT_FIREARMS) > 0)
+		for(var/obj/item/gun/held_gun in living_pawn.get_hand_slots())
+			if(held_gun.npc_has_ammo(living_pawn))
+				controller.clear_blackboard_key(target_key)
+				return FALSE
 	return ..()
 
-/// Prefers any gun once gun neurons are activated, else the strongest candidate that beats our current best held item.
+/// Prefer a ready gun over one that still needs chambering or reloading.
 /datum/bt_node/ai_behavior/acquire_target/update_interaction_target/human_find_weapon/pick_final_target(datum/ai_controller/controller, list/filtered_targets, datum/target_priority_strategy/priority_strategy, atom/current_target)
 	var/mob/living/living_pawn = controller.pawn
 
 	if(living_pawn.st_get_stat(STAT_FIREARMS) > 0)
-		for(var/obj/item/candidate as anything in filtered_targets)
-			if(isgun(candidate))
-				return candidate
+		var/obj/item/gun/reloadable
+		for(var/obj/item/gun/gun in filtered_targets)
+			if(gun.can_shoot())
+				return gun
+			reloadable ||= gun
+		if(reloadable)
+			return reloadable
 
-	var/top_force = 0
+	var/top_force = living_pawn.rough_combat_value()
 	for(var/obj/item/held as anything in living_pawn.get_held_items())
-		/*
-		if(HAS_TRAIT(held, TRAIT_NEEDS_TWO_HANDS) || controller.blackboard[BB_ITEMS_BLACKLISTED][held])
-			continue
-		*/
 		if(controller.blackboard[BB_ITEMS_BLACKLISTED][held])
 			continue
 		top_force = max(top_force, held.rough_combat_value(living_pawn))
@@ -89,11 +90,8 @@
 
 
 /mob/living/proc/rough_combat_value()
-	. = 0
+	return st_get_stats(list(STAT_DEXTERITY, STAT_BRAWL, STAT_STRENGTH))
 
-	. += st_get_stat(list(STAT_DEXTERITY, STAT_BRAWL, STAT_STRENGTH))
-
-/// Returns a very rough value of how good it is in combat to weigh against other options.
 /obj/item/proc/rough_combat_value(mob/living/user)
 	. = 0
 
