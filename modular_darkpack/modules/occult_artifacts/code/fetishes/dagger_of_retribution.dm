@@ -30,6 +30,8 @@
 	rank = 1 // rank 2 in the book but our version is a bit weaker due to not coding it fully.
 	spirit_type = SPIRIT_VENGEANCE
 
+	taint_wyld = 1
+
 	var/obj/bound_item
 	var/spinning = FALSE
 
