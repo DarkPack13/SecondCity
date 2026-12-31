@@ -141,7 +141,7 @@ GLOBAL_LIST_INIT(caesar_cipher, list(
 	SEND_SOUND(world, sound('modular_darkpack/master_files/sounds/announce.ogg'))
 	var/sound_length = SSsounds.get_sound_length(OPEN_SOUND)
 	playsound(src, OPEN_SOUND, 100, FALSE)
-	addtimer(CALLBACK(src, PROC_REF(finish_opening)), sound_length)
+	addtimer(CALLBACK(src, PROC_REF(finish_opening)), sound_length, TIMER_CLIENT_TIME)
 
 /obj/sarcophagus/proc/finish_opening()
 	icon_state = "b_sarcophagus-open0"
