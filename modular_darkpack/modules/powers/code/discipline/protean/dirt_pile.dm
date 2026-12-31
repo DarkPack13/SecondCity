@@ -32,6 +32,5 @@
 
 /obj/effect/decal/dirt_pile/proc/remove_dirt_pile()
 	animate(src, alpha = 0, time = 1 SECONDS) // Fade out
-	spawn(3 SECONDS)
-		qdel(src)
+	QDEL_IN(src, 3 SECONDS)
 
