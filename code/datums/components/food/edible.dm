@@ -707,6 +707,9 @@ Behavior that's still missing from this component that original food items had t
 		if(get_kindred_splat(eater))
 			eater.adjust_blood_pool(1, FALSE)
 			to_chat(eater, span_notice("You feel vitae flowing through the fresh meat."))
+
+	if(CONFIG_GET(flag/punishing_zero_dots) && (eater.st_get_stat(STAT_ETIQUETTE) < 1))
+		eater.emote("burp")
 	// DARKPACK EDIT ADD END
 
 	on_consume?.Invoke(eater, feeder)

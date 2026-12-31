@@ -34,6 +34,8 @@
 			adjust_brute_loss(-50, TRUE)
 			adjust_fire_loss(-50, TRUE)
 			victim.death()
+			if(CONFIG_GET(flag/punishing_zero_dots) && (st_get_stat(STAT_ETIQUETTE) < 1))
+				emote("burp")
 		if("No")	//Defaults to this if no if option not chosen to avoid issue.
 			return FALSE
 

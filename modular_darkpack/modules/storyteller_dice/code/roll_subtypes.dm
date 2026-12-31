@@ -183,3 +183,12 @@
 	applicable_stats = list(STAT_PERMANENT_WILLPOWER)
 	// reroll_cooldown = 1 TURNS
 	difficulty = 9
+
+///Used to prevent tracking blood behind you when walking in a puddle of gibs.
+/datum/storyteller_roll/tracking_blood
+	bumper_text = "tracking blood"
+	spammy_roll = TRUE
+	difficulty = 7
+	roll_output_type = ROLL_FLAG_ROLLER
+	applicable_stats = list(STAT_ETIQUETTE, STAT_STEALTH)
+	reroll_cooldown = 3 SCENES

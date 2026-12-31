@@ -95,6 +95,8 @@
 				using_output_type = roll_output_type_on_fail
 
 	for(var/mob/player_mob in get_mobs_to_show(roller, target, using_output_type))
+		if(isnull(player_mob.client))
+			continue
 		var/roll_important_to_me = FALSE
 		if(!spammy_roll && (player_mob == roller || target))
 			roll_important_to_me = TRUE
