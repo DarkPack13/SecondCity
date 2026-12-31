@@ -86,6 +86,12 @@
 	desc = "A cute tiny lizard with a tiny space helmet."
 	icon_state = "lizard_space"
 	icon_living = "lizard_space"
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/animal.dmi'
+	head_icon = 'icons/mob/clothing/head/pets_head.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = TCMB
 	maximum_survivable_temperature = T0C + 40

@@ -166,27 +166,31 @@
 /mob/living/basic/pet/cat/space
 	name = "space cat"
 	desc = "They're a cat... in space!"
-	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
 	icon_state = "spacecat"
 	icon_living = "spacecat"
 	icon_dead = "spacecat_dead"
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = TCMB
 	maximum_survivable_temperature = T0C + 40
-	held_lh = 'icons/mob/inhands/pets_held_lh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
-	held_rh = 'icons/mob/inhands/pets_held_rh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "spacecat"
 
 /mob/living/basic/pet/cat/breadcat
 	name = "bread cat"
 	desc = "They're a cat... with a bread!"
-	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
 	icon_state = "breadcat"
 	icon_living = "breadcat"
 	icon_dead = "breadcat_dead"
 	ai_controller = /datum/ai_controller/basic_controller/cat/bread
-	held_lh = 'icons/mob/inhands/pets_held_lh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
-	held_rh = 'icons/mob/inhands/pets_held_rh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "breadcat"
 	can_interact_with_stove = TRUE
 	butcher_results = list(
@@ -206,13 +210,15 @@
 	name = "Batsy"
 	desc = "The product of alien DNA and bored geneticists."
 	gender = FEMALE
-	icon = 'icons/mob/simple/pets.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
 	icon_state = "original"
 	icon_living = "original"
 	icon_dead = "original_dead"
 	unique_pet = TRUE
-	held_lh = 'icons/mob/inhands/pets_held_lh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
-	held_rh = 'icons/mob/inhands/pets_held_rh.dmi' // DARKPACK EDIT ADD - ICON SOURCE MAINTENANCE
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "original"
 
 /mob/living/basic/pet/cat/original/add_cell_sample()
@@ -221,10 +227,12 @@
 /mob/living/basic/pet/cat/kitten
 	name = "kitten"
 	desc = "D'aaawwww."
-	icon_state = "kitten2" // DARKPACK EDIT CHANGE - ICON NAME CHANGE
-	base_icon_state = "kitten" // DARKPACK EDIT ADD - BASE ICON STATE
-	icon_living = "kitten2" // DARKPACK EDIT CHANGE - ICON NAME CHANGE
-	icon_dead = "kitten2_dead" // DARKPACK EDIT CHANGE - ICON NAME CHANGE
+	// DARKPACK EDIT CHANGE START - ICONS
+	icon_state = "kitten2" // CHANGE
+	base_icon_state = "kitten" // ADD
+	icon_living = "kitten2" // CHANGE
+	icon_dead = "kitten2_dead" // CHANGE
+	// DARKPACK EDIT CHANGE END - ICONS
 	density = FALSE
 	pass_flags = PASSMOB
 	mob_size = MOB_SIZE_SMALL
@@ -232,7 +240,6 @@
 	ai_controller = /datum/ai_controller/basic_controller/cat/kitten
 	can_hold_item = FALSE
 	collar_icon_state = "kitten"
-	//head_icon = null // DARKPACK EDIT ADD - Head Icon
 	var/random_kitten_color = TRUE // DARKPACK EDIT ADD - ICON VARIETY
 
 /mob/living/basic/pet/cat/kitten/Initialize(mapload, new_variety)

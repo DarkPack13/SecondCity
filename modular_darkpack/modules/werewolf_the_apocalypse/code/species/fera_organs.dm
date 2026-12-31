@@ -171,8 +171,8 @@
 			continue
 		message_words += word
 
-	// Pick 3-5 of the words in the message and take a backup of the message itself, words under this pass through as normal
-	var/word_amount = rand(3, 5)
+	// Pick 3-4 of the words in the message and take a backup of the message itself, words under this pass through as normal
+	var/word_amount = rand(3, 4)
 	var/list/original_message_order = message_words.Copy()
 	var/list/drawn_words = list()
 	for(var/word_draw in 1 to word_amount)
@@ -185,13 +185,13 @@
 	// Pick a mimic say mod
 	temp_say_mod = pick(potential_mimic_mods)
 
-	/// Let's make the message!
+	// Let's make the message!
 	message = drawn_words.Join(" ")
 	// Handling punctuation a little differently to preserve the original text after jumble
 	var/static/regex/ending_punctuation = regex(@"([!?.~;:,-]{1,3})([+|_^]*)$")
 	message = replacetext(message, ending_punctuation, "$2")
 	message = "[message][find_last_punctuation(speech_args[SPEECH_MESSAGE])]" // Test if I can remove this im too eepy rn
-	// Self Explanatory
+	// caw.exe
 	if(prob(50))
 		message = "[pick(potential_mimic_caws_front)][message]"
 	message = capitalize(message)

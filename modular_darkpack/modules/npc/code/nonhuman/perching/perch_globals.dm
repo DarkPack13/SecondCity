@@ -1,4 +1,4 @@
-/// Global list for perching offset modifiers applied to perched mobs — X, Y, below/above perch ///
+/// Global list for perching offset modifiers applied to perched mobs — X, Y, below/above perch
 GLOBAL_LIST_INIT(perching_offsets, list(
 // Bat Offsets
 	/mob/living/basic/bat = list(
@@ -60,8 +60,8 @@ GLOBAL_LIST_INIT(perching_offsets, list(
 		),
 	),
 
-// Corax Offsets (technically all feral forms but functionally just Corax unless another Fera can perch)
-/datum/species/human/shifter/feral = list(
+// Corvid Offsets (Raven, Crow and Corax)
+	/mob/living/basic/corvid = list(
 		/datum/species/human/shifter/feral = list(
 			PERCH_ON_STANDING = list(
 					TEXT_NORTH = list(0, 18, MOB_ABOVE_PIGGYBACK_LAYER),

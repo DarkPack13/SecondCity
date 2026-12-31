@@ -39,10 +39,12 @@
 	//AddElement(/datum/element/simple_flying) // DARKPACK EDIT REMOVE - FLYING
 	AddElement(/datum/element/ai_retaliate)
 	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
-	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT) // DARKPACK EDIT ADD - FLYING
-	icon_state = "bat" // DARKPACK EDIT ADD - FLYING
-	GRANT_ACTION(/datum/action/innate/toggleflight) // DARKPACK EDIT ADD - FLYING
-	ADD_TRAIT(src, TRAIT_CAN_MOUNT_HUMANS, INNATE_TRAIT) // DARKPACK EDIT ADD - PERCHING
+	// DARKPACK EDIT ADD START - FLYING / PERCHING
+	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+	icon_state = "bat"
+	GRANT_ACTION(/datum/action/innate/toggleflight)
+	ADD_TRAIT(src, TRAIT_CAN_MOUNT_HUMANS, INNATE_TRAIT)
+	// DARKPACK EDIT ADD END - FLYING / PERCHING
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -54,11 +56,11 @@
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
 
-// DARKPACK EDIT ADD START - FLYING
+// DARKPACK EDIT ADD START - FLYING / PERCHING
 /mob/living/basic/bat/update_icon_state()
 	. = ..()
-	//if(stat == DEAD)
-	//	icon_state = icon_dead
+	if(stat == DEAD)
+		return
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
 		icon_state = "bat"
 	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
@@ -88,10 +90,8 @@
 		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
 		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 	bat.update_icon(UPDATE_ICON)
-// DARKPACK EDIT ADD END - FLYING
 
-// DARKPACK EDIT ADD START - PERCHING
 /mob/living/basic/bat/mouse_drop_dragged(atom/over)
 	if(!perch(over))
 		return
-// DARKPACK EDIT ADD END - PERCHING
+// DARKPACK EDIT ADD END - FLYING / PERCHING

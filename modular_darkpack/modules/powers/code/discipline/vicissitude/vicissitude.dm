@@ -239,6 +239,7 @@
 	activating = FALSE
 	owner.set_species(mrace = /datum/species/tzimisce_zulo_form, icon_update = TRUE, pref_load = TRUE, replace_missing = FALSE)
 	owner.uncuff() // mimics bloodform for uncuffing. Placeholder until cuffbreaking code is done.
+	SEND_SIGNAL(owner, COMSIG_ON_SHAPESHIFT)
 
 
 /datum/discipline_power/vicissitude/horrid_form/deactivate()

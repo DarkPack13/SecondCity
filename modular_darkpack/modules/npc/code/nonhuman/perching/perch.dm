@@ -8,7 +8,7 @@
 	if(!living_target)
 		return
 
-	// Perch process takes too long to apply offsets on first perch
+	// Scuffed but perch process takes too long to apply offsets on first perch
 	ADD_TRAIT(src, TRAIT_PERCH_ATTEMPT, REF(src))
 	addtimer(TRAIT_CALLBACK_REMOVE(src, TRAIT_PERCH_ATTEMPT, REF(src)), 1 SECONDS)
 
@@ -69,11 +69,20 @@
 /mob/living/proc/perch_toggle(perched)
 	if(!perched)
 		REMOVE_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
+		src.perching_icon_update()
 	else
 		ADD_TRAIT(src, TRAIT_PARROT_PERCHED, PERCH_SOURCE)
-	update_appearance(UPDATE_ICON_STATE)
+		src.perching_icon_update()
 
 #undef PERCH_SOURCE
+
+/// Update to our perching sprite if available
+/mob/living/proc/perching_icon_update()
+	if(ishuman(src))
+		var/mob/living/carbon/percher = src
+		percher.update_body_parts()
+	else
+		src.update_icon(UPDATE_ICON)
 
 /// Offset and layer handling ///
 // Simplemob Corvid overlays need to account for resting - INVESTIGATE
@@ -85,10 +94,6 @@
 // 4x Bunny held ; crow perched
 // and also offset measurements
 // fix component removal on element
-
-// HANDLE GANGREL AND FERA SHAPESHIFTS ON SHOULDER
-// check icon state updating for corax otherwise it works
-
 
 /mob/living/proc/perching_offset(seat) // X, Y, under/over perch sprite
 	return list(
@@ -104,8 +109,14 @@
 	var/species = bat_offsets[seat.dna.species.type] || bat_offsets[PERCH_ON_HUMANOID]
 	return species[seat.resting ? PERCH_ON_RESTING : PERCH_ON_STANDING]
 
+// Corvid (Raven & Crow)
+/mob/living/basic/corvid/perching_offset(mob/living/carbon/human/seat)
+	var/list/corvid_offsets = GLOB.perching_offsets[/mob/living/basic/corvid]
+	var/species = corvid_offsets[seat.dna.species.type] || corvid_offsets[PERCH_ON_HUMANOID]
+	return species[seat.resting ? PERCH_ON_RESTING : PERCH_ON_STANDING]
+
 // Corax
 /mob/living/carbon/human/perching_offset(mob/living/carbon/human/seat)
-	var/list/corax_offsets = GLOB.perching_offsets[/datum/species/human/shifter/feral]
+	var/list/corax_offsets = GLOB.perching_offsets[/mob/living/basic/corvid]
 	var/species = corax_offsets[seat.dna.species.type] || corax_offsets[PERCH_ON_HUMANOID]
 	return species[seat.resting ? PERCH_ON_RESTING : PERCH_ON_STANDING]

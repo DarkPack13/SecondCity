@@ -63,9 +63,9 @@
 
 	// DARKPACK EDIT ADD START - PERCHING
 	if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
-		if(iszulo(living_parent) || (get_corax_splat(living_parent) && (islupus(living_parent) || iscrinos(living_parent)))) // Zulo or non-human Corax
+		if(iscarbon(rider) && !(HAS_TRAIT(rider, TRAIT_CARBON_CAN_PERCH)))
 			. = FALSE
-		else if(get_corax_splat(rider) && !islupus(rider)) // Kick off non-corvid Corax
+		else if(iszulo(living_parent) || (get_corax_splat(living_parent) && !ishomid(living_parent))) // Zulo or non-homid Corax
 			. = FALSE
 		else
 			return
@@ -289,7 +289,7 @@
 	for(var/mob/living/rider as anything in human_parent.buckled_mobs)
 		// DARKPACK EDIT ADD START - PERCHING
 		if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
-			vehicle_moved()
+			vehicle_moved() // Body state offsets
 			continue
 		// DARKPACK EDIT ADD END - PERCHING
 		human_parent.unbuckle_mob(rider)

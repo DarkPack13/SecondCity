@@ -46,8 +46,6 @@
 /datum/species/human/shifter/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
 
-	SEND_SIGNAL(human_who_gained_species, COMSIG_ON_SHAPESHIFT)
-
 	if(speed_mod)
 		human_who_gained_species.add_movespeed_modifier(speed_mod)
 
@@ -56,6 +54,7 @@
 	if(mob_size_override)
 		human_who_gained_species.mob_size = mob_size_override
 
+	SEND_SIGNAL(human_who_gained_species, COMSIG_ON_SHAPESHIFT)
 
 	add_buffs(human_who_gained_species)
 
@@ -411,14 +410,12 @@
 		var/datum/action/innate/toggle_fera_flight/ability = new(human_who_gained_species)
 		ability.Grant(human_who_gained_species)
 		human_who_gained_species.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
+		ADD_TRAIT(human_who_gained_species, TRAIT_CARBON_CAN_PERCH, INNATE_TRAIT)
 		// Tool Traits
 		ADD_TRAIT(human_who_gained_species, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
 		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
 		// Apply corvid tongues
-		var/has_tongue = human_who_gained_species.get_organ_slot(ORGAN_SLOT_TONGUE)
-		if(!has_tongue)
-			return
-		else if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
+		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
 			var/obj/item/organ/tongue/fera/corvid/advanced/tongue = new()
 			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 		else
@@ -432,16 +429,13 @@
 
 	if(HAS_TRAIT(human, TRAIT_FERA_FLIGHT))
 		REMOVE_TRAIT(human, TRAIT_WADDLING, INNATE_TRAIT)
+		REMOVE_TRAIT(human, TRAIT_CARBON_CAN_PERCH, INNATE_TRAIT)
 		// Tool Usage
 		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
 		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
 		// Restore Tongue
-		var/has_tongue = human.get_organ_slot(ORGAN_SLOT_TONGUE)
-		if(!has_tongue)
-			return
-		else
-			var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
-			restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
+		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
+		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
 
 /datum/movespeed_modifier/shifter
 	abstract_type = /datum/movespeed_modifier/shifter
