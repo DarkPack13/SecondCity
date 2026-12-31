@@ -16,6 +16,10 @@
 /obj/item/stack/dollar/Initialize(mapload, new_amount, merge = TRUE, list/mat_override = null, mat_amt = 1)
 	. = ..()
 	update_appearance()
+	// random money placing on the map init
+	if(mapload && pixel_x == 0 && pixel_y == 0)
+		pixel_x = rand(-16, 16)
+		pixel_y = rand(-16, 16)
 
 /obj/item/stack/dollar/update_icon_state()
 	. = ..()
