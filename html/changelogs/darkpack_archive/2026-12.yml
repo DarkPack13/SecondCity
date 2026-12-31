@@ -195,3 +195,19 @@
   dwinters99:
   - bugfix: slapcrafting on iron rods no longer causes a runtime
   - spellcheck: fixed a typo in many random comments
+2026-12-31:
+  FalloutFalcon:
+  - bugfix: Spawning new turf midround wont creating more snow decals
+  - bugfix: Snow decals prevent footprints from being left on turfs below them
+  - bugfix: Snow coverings display correct looking down from another zlevel
+  - balance: Snow decals can be burned away
+  JohnFulpWillard:
+  - qol: Gangrel's beast form can now have its timer skipped by clicking on it again,
+      at the cost of an extra blood point.
+  - balance: Beast form has a cooldown of 1 scene (3m) between costing blood points,
+      allowing you to shift a few times over the course of a scene without it causing
+      frenzy.
+  - qol: Custom Dice Roll button now uses names instead of paths, and can be used
+      to roll manual frenzy.
+  Pfoxy567:
+  - bugfix: Darkling Trickery re-validates flags & range upon completion
