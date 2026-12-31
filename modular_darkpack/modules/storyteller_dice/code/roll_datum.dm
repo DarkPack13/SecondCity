@@ -119,9 +119,7 @@
 			SEND_SOUND(player_mob, sound(roll_sound, volume = roll_important_to_me ? 5 : 20))
 		else
 			if(alert_delay)
-				var/using_number = success_amount
-				spawn(alert_delay)
-					create_balloon_alert(roller, player_mob, using_number)
+				addtimer(CALLBACK(src, PROC_REF(create_balloon_alert), roller, player_mob, success_amount), alert_delay)
 			else
 				create_balloon_alert(roller, player_mob, success_amount)
 

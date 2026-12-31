@@ -20,8 +20,7 @@
 	var/original_icon_state = icon_state
 	icon_state = "[original_icon_state]-1"
 	COOLDOWN_START(src, read, 10 SECONDS)
-	spawn(10 SECONDS)
-		icon_state = original_icon_state
+	addtimer(VARSET_CALLBACK(src, icon_state, original_icon_state), 10 SECONDS)
 
 /obj/item/vampirebook/lilith
 	name = "dark mother's revelations"

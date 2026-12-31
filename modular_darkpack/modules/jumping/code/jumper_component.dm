@@ -146,8 +146,7 @@
 
 	if(CONFIG_GET(flag/jump_slowdown))
 		jumper.add_movespeed_modifier(/datum/movespeed_modifier/post_jump)
-		spawn(get_dist(start_T, end_T)*JUMP_SLOWDOWN_MULT)
-			jumper.remove_movespeed_modifier(/datum/movespeed_modifier/post_jump)
+		addtimer(CALLBACK(jumper, TYPE_PROC_REF(/mob, remove_movespeed_modifier), /datum/movespeed_modifier/post_jump), get_dist(start_T, end_T) * JUMP_SLOWDOWN_MULT)
 
 //Produces a boom effect for ludicrously high strength/physique scores
 /datum/component/jumper/proc/jump_boom(mob/living/jumper)
