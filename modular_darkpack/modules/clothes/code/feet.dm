@@ -12,6 +12,7 @@
 	icon_state = "shoes"
 	gender = PLURAL
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi')
+	custom_price = 5
 
 /obj/item/clothing/shoes/vampire/Initialize(mapload)
 	. = ..()

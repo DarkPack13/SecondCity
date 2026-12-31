@@ -9,6 +9,7 @@
 	worn_icon = 'modular_darkpack/modules/clothes/icons/worn.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi')
 	undyeable = TRUE
+	custom_price = 4
 
 /obj/item/clothing/gloves/vampire/Initialize(mapload)
 	.=..()

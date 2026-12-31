@@ -9,6 +9,7 @@
 	worn_icon = 'modular_darkpack/modules/clothes/icons/worn.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/clothes/icons/clothing_onfloor.dmi')
 	female_sprite_flags = NO_FEMALE_UNIFORM
+	custom_price = 10
 
 /obj/item/clothing/under/vampire/Initialize(mapload)
 	. = ..()

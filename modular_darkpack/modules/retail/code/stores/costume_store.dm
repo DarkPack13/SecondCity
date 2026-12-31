@@ -29,3 +29,13 @@
 		new /datum/data/vending_product("shemagh", /obj/item/clothing/mask/vampire/shemagh, 20),
 		new /datum/data/vending_product("gothic cross", /obj/item/card/hunter/gothic, 20),
 	)
+	product_types = list(
+		/obj/item/clothing/head/vampire/santa,
+		/obj/item/clothing/head/vampire/elf,
+		/obj/item/clothing/under/vampire/santa,
+		/obj/item/clothing/under/vampire/elf,
+		/obj/item/clothing/suit/vampire/santa,
+		/obj/item/clothing/shoes/vampire/elf,
+		/obj/item/clothing/mask/vampire/beard,
+		/obj/item/clothing/ears/darkpack/elf_ears
+	)

@@ -24,6 +24,7 @@
 	w_class = WEIGHT_CLASS_NORMAL
 	flags_cover = MASKCOVERSMOUTH
 	resistance_flags = NONE
+	custom_price = 15
 
 /obj/item/clothing/mask/vampire/Initialize(mapload)
 	.=..()

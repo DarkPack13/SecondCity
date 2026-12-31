@@ -17,6 +17,7 @@
 	max_integrity = 250
 	resistance_flags = NONE
 	armor_type = /datum/armor/vampire_suit
+	custom_price = 10
 
 /datum/armor/vampire_suit
 	melee = 10
