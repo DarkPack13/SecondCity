@@ -1,5 +1,5 @@
 /datum/job/vampire/archivist
-	title = JOB_CHANTRY_ARCHIVIST
+	title = JOB_CHANTRY_APPRENTICE
 	faction = FACTION_CAMARILLA
 	total_positions = 4
 	spawn_positions = 4
@@ -14,6 +14,12 @@
 
 	tgui_icon = FA_ICON_BOX_ARCHIVE
 
+	alt_titles = list(
+		JOB_CHANTRY_APPRENTICE,
+		"Chantry Magister",
+		"Chantry Acolyte",
+	)
+
 	description = "Keep a census of events and provide information to neonates. Listen to the Regent Carefully. Study blood magic and protect the chantry."
 	maximal_generation = 9
 	maximum_immortal_age = 200
@@ -22,7 +28,7 @@
 	allowed_clans = list(VAMPIRE_CLAN_TREMERE)
 
 /datum/outfit/job/vampire/archivist
-	name = JOB_CHANTRY_ARCHIVIST
+	name = JOB_CHANTRY_APPRENTICE
 	jobtype = /datum/job/vampire/archivist
 
 	id = /obj/item/card/archive

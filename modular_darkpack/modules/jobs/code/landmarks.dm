@@ -98,7 +98,7 @@ JOB_START_HELPER(sabbat/priest, JOB_SABBAT_PRIEST)
 	name = "generic chantry start"
 
 JOB_START_HELPER(chantry/regent, JOB_CHANTRY_REGENT)
-JOB_START_HELPER(chantry/archivist, JOB_CHANTRY_ARCHIVIST)
+JOB_START_HELPER(chantry/archivist, JOB_CHANTRY_APPRENTICE)
 JOB_START_HELPER(chantry/gargoyle, JOB_CHANTRY_GARGOYLE)
 
 /* Forest Wolves */

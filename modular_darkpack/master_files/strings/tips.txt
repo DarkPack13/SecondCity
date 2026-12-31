@@ -16,7 +16,7 @@ As a Sabbat member, you must fight the enemies of the Dark Father - servants of 
 As a Seneschal, your objectives are to help Prince make any business in the City. You are his right hand man, and he expects you to deal with matters beneath him.
 As a Sheriff, your objectives are to protect Masquerade in the City. Speak with Camarilla's agents and decide the best technique to liquidate Masquerade breaches and breachers.
 As a Taxi Driver, your objectives are to drive. Real human being.
-As an Archivist, your objectives are to protect Tremere knowledge and the Chantry.
+As a Chantry Apprentice, your objectives are to protect Tremere knowledge and the Chantry.
 Basketball requires focus. If you don't click on your target (player or hoop) you are more likely to miss.
 Basketball requires skill. Spinning drains stamina, reduces accuracy, but gives resistance from disarm. Use it to dunk!
 Basketball requires stamina. The more you have, the less likely your ball will be stolen and the more likely you can steal from another player.
