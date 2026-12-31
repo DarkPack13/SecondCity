@@ -19,7 +19,7 @@
 	)
 	REMOVE_TRAIT(owner, TRAIT_SHELL_RETREATED, REF(src))
 	UnregisterSignal(owner, list(COMSIG_MOVABLE_ATTEMPTED_MOVE, COMSIG_LIVING_DEATH))
-	owner.update_appearance(UPDATE_ICON_STATE)
+	owner.update_appearance(UPDATE_ICON) // DARKPACK EDIT CHANGE - UPDATE_ICON
 
 /datum/action/cooldown/mob_cooldown/shell_retreat/proc/retreat_into_shell()
 	owner.visible_message(
@@ -28,4 +28,4 @@
 	)
 	RegisterSignals(owner, list(COMSIG_LIVING_DEATH, COMSIG_MOVABLE_ATTEMPTED_MOVE), PROC_REF(unretreat_from_shell))
 	ADD_TRAIT(owner, TRAIT_SHELL_RETREATED, REF(src))
-	owner.update_appearance(UPDATE_ICON_STATE)
+	owner.update_appearance(UPDATE_ICON) // DARKPACK EDIT CHANGE - UPDATE_ICON

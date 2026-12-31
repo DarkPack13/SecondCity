@@ -1387,7 +1387,7 @@ GAME_VERB_PROC(/mob/living, mob_sleep, "Sleep", null)
 
 /mob/living/can_hold_items(obj/item/I)
 	// DARKPACK EDIT ADD START
-	if(I && (I.w_class <= WEIGHT_CLASS_SMALL) && HAS_TRAIT(src, TRAIT_SMALL_HANDS))
+	if(I && (I.w_class > WEIGHT_CLASS_SMALL) && HAS_TRAIT(src, TRAIT_SMALL_HANDS))
 		return FALSE
 	// DARKPACK EDIT ADD END
 	return (mobility_flags & MOBILITY_PICKUP) && ..() && usable_hands
@@ -1468,6 +1468,11 @@ GAME_VERB_PROC(/mob/living, mob_sleep, "Sleep", null)
 	return TRUE
 
 /mob/living/proc/can_use_guns(obj/item/G)//actually used for more than guns!
+	// DARKPACK EDIT ADD START - Specific message for feral form Fera
+	if(islupus(src))
+		to_chat(src, span_warning("You are unable to fire this weapon!"))
+		return FALSE
+	// DARKPACK EDIT ADD END - Specific message for feral form Fera
 	if(G.trigger_guard == TRIGGER_GUARD_NONE)
 		to_chat(src, span_warning("You are unable to fire this!"))
 		return FALSE

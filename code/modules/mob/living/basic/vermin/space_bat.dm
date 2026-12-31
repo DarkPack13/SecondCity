@@ -1,8 +1,9 @@
 /mob/living/basic/bat
 	name = "Space Bat"
 	desc = "A rare breed of bat which roosts in spaceships, probably not vampiric."
-	icon_state = "bat"
-	icon_living = "bat"
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
+	icon_state = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
+	icon_living = "bat_walking" // DARKPACK EDIT ADD - ICON NAME CHANGE
 	icon_dead = "bat_dead"
 	icon_gib = "bat_dead"
 
@@ -35,9 +36,15 @@
 
 /mob/living/basic/bat/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/simple_flying)
+	//AddElement(/datum/element/simple_flying) // DARKPACK EDIT REMOVE - FLYING
 	AddElement(/datum/element/ai_retaliate)
 	add_traits(list(TRAIT_SPACEWALK, TRAIT_VENTCRAWLER_ALWAYS, TRAIT_NO_MIRROR_REFLECTION), INNATE_TRAIT)
+	// DARKPACK EDIT ADD START - FLYING / PERCHING
+	add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+	icon_state = "bat"
+	GRANT_ACTION(/datum/action/innate/toggleflight)
+	ADD_TRAIT(src, TRAIT_CAN_MOUNT_HUMANS, INNATE_TRAIT)
+	// DARKPACK EDIT ADD END - FLYING / PERCHING
 
 ///Controller for space bats, has nothing unique, just retaliation.
 /datum/ai_controller/basic_controller/space_bat
@@ -48,3 +55,43 @@
 
 	ai_traits = PASSIVE_AI_FLAGS
 	ai_movement = /datum/ai_movement/basic_avoidance
+
+// DARKPACK EDIT ADD START - FLYING / PERCHING
+/mob/living/basic/bat/update_icon_state()
+	. = ..()
+	if(stat == DEAD)
+		return
+	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
+		icon_state = "bat"
+	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
+		icon_state = "bat_perched"
+	else
+		icon_state = "bat_walking"
+
+/datum/action/innate/toggleflight
+	name = "Toggle Flight"
+	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
+	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
+	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
+	button_icon_state = "fly"
+
+/datum/action/innate/toggleflight/Trigger(mob/clicker, trigger_flags)
+	. = ..()
+	if(!.)
+		return
+
+	var/mob/living/basic/bat/bat = owner
+	if(!istype(bat))
+		return
+	if(HAS_TRAIT(bat, TRAIT_MOVE_FLYING))
+		to_chat(bat, span_notice("You settle gently back onto the ground..."))
+		bat.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+	else
+		to_chat(bat, span_notice("You beat your wings and begin to hover gently above the ground..."))
+		bat.add_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
+	bat.update_icon(UPDATE_ICON)
+
+/mob/living/basic/bat/mouse_drop_dragged(atom/over)
+	if(!perch(over))
+		return
+// DARKPACK EDIT ADD END - FLYING / PERCHING

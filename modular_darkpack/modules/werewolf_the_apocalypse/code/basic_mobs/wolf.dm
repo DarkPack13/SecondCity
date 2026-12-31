@@ -46,6 +46,8 @@
 	basic_mob_flags = NONE
 	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 	mob_size = MOB_SIZE_HUMAN // big guy
+	held_w_class = WEIGHT_CLASS_GIGANTIC
+	worn_slot_flags = FALSE
 	beckoning_sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/awo1.ogg'
 
 	butcher_results = list(
@@ -86,6 +88,7 @@
 	icon_living = "[base_icon_state][coat_color]"
 	icon_dead = "[base_icon_state][coat_color]_dead"
 
+	RemoveElement(/datum/element/can_be_held)
 //	AddElement(/datum/element/ai_retaliate)
 	update_appearance(UPDATE_ICON)
 

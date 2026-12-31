@@ -61,6 +61,15 @@
 	. = TRUE
 	var/mob/living/living_parent = parent
 
+	// DARKPACK EDIT ADD START - PERCHING
+	if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
+		if(iscarbon(rider) && !(HAS_TRAIT(rider, TRAIT_CARBON_CAN_PERCH)))
+			. = FALSE
+		else if(iszulo(living_parent) || (get_corax_splat(living_parent) && !ishomid(living_parent))) // Zulo or non-homid Corax
+			. = FALSE
+		else
+			return
+	// DARKPACK EDIT ADD END - PERCHING
 	if(living_parent.body_position != STANDING_UP) // if we move while on the ground, the rider falls off
 		. = FALSE
 	// for piggybacks and (redundant?) borg riding, check if the rider is stunned/restrained
@@ -244,6 +253,7 @@
 	. = ..()
 	RegisterSignal(parent, COMSIG_LIVING_UNARMED_ATTACK, PROC_REF(on_host_unarmed_melee))
 	RegisterSignal(parent, COMSIG_LIVING_SET_BODY_POSITION, PROC_REF(check_carrier_fall_over))
+	RegisterSignal(parent, COMSIG_ON_SHAPESHIFT, PROC_REF(vehicle_moved)) // DARKPACK EDIT ADD - PERCHING
 
 /datum/component/riding/creature/human/log_riding(mob/living/living_parent, mob/living/rider)
 	if(!istype(living_parent) || !istype(rider))
@@ -277,6 +287,11 @@
 	SIGNAL_HANDLER
 
 	for(var/mob/living/rider as anything in human_parent.buckled_mobs)
+		// DARKPACK EDIT ADD START - PERCHING
+		if(HAS_TRAIT(rider, TRAIT_PARROT_PERCHED))
+			vehicle_moved() // Body state offsets
+			continue
+		// DARKPACK EDIT ADD END - PERCHING
 		human_parent.unbuckle_mob(rider)
 		rider.Paralyze(1 SECONDS)
 		rider.Knockdown(4 SECONDS)
@@ -292,6 +307,13 @@
 
 /datum/component/riding/creature/human/get_rider_offsets_and_layers(pass_index, mob/offsetter)
 	var/mob/living/carbon/human/seat = parent
+
+	// DARKPACK EDIT ADD START - PERCHING
+	var/mob/living/living_offsetter = offsetter
+	if(HAS_TRAIT(offsetter, TRAIT_PARROT_PERCHED) || HAS_TRAIT(offsetter, TRAIT_PERCH_ATTEMPT))
+		return living_offsetter.perching_offset(seat, living_offsetter.resting)
+	// DARKPACK EDIT ADD END - PERCHING
+
 	// fireman carry
 	if(seat.buckle_lying)
 		return list(

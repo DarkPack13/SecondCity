@@ -1,7 +1,7 @@
 /mob/living/basic/pet/cat
 	name = "cat"
 	desc = "Kitty!!"
-	icon = 'icons/mob/simple/pets.dmi'
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi' // DARKPACK EDIT ADD - ICON SOURCE CHANGE
 	icon_state = "cat2"
 	icon_living = "cat2"
 	icon_dead = "cat2_dead"
@@ -25,11 +25,15 @@
 	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 	gold_core_spawnable = FRIENDLY_SPAWN
 	ai_controller = /datum/ai_controller/basic_controller/cat
+	held_lh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_lh.dmi' // DARKPACK EDIT CHANGE - ICON SOURCE CHANGE
+	held_rh = 'modular_darkpack/master_files/icons/mobs/simple/animals_held_rh.dmi' // DARKPACK EDIT CHANGE - ICON SOURCE CHANGE
 	held_state = "cat2"
 	attack_verb_continuous = "claws"
 	attack_verb_simple = "claw"
 	attack_sound = 'sound/items/weapons/slash.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
+	worn_slot_flags = ITEM_SLOT_HEAD // DARKPACK EDIT ADD - Head Icon
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon
 	///icon of the collar we can wear
 	var/collar_icon_state = "cat"
 	///can this cat breed?
@@ -69,7 +73,12 @@
 	. = ..()
 	AddComponent(/datum/component/obeys_commands, pet_commands)
 	AddElement(/datum/element/cultist_pet, pet_cult_icon_state = cult_icon_state)
-	AddElement(/datum/element/wears_collar, collar_icon_state = collar_icon_state, collar_resting_icon_state = TRUE)
+	AddElement(/datum/element/wears_collar, collar_icon = 'modular_darkpack/master_files/icons/mobs/simple/pets.dmi', collar_icon_state = "[collar_icon_state]", collar_resting_icon_state = TRUE) // DARKPACK EDIT CHANGE - COLLAR ICONS
+	// DARKPACK EDIT ADD START - DEXTROUS
+	AddElement(/datum/element/dextrous, hands_count = 1)
+	AddElement(/datum/element/pick_and_drop_only)
+	ADD_TRAIT(src, TRAIT_SMALL_HANDS, INNATE_TRAIT)
+	// DARKPACK EDIT ADD END - DEXTROUS
 	AddElement(/datum/element/ai_retaliate)
 	AddElement(/datum/element/pet_bonus, "purr", /datum/mood_event/pet_animal)
 	AddElement(/datum/element/footstep, footstep_type = FOOTSTEP_MOB_CLAW)
@@ -163,6 +172,11 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = TCMB
 	maximum_survivable_temperature = T0C + 40
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "spacecat"
 
 /mob/living/basic/pet/cat/breadcat
@@ -172,6 +186,11 @@
 	icon_living = "breadcat"
 	icon_dead = "breadcat_dead"
 	ai_controller = /datum/ai_controller/basic_controller/cat/bread
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "breadcat"
 	can_interact_with_stove = TRUE
 	butcher_results = list(
@@ -195,6 +214,11 @@
 	icon_living = "original"
 	icon_dead = "original_dead"
 	unique_pet = TRUE
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "original"
 
 /mob/living/basic/pet/cat/original/add_cell_sample()
@@ -203,9 +227,12 @@
 /mob/living/basic/pet/cat/kitten
 	name = "kitten"
 	desc = "D'aaawwww."
-	icon_state = "kitten"
-	icon_living = "kitten"
-	icon_dead = "kitten_dead"
+	// DARKPACK EDIT CHANGE START - ICONS
+	icon_state = "kitten2" // CHANGE
+	base_icon_state = "kitten" // ADD
+	icon_living = "kitten2" // CHANGE
+	icon_dead = "kitten2_dead" // CHANGE
+	// DARKPACK EDIT CHANGE END - ICONS
 	density = FALSE
 	pass_flags = PASSMOB
 	mob_size = MOB_SIZE_SMALL
@@ -213,10 +240,30 @@
 	ai_controller = /datum/ai_controller/basic_controller/cat/kitten
 	can_hold_item = FALSE
 	collar_icon_state = "kitten"
+	var/random_kitten_color = TRUE // DARKPACK EDIT ADD - ICON VARIETY
 
-/mob/living/basic/pet/cat/kitten/Initialize(mapload)
+/mob/living/basic/pet/cat/kitten/Initialize(mapload, new_variety)
 	. = ..()
 	AddElement(/datum/element/basic_eating, food_types = huntable_items)
+	// DARKPACK EDIT ADD START - ICON VARIETY
+	if(random_kitten_color)
+		var/id = rand(1, 9)
+		icon_state = "[base_icon_state][id]"
+		icon_living = "[base_icon_state][id]"
+		icon_dead = "[base_icon_state][id]_dead"
+		held_state = "cat[id]"
+		head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi'
+	// DARKPACK EDIT ADD END - ICON VARIETY
+
+// DARKPACK EDIT START - NPC
+/mob/living/basic/pet/cat/kitten/update_icon_state()
+	. = ..()
+	if(stat != DEAD)
+		if(resting)
+			icon_state = "[icon_living]_rest"
+		else
+			icon_state = "[icon_living]"
+// DARKPACK EDIT END
 
 /mob/living/basic/pet/cat/_proc
 	name = "Proc"
@@ -234,3 +281,4 @@
 	icon_living = "cat"
 	icon_dead = "cat_dead"
 	held_state = "cat"
+	head_icon = 'modular_darkpack/master_files/icons/mobs/simple/animals_head_32x34.dmi' // DARKPACK EDIT ADD - Head Icon

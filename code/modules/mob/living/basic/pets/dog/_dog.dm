@@ -95,6 +95,11 @@
 	AddElement(/datum/element/wears_collar, collar_icon_state = collar_icon_state)
 	ADD_TRAIT(src, TRAIT_WOUND_LICKER, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_COLORBLIND, INNATE_TRAIT)
+	// DARKPACK EDIT ADD START - DEXTROUS
+	AddElement(/datum/element/dextrous, hands_count = 1)
+	AddElement(/datum/element/pick_and_drop_only)
+	ADD_TRAIT(src, TRAIT_SMALL_HANDS, INNATE_TRAIT)
+	// DARKPACK EDIT ADD END - DEXTROUS
 	AddElement(/datum/element/pet_bonus, "woof")
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
 	AddElement(/datum/element/unfriend_attacker, untamed_reaction = "%SOURCE% fixes %TARGET% with a look of betrayal.")

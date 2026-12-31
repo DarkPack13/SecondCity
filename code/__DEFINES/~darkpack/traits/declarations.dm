@@ -179,6 +179,14 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Mob has had atleast one tooth yanked out while having no method of regenerating it.
 #define TRAIT_TOOTH_PULLED "tooth_pulled"
 
+/// Used when something perches to apply correct offsets
+#define TRAIT_PERCH_ATTEMPT "perch_attempt"
+/// Exempt a carbon mob from perching knockoffs
+#define TRAIT_CARBON_CAN_PERCH "carbon_can_perch"
+
+/// Given to those with corvid tongue to apply speech mods
+#define TRAIT_CORVID_TONGUE "corvid_tongue"
+
 /// Sixth sense restricted to view range
 #define TRAIT_LOCAL_SIXTHSENSE "local_sixth_sense"
 /// If the mob can't have surgery done on it. See: Blood form Tzimisce
@@ -234,6 +242,8 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_OUTSIDER "outsider"
 #define TRAIT_VEILED "veiled"
 #define TRAIT_GOOD_OLD_BOY_OR_GIRL "good_old_boy_or_girl"
+#define TRAIT_WYRMTAINTED_FLAW "wyrmtainted flaw"
+#define TRAIT_CAWCAPHONY "cawcaphony"
 
 // Below are traits given by items/clothing being equiped or worn
 #define TRAIT_BRASSKNUCKLES "brassknuckles"

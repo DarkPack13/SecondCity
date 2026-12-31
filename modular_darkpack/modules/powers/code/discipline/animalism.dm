@@ -162,7 +162,7 @@
 
 	var/mob/living/basic/animal = new animal_type(get_turf(owner))
 	animal.alpha = 0
-	var/datum/action/innate/togglecorvidflight/corvid_flight = locate() in animal.actions
+	var/datum/action/innate/toggleflight/corvid_flight = locate() in animal.actions
 	var/turf/spawn_turf = find_beckoning_turf(corvid_flight || HAS_TRAIT(animal, TRAIT_MOVE_FLYING))
 	animal.forceMove(spawn_turf)
 

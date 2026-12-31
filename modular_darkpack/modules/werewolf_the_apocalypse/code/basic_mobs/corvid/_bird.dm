@@ -15,6 +15,7 @@
 	response_disarm_simple = "gently push aside"
 	response_harm_continuous = "pecks"
 	response_harm_simple = "peck"
+	mobility_flags = MOBILITY_FLAGS_REST_CAPABLE_DEFAULT
 	attack_verb_continuous = "pecks"
 	attack_verb_simple = "peck"
 	friendly_verb_continuous = "headbutts"
@@ -37,52 +38,69 @@
 
 	var/sprite_color = "black"
 	var/sprite_eye_color = "#FFFFFF"
+	var/sprite_state
+	var/mutable_appearance/emissive_overlay
 
 /mob/living/basic/corvid/Initialize(mapload)
 	. = ..()
 	add_verb(src, /mob/living/proc/toggle_resting)
-	GRANT_ACTION(/datum/action/innate/togglecorvidflight)
+	GRANT_ACTION(/datum/action/innate/toggleflight)
 	AddElement(/datum/element/ai_retaliate) // Birds dont forget
 	AddElement(/datum/element/pet_bonus, "caw")
 	AddElement(/datum/element/footstep, FOOTSTEP_MOB_CLAW)
 	AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
+	AddElementTrait(TRAIT_CORVID_TONGUE, INNATE_TRAIT, /datum/element/corvid_tongue)
+	ADD_TRAIT(src, TRAIT_SMALL_HANDS, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_CAN_MOUNT_HUMANS, INNATE_TRAIT)
 	update_appearance(UPDATE_ICON)
 
 	// For bird crime (theft).
 	ai_controller.set_blackboard_key(BB_HOARD_LOCATION, get_turf(src))
 	AddElement(/datum/element/dextrous, can_throw = TRUE, hands_count = 1)
 
-/mob/living/basic/corvid/update_icon_state()
+/mob/living/basic/corvid/update_resting()
 	. = ..()
 	if(stat == DEAD)
 		return
+	update_appearance(UPDATE_ICON_STATE)
+
+/mob/living/basic/corvid/update_icon_state()
+	. = ..()
+	if(stat == DEAD)
+		sprite_state = ""
+		return
 	if(HAS_TRAIT(src, TRAIT_MOVE_FLYING))
+		sprite_state = "_flying"
 		icon_state = "[sprite_color]_flying"
+	else if(HAS_TRAIT(src, TRAIT_PARROT_PERCHED))
+		sprite_state = "_perching"
+		icon_state = "[sprite_color]_perching"
 	else if(resting)
+		sprite_state = "_rest"
 		icon_state = "[sprite_color]_rest"
 	else
+		sprite_state = ""
 		icon_state = "[sprite_color]"
+	update_appearance(UPDATE_OVERLAYS)
 
 /mob/living/basic/corvid/update_overlays()
 	. = ..()
 
-	/*
-	var/mutable_appearance/eyes_overlay = mutable_appearance(icon, "eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", -EYES_LAYER, src)
+	/*var/mutable_appearance/eyes_overlay = mutable_appearance(icon, "eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", -EYES_LAYER, src)
 	eyes_overlay.color = sprite_eye_color
-	. += eyes_overlay
-	*/
+	. += eyes_overlay*/
 
-	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "eyes[HAS_TRAIT(src, TRAIT_MOVE_FLYING) ? "_flying" : ""]", src, effect_type = EMISSIVE_SPECULAR)
+	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "eyes" + sprite_state, src, effect_type = EMISSIVE_SPECULAR)
 	. += emissive_overlay
 
-/datum/action/innate/togglecorvidflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
+/datum/action/innate/toggleflight // this action handles corvid forms toggle their flight, and swaps their sprite to be of the relevant type.
 	name = "Toggle Flight"
 	desc = "Unfurl or withdraw your wings, toggling your ability to fly"
 	check_flags = AB_CHECK_CONSCIOUS|AB_CHECK_IMMOBILE
 	button_icon = 'modular_darkpack/master_files/icons/hud/actions.dmi'
 	button_icon_state = "fly"
 
-/datum/action/innate/togglecorvidflight/Trigger(mob/clicker, trigger_flags)
+/datum/action/innate/toggleflight/Trigger(mob/clicker, trigger_flags)
 	. = ..()
 	if(!.)
 		return
@@ -106,8 +124,11 @@
 		corvid.remove_traits(list(TRAIT_MOVE_FLYING, TRAIT_NO_FLOATING_ANIM), ACTION_TRAIT)
 		corvid.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
 
-	corvid.update_icon(UPDATE_ICON)
+	corvid.update_icon(UPDATE_ICON_STATE)
 
+/mob/living/basic/corvid/mouse_drop_dragged(atom/over)
+	if(!perch(over))
+		return
 
 /// Master proc which will determine the intent of OUR attacks on an object and summon the relevant procs accordingly.
 /// This is pretty much meant for players, AI will use the task-specific procs instead.
@@ -118,14 +139,6 @@
 
 	if(iscarbon(target) && steal_from_mob(target))
 		return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN
-
-/// Picks up an item from the ground and puts it in our claws. Returns TRUE if we picked it up, FALSE otherwise.
-/mob/living/basic/corvid/put_in_hand_check(obj/item/item_to_pick_up)
-	if(item_to_pick_up.w_class > WEIGHT_CLASS_SMALL)
-		balloon_alert(src, "too big to pick up!")
-		return FALSE
-
-	return ..()
 
 /mob/living/basic/corvid/put_in_hand(obj/item/target, hand_index, forced = FALSE, ignore_anim = TRUE, visuals_only = FALSE)
 	if(..())
@@ -172,9 +185,32 @@
 	vary = TRUE
 	sound = 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/emotes/caw.ogg'
 
+
+/datum/emote/living/laugh/get_sound(mob/living/user)
+	if(istype(user,(/mob/living/basic/corvid)))
+		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_cackling.ogg'
+	return ..()
+
+/datum/emote/living/scream/get_sound(mob/living/user)
+	if(istype(user,(/mob/living/basic/corvid)))
+		return 'modular_darkpack/modules/werewolf_the_apocalypse/sounds/corvids/corvid_alarm.ogg'
+	return ..()
+
 /mob/living/basic/corvid/crow
 	name = "crow"
 	desc = "Unlike a raven, it has a fan shaped tail."
+	icon = 'modular_darkpack/master_files/icons/mobs/simple/animals.dmi'
+	icon_state = "crow"
+	icon_living = "crow"
+	icon_dead = "crow"
+	sprite_color = "crow"
+
+/mob/living/basic/corvid/update_overlays()
+	. = ..()
+
+	var/mutable_appearance/emissive_overlay = emissive_appearance(icon, "crow_eyes" + sprite_state, src, effect_type = EMISSIVE_SPECULAR)
+	. += emissive_overlay
+
 
 /mob/living/basic/corvid/raven
 	name = "raven"
@@ -182,7 +218,3 @@
 	verb_say = "gronks"
 	verb_exclaim = "gronks"
 	speak_emote = list("gronks")
-
-/mob/living/basic/corvid/raven/Initialize(mapload)
-	. = ..()
-	update_transform(1.2)

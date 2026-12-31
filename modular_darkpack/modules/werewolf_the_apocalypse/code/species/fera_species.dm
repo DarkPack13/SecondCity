@@ -38,6 +38,7 @@
 	/// Fallback dmi to refrence if we fail to get one from our splat
 	var/fallback_icon
 	var/has_flight_icon_states = FALSE
+	var/has_perch_icon_states = FALSE
 	/// Speed mod applied and removed upon gaining this species
 	var/speed_mod
 	/// Causes delirium, which if the user is affected by, does not cause breaches
@@ -47,6 +48,7 @@
 
 /datum/species/human/shifter/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
+
 	if(speed_mod)
 		human_who_gained_species.add_movespeed_modifier(speed_mod)
 
@@ -54,6 +56,8 @@
 
 	if(mob_size_override)
 		human_who_gained_species.mob_size = mob_size_override
+
+	SEND_SIGNAL(human_who_gained_species, COMSIG_ON_SHAPESHIFT)
 
 	add_buffs(human_who_gained_species)
 
@@ -146,6 +150,8 @@
 	main_icon_state += fur_color
 	if(should_append_flying_to_icon(human))
 		postfix_info += "_flying"
+	if(should_append_perch_to_icon(human))
+		postfix_info += "_perching"
 	else if(human.body_position == LYING_DOWN)
 		postfix_info += "_rest"
 
@@ -189,6 +195,9 @@
 
 /datum/species/human/shifter/proc/should_append_flying_to_icon(mob/living/carbon/human/human)
 	return has_flight_icon_states && HAS_TRAIT(human, TRAIT_FERA_FLIGHT) && HAS_TRAIT(human, TRAIT_MOVE_FLYING) && HAS_TRAIT(human, TRAIT_NO_FLOATING_ANIM)
+
+/datum/species/human/shifter/proc/should_append_perch_to_icon(mob/living/carbon/human/human)
+	return has_perch_icon_states && HAS_TRAIT(human, TRAIT_PARROT_PERCHED)
 
 /datum/species/human/shifter/update_damage_overlays(mob/living/carbon/human/human)
 	if(!custom_damage_render)
@@ -280,6 +289,8 @@
 		TRAIT_NO_LYING_ANGLE,
 		TRAIT_TRANSFORM_UPDATES_ICON,
 		TRAIT_HARDENED_SOLES,
+		TRAIT_CHUNKYFINGERS,
+		TRAIT_CHUNKYFINGERS_IGNORE_BATON,
 	)
 	form_causes_delirium = TRUE
 	veil_breaching_form = TRUE
@@ -384,6 +395,7 @@
 	custom_damage_render = TRUE
 	fallback_icon = 'modular_darkpack/modules/werewolf_the_apocalypse/icons/garou_forms/lupus.dmi'
 	has_flight_icon_states = TRUE
+	has_perch_icon_states= TRUE
 	speed_mod = /datum/movespeed_modifier/shifter/feral
 
 /datum/species/human/shifter/feral/visible_gender_override(mob/living/carbon/human/holder)
@@ -393,12 +405,29 @@
 
 	return "beast"
 
+/mob/living/carbon/human/mouse_drop_dragged(atom/over)
+	var/mob/living/living_perch = astype(over)
+	if(islupus(src) && get_corax_splat(src))
+		if(!perch(living_perch))
+			return
+
 /datum/species/human/shifter/feral/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons)
 	. = ..()
 	if(HAS_TRAIT(human_who_gained_species, TRAIT_FERA_FLIGHT))
 		var/datum/action/innate/toggle_fera_flight/ability = new(human_who_gained_species)
 		ability.Grant(human_who_gained_species)
 		human_who_gained_species.AddElementTrait(TRAIT_WADDLING, INNATE_TRAIT, /datum/element/waddling)
+		ADD_TRAIT(human_who_gained_species, TRAIT_CARBON_CAN_PERCH, INNATE_TRAIT)
+		// Tool Traits
+		ADD_TRAIT(human_who_gained_species, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
+		ADD_TRAIT(human_who_gained_species, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
+		// Apply corvid tongues
+		if(HAS_TRAIT(human_who_gained_species, TRAIT_CAWCAPHONY))
+			var/obj/item/organ/tongue/fera/corvid/advanced/tongue = new()
+			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
+		else
+			var/obj/item/organ/tongue/fera/corvid/basic/tongue = new()
+			tongue.Insert(human_who_gained_species, TRUE, DELETE_IF_REPLACED)
 
 /datum/species/human/shifter/feral/on_species_loss(mob/living/carbon/human/human, datum/species/new_species, pref_load)
 	. = ..()
@@ -407,7 +436,13 @@
 
 	if(HAS_TRAIT(human, TRAIT_FERA_FLIGHT))
 		REMOVE_TRAIT(human, TRAIT_WADDLING, INNATE_TRAIT)
-
+		REMOVE_TRAIT(human, TRAIT_CARBON_CAN_PERCH, INNATE_TRAIT)
+		// Tool Usage
+		REMOVE_TRAIT(human, TRAIT_ADVANCEDTOOLUSER, INNATE_TRAIT)
+		REMOVE_TRAIT(human, TRAIT_NO_TWOHANDING, INNATE_TRAIT)
+		// Restore Tongue
+		var/obj/item/organ/tongue/restored_tongue = new human.dna.species.mutanttongue()
+		restored_tongue.Insert(human, TRUE, DELETE_IF_REPLACED)
 
 /datum/movespeed_modifier/shifter
 	abstract_type = /datum/movespeed_modifier/shifter

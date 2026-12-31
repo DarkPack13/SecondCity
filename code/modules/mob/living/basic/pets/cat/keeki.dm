@@ -19,6 +19,11 @@
 	attacked_sound = 'sound/items/eatfood.ogg'
 	death_message = "loses her false life and collapses!"
 	death_sound = /datum/sound_effect/bodyfall
+	// DARKPACK EDIT ADD START - ICON SOURCE MAINTENANCE
+	icon = 'icons/mob/simple/pets.dmi'
+	held_lh = 'icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'icons/mob/inhands/pets_held_rh.dmi'
+	// DARKPACK EDIT ADD END - ICON SOURCE MAINTENANCE
 	held_state = "cak"
 	can_interact_with_stove = TRUE
 	//just ensuring the mats contained by the cat when spawned are the same of when crafted
