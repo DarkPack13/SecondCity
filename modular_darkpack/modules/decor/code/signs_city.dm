@@ -109,7 +109,6 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/chinese/alt5, 0)
 	desc = "It says DO RA. Maybe it's some kind of strip club..."
 	icon = 'modular_darkpack/modules/deprecated/icons/48x48.dmi'
 	icon_state = "dora"
-	layer = ABOVE_ALL_MOB_LAYER
 	anchored = TRUE
 	pixel_w = -8
 	//pixel_z = 32
@@ -120,12 +119,16 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/strip_club, 32)
 	. = ..()
 	set_light(3, 2, "#8e509e")
 
+/obj/structure/sign/city/strip_club/overhead
+	layer = ABOVE_ALL_MOB_LAYER
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/strip_club/overhead, 32)
+
 /obj/structure/sign/city/cabaret_sign
 	name = "cabaret"
 	desc = "An enticing pair of legs... I wonder what's inside?"
 	icon = 'modular_darkpack/modules/decor/icons/cabaret.dmi'
 	icon_state = "cabar"
-	layer = ABOVE_ALL_MOB_LAYER
 	anchored = TRUE
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/cabaret_sign, 32)
@@ -134,10 +137,20 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/cabaret_sign, 32)
 	. = ..()
 	set_light(3, 2, "#d98aec")
 
+/obj/structure/sign/city/cabaret_sign/overhead
+	layer = ABOVE_ALL_MOB_LAYER
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/cabaret_sign/overhead, 32)
+
 /obj/structure/sign/city/cabaret_sign/two
 	icon_state = "et"
 
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/cabaret_sign/two, 32)
+
+/obj/structure/sign/city/cabaret_sign/two/overhead
+	layer = ABOVE_ALL_MOB_LAYER
+
+MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/cabaret_sign/two/overhead, 32)
 
 /obj/structure/sign/city/store
 	icon = 'modular_darkpack/modules/decor/icons/store_sign.dmi'
