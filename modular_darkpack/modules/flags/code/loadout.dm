@@ -37,3 +37,43 @@
 /datum/loadout_item/pocket_items/inter
 	name = "flag, intersex"
 	item_path = /obj/item/sign/flag/pride/inter
+
+/datum/loadout_item/pocket_items/nation_flag_americas
+	name = "Americas Flag"
+	item_path = /obj/item/sign/flag/nation/americas
+	reskin_datum = /datum/atom_skin/flag/americas
+
+/datum/loadout_item/pocket_items/nation_flag_northern_europe
+	name = "Northern European Flag"
+	item_path = /obj/item/sign/flag/nation/northern_europe
+	reskin_datum = /datum/atom_skin/flag/northern_europe
+
+/datum/loadout_item/pocket_items/nation_flag_western_europe
+	name = "Western European Flag"
+	item_path = /obj/item/sign/flag/nation/western_europe
+	reskin_datum = /datum/atom_skin/flag/western_europe
+
+/datum/loadout_item/pocket_items/nation_flag_eastern_europe
+	name = "Eastern European Flag"
+	item_path = /obj/item/sign/flag/nation/eastern_europe
+	reskin_datum = /datum/atom_skin/flag/eastern_europe
+
+/datum/loadout_item/pocket_items/nation_flag_middle_east_africa
+	name = "MENA Flag"
+	item_path = /obj/item/sign/flag/nation/middle_east_africa
+	reskin_datum = /datum/atom_skin/flag/middle_east_africa
+
+/datum/loadout_item/pocket_items/nation_flag_asia
+	name = "Asia and Pacific Flags"
+	item_path = /obj/item/sign/flag/nation/asia
+	reskin_datum = /datum/atom_skin/flag/asia
+
+/datum/loadout_item/pocket_items/nation_flag_historical
+	name = "Histroical Flag"
+	item_path = /obj/item/sign/flag/nation/historical
+	reskin_datum = /datum/atom_skin/flag/historical
+
+/datum/loadout_item/pocket_items/nation_flag_anarchist
+	name = "Anarchist FLags"
+	item_path = /obj/item/sign/flag/nation/anarchist
+	reskin_datum = /datum/atom_skin/flag/anarchist
