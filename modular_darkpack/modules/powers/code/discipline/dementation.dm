@@ -374,11 +374,11 @@ Methuselah.”
 		available_options += OPTION_BREED
 	if (target.client?.prefs) // If preferences (avoid issues with NPCs)
 		available_options += OPTION_COUNTRY_OF_ORIGIN
-		if (target_kindred) // (Literally just for Immortal Age)
-			available_options += OPTION_IMMORTAL_AGE
+	if (target.client?.prefs && target_kindred) // (Literally just for Immortal Age)
+		available_options += OPTION_IMMORTAL_AGE
 	if (HAS_TRAIT(target, TRAIT_GOLCONDA))
 		available_options += OPTIONS_GOLCONDA
-	else if (HAS_TRAIT(target, TRAIT_POSSIBLE_WYRM) || (target_kindred && target.st_get_stat(STAT_MORALITY) <= 7 && (!HAS_TRAIT(target, TRAIT_HIDDEN_WYRMTAINT))))
+	if (HAS_TRAIT(target, TRAIT_POSSIBLE_WYRM) || (target_kindred && target.st_get_stat(STAT_MORALITY) <= 7 && !HAS_TRAIT(target, TRAIT_HIDDEN_WYRMTAINT)))
 		available_options += OPTION_WYRM_TAINTED
 	if (length(target.get_traumas()))
 		if (target.has_trauma_type(/datum/brain_trauma/severe/split_personality) || target.has_trauma_type(/datum/brain_trauma/special/imaginary_friend))
@@ -506,6 +506,9 @@ Methuselah.”
 					if (OPTION_CLAN) // NOTE - Potentially expand to a unique message for all clans (that might take a while)
 						if (target.is_clan(/datum/subsplat/vampire_clan/caitiff))
 							message = "No bloodline can be distilled out of [target]... An absence of clan in a place where such is ever-important."
+						else if (target.is_clan(/datum/subsplat/vampire_clan/malkavian))
+							var/malk_stage = target?.client?.prefs.read_preference(/datum/preference/choiced/malkavian_development)
+							message = "Evidently, one of our own, [target] seems to be currently stuck as a [malk_stage]."
 						else if (target.is_clan(/datum/subsplat/vampire_clan/malkavian))
 							var/malk_stage = target?.client?.prefs.read_preference(/datum/preference/choiced/malkavian_development)
 							message = "Evidently, one of our own, [target] seems to be currently stuck as a [malk_stage]."
@@ -973,18 +976,27 @@ Methuselah.”
 #undef OPTION_FANGS
 #undef OPTIONS_GOLCONDA
 
+/datum/storyteller_roll/eyes_of_chaos
+	difficulty = 7
+	roll_output_type = ROLL_FLAG_ROLLER
+	applicable_stats = list(STAT_PERCEPTION, STAT_OCCULT)
+	numerical = FALSE
+
 /datum/discipline_power/dementation/eyes_of_chaos/pre_activation_checks(mob/living/carbon/human/target)
-	var/mypower = SSroll.storyteller_roll_datum(owner, target, difficulty = 7, applic_stats = list(STAT_PERCEPTION, STAT_OCCULT), numerical = FALSE)
 	if (target == owner)
 		return TRUE
-	if (HAS_TRAIT_FROM(target, TRAIT_CHAOS_EYE_COOLDOWN, WEAKREF(owner)))
+	if (HAS_TRAIT_FROM(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner)))
 		to_chat(owner, span_warning("[target]'s mind is still sealed off from you!"))
 		return FALSE
+	var/mypower = SSroll.storyteller_roll_datum(owner, target, roll_datum = /datum/storyteller_roll/eyes_of_chaos)
 	switch (mypower)
 		if (ROLL_SUCCESS)
 			return TRUE
-		if (ROLL_FAILURE, ROLL_BOTCH)
+		if (ROLL_FAILURE)
 			to_chat(owner, span_warning("[target]'s mind resists you!"))
+			return FALSE
+		if (ROLL_BOTCH)
+			target_cooldown(target)
 			return FALSE
 
 /datum/discipline_power/dementation/eyes_of_chaos/activate(mob/living/carbon/human/target)
