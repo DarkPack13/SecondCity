@@ -235,53 +235,6 @@ Methuselah.”
 */
 #define TRAIT_CHAOS_EYE_COOLDOWN "Eyes of Chaos Cooldown"
 
-/datum/discipline_power/dementation/eyes_of_chaos
-	name = "Eyes of Chaos"
-	desc = "See the hidden patterns in the world and uncover people's true selves."
-	level = 3
-	check_flags = DISC_CHECK_CAPABLE | DISC_CHECK_SPEAK
-	target_type = TARGET_HUMAN | TARGET_SELF
-	range = 7
-	multi_activate = TRUE
-	cooldown_length = 5 TURNS
-	duration_length = 1 TURNS
-	activate_sound = null // dont play a sound
-	vitae_cost = 1
-	var/datum/tgui_window/eyes_of_chaos_window
-
-// Filter out Exploitable Text if absent
-/datum/discipline_power/dementation/eyes_of_chaos/proc/update_choices(mob/living/carbon/human/target) as /list
-	RETURN_TYPE(/list)
-	var/datum/record/crew/target_manifest = find_record(target.real_name)
-	var/list/choice_options = list("Information")
-	choice_options["Information"] = icon('modular_darkpack/modules/powers/icons/dementation.dmi', "eye_brain_icon")
-	if (!isnull(target_manifest) && (target_manifest.exploitable_information != EXPLOITABLE_DEFAULT_TEXT) && (target_manifest.exploitable_information != ""))
-		choice_options |= list("Secrets")
-		choice_options["Secrets"] = icon('modular_darkpack/modules/powers/icons/dementation.dmi', "scroll_icon")
-	return choice_options
-
-// Exploitable Text retrieval
-/datum/discipline_power/dementation/eyes_of_chaos/proc/secrets_picking(mob/living/carbon/human/target)
-	if (isnull(owner.client)) // Stops null errors from firing if client leaves
-		return
-	var/datum/record/crew/target_manifest = find_record(target.real_name)
-	to_chat(owner, span_notice("You search [target]'s mind... [target_manifest.exploitable_information]"))
-	playsound(owner, 'sound/items/haunted/ghostitemattack.ogg', 30, vary = TRUE)
-
-// Information option message function
-/datum/discipline_power/dementation/eyes_of_chaos/proc/information_picking(message)
-	if (isnull(owner.client)) // Stops null errors from firing if client leaves
-		return
-	playsound(owner, 'sound/items/haunted/ghostitemattack.ogg', 30, vary = TRUE)
-	owner.malkavian_voices("[message]", range=4)
-
-// Cooldown between ability usage, individual cooldown per caster
-/datum/discipline_power/dementation/eyes_of_chaos/proc/target_cooldown(mob/living/carbon/human/target)
-	ADD_TRAIT(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner))
-	addtimer(TRAIT_CALLBACK_REMOVE(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner)), 5 MINUTES)
-	if (target != owner)
-		to_chat(owner, span_notice("[target]'s mind begins to restructure itself; it shall open to you once more within 5 minutes."))
-
 #define OPTION_IMMORTAL_AGE "Immortal Age"
 #define OPTION_BIOLOGICAL_AGE "Biological Age"
 #define OPTION_CLAN "Clan"
@@ -349,13 +302,60 @@ Methuselah.”
 #define OPTION_FANGS "Fangs" // Dulled or Prominent Fangs
 #define OPTIONS_GOLCONDA "Golconda" // Whether they've attained Golconda
 
+/datum/discipline_power/dementation/eyes_of_chaos
+	name = "Eyes of Chaos"
+	desc = "See the hidden patterns in the world and uncover people's true selves."
+	level = 3
+	check_flags = DISC_CHECK_CAPABLE | DISC_CHECK_SPEAK
+	target_type = TARGET_HUMAN | TARGET_SELF
+	range = 7
+	multi_activate = TRUE
+	cooldown_length = 5 TURNS
+	duration_length = 1 TURNS
+	activate_sound = null // dont play a sound
+	vitae_cost = 1
+	var/datum/tgui_window/eyes_of_chaos_window
+
+// Filter out Exploitable Text if absent
+/datum/discipline_power/dementation/eyes_of_chaos/proc/update_choices(mob/living/carbon/human/target) as /list
+	RETURN_TYPE(/list)
+	var/datum/record/crew/target_manifest = find_record(target.real_name)
+	var/list/choice_options = list("Information")
+	choice_options["Information"] = icon('modular_darkpack/modules/powers/icons/dementation.dmi', "eye_brain_icon")
+	if (!isnull(target_manifest) && (target_manifest.exploitable_information != EXPLOITABLE_DEFAULT_TEXT) && (target_manifest.exploitable_information != ""))
+		choice_options |= list("Secrets")
+		choice_options["Secrets"] = icon('modular_darkpack/modules/powers/icons/dementation.dmi', "scroll_icon")
+	return choice_options
+
+// Exploitable Text retrieval
+/datum/discipline_power/dementation/eyes_of_chaos/proc/secrets_picking(mob/living/carbon/human/target)
+	if (isnull(owner.client)) // Stops null errors from firing if client leaves
+		return
+	var/datum/record/crew/target_manifest = find_record(target.real_name)
+	to_chat(owner, span_notice("You search [target]'s mind... [target_manifest.exploitable_information]"))
+	playsound(owner, 'sound/items/haunted/ghostitemattack.ogg', 30, vary = TRUE)
+
+// Information option message function
+/datum/discipline_power/dementation/eyes_of_chaos/proc/information_picking(message)
+	if (isnull(owner.client)) // Stops null errors from firing if client leaves
+		return
+	playsound(owner, 'sound/items/haunted/ghostitemattack.ogg', 30, vary = TRUE)
+	owner.malkavian_voices("[message]", range=4)
+
+// Cooldown between ability usage, individual cooldown per caster
+/datum/discipline_power/dementation/eyes_of_chaos/proc/target_cooldown(mob/living/carbon/human/target)
+	ADD_TRAIT(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner))
+	addtimer(TRAIT_CALLBACK_REMOVE(target, TRAIT_CHAOS_EYE_COOLDOWN, REF(owner)), 5 MINUTES)
+	if (target != owner)
+		to_chat(owner, span_notice("[target]'s mind begins to restructure itself; it shall open to you once more within 5 minutes."))
+
 // Radial Menu
 /datum/discipline_power/dementation/eyes_of_chaos/proc/display_select_menu(mob/living/carbon/human/target)
 	var/list/choices = update_choices(target)
 	var/chosen_option = show_radial_menu(owner, target, choices, target, radius = 36, tooltips = TRUE)
 	if(!chosen_option)
 		return FALSE
-	if(!do_after(owner, 2 TURNS, interaction_key = disc_interaction_key))
+	if(!do_after(owner, 2 TURNS, timed_action_flags = HIDE_INTERACTION))
 		return FALSE
 
 	// Add options to the master list if conditions are met. "Information" will draw from "available_options".
