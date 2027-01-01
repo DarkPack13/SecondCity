@@ -16,6 +16,8 @@ GLOBAL_LIST_EMPTY(madness_network)
 	male_clothes = /obj/item/clothing/under/vampire/malkavian
 	female_clothes = /obj/item/clothing/under/vampire/malkavian/female
 	subsplat_keys = /obj/item/vamp/keys/malkav
+	///The current Malkavian stage, stored so Dementation 3 can see it.
+	var/malkavian_development_stage
 
 /datum/subsplat/vampire_clan/malkavian/dominate
 	name = "Dominate Malkavian"
@@ -30,8 +32,6 @@ GLOBAL_LIST_EMPTY(madness_network)
 
 /datum/subsplat/vampire_clan/malkavian/on_gain(mob/living/carbon/human/gaining_mob, datum/splat/gaining_splat, joining_round)
 	. = ..()
-	var/datum/action/cooldown/malk_hivemind/hivemind = new(gaining_mob)
-	hivemind.Grant(gaining_mob)
 	var/datum/action/cooldown/malk_speech/malk_font = new(gaining_mob)
 	malk_font.Grant(gaining_mob)
 

@@ -504,10 +504,13 @@ Methuselah.”
 					if (OPTION_BIOLOGICAL_AGE)
 						message = "We count [target.age] rings within [target.p_their()] shell. Each embedded with many stories to tell."
 					if (OPTION_CLAN) // NOTE - Potentially expand to a unique message for all clans (that might take a while)
-						if (target.is_clan(/datum/subsplat/vampire_clan/caitiff))
+						var/datum/subsplat/vampire_clan/target_clan = target.get_clan()
+						if (istype(target_clan, /datum/subsplat/vampire_clan/caitiff))
 							message = "No bloodline can be distilled out of [target]... An absence of clan in a place where such is ever-important."
+						else if (istype(target_clan, /datum/subsplat/vampire_clan/malkavian))
+							message = "Evidently, one of our own, [target] seems to be currently stuck as a [astype(target_clan, /datum/subsplat/vampire_clan/malkavian).malkavian_development_stage]."
 						else if (target_kindred)
-							message = "Blood is thicker than water in this world; the [target.get_clan()] lineage seems to have made [target] their own."
+							message = "Blood is thicker than water in this world; the [target_clan] lineage seems to have made [target] their own."
 					if (OPTION_TRIBE) // NOTE - Potentially expand to a unique message for all tribes
 						if (target.get_our_tribe(/datum/subsplat/werewolf/tribe/garou/blackspiraldancers))
 							message = "[target] has peered into the spiraling abyss; coming back changed, twisted... Yet craving more. The madness [target.p_theyve()] lost themselves to may even outshine ours!"
