@@ -10,10 +10,8 @@
 
 /obj/structure/roofstuff/Initialize(mapload)
 	. = ..()
-	if(can_be_snowy && check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(can_be_snowy && is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/roofstuff/alt1
 	icon_state = "roof2"

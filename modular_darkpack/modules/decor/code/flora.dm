@@ -9,11 +9,10 @@
 /obj/structure/flora/tree/vamp/Initialize(mapload)
 	. = ..()
 	icon_state = "tree[rand(1, 11)]"
+	if(is_snowed(src))
+		icon_state = "[icon_state]-snow"
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "[icon_state]-snow"
-
 		AddElement(/datum/element/swaying, sway_angle = 4, sway_time = 4 SECONDS, pivot_offset = 48)
 
 
@@ -35,10 +34,11 @@
 /obj/structure/flora/tree/vamp/pine/Initialize(mapload)
 	. = ..()
 	icon_state = "pine[rand(1, 4)]"
+	if(is_snowed(src))
+		icon_state = "pine[rand(1, 4)]-snow"
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
-		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "pine[rand(1, 4)]-snow"
+
 		if(prob(2))
 			burnshit()
 

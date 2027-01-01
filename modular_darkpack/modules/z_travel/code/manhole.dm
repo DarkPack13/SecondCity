@@ -29,10 +29,8 @@
 			spawn_text = "crawls out from",\
 		)
 
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[base_icon_state]-snow"
+	if(is_snowed(src))
+		icon_state = "[base_icon_state]-snow"
 
 /obj/structure/ladder/manhole/down/start_travelling(mob/user, going_up)
 	icon_state = "[base_icon_state]_open"

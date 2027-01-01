@@ -33,10 +33,8 @@
 
 /obj/structure/railing/darkpack/wood/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "wood_snow_[copytext(base_icon_state, 6)]"
+	if(is_snowed(src))
+		icon_state = "wood_snow_[copytext(base_icon_state, 6)]"
 
 /obj/structure/railing/darkpack/wood/ending
 	icon_state = "wood_end"

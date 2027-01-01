@@ -1,53 +1,3 @@
-/obj/effect/decal/snow
-	abstract_type = /obj/effect/decal/snow
-	name = "snow"
-	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
-	resistance_flags = NONE // Fire breaks these
-
-/obj/effect/decal/snow/Initialize(mapload)
-	. = ..()
-	AddElement(/datum/element/footstep_override, footstep = FOOTSTEP_SNOW)
-
-	var/turf/open/my_turf = get_turf(src)
-	if(istype(my_turf))
-		// We cant even see these.
-		// I would rather you could tho..
-		my_turf.leave_footprints = FALSE
-
-/obj/effect/decal/snow/Destroy(force)
-	. = ..()
-
-	var/turf/open/my_turf = get_turf(src)
-	if(istype(my_turf))
-		my_turf.leave_footprints = my_turf::leave_footprints
-		// my_turf.clear_footprints() // If me make snow track footprints make sure to clear it when you destory it.
-
-/obj/effect/decal/snow/covering
-	name = "snow"
-	icon = 'modular_darkpack/modules/walls/icons/floors.dmi'
-	icon_state = "snow1"
-	base_icon_state = "snow"
-	layer = LOW_FLOOR_LAYER
-	var/sprite_states = 14
-
-/obj/effect/decal/snow/covering/Initialize(mapload)
-	. = ..()
-	var/turf/my_turf = get_turf(src)
-	layer = my_turf.layer+0.001 // Replicates old behavoir
-	if(sprite_states)
-		icon_state = "[base_icon_state][rand(1, sprite_states)]"
-
-/obj/effect/decal/snow/covering/rail
-	icon_state = "snow_rails"
-	base_icon_state= "snow_rails"
-	sprite_states = null
-
-/obj/effect/decal/snow/overlay
-	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
-	icon_state = "snow_overlay"
-	alpha = 200
-
-
 /obj/effect/decal/coastline
 	name = "water"
 	icon = 'modular_darkpack/modules/decor/icons/decals.dmi'
@@ -100,10 +50,8 @@
 
 /obj/effect/turf_decal/asphalt/Initialize(mapload)
 	icon_state = "decal[rand(1, 24)]"
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			alpha = 25
+	if(is_snowed(src))
+		alpha = 25
 	. = ..()
 
 /obj/effect/turf_decal/asphaltline
@@ -121,10 +69,8 @@
 
 /obj/effect/turf_decal/asphaltline/Initialize(mapload)
 	icon_state = "[initial(icon_state)][rand(1, 3)]"
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)][rand(1, 3)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)][rand(1, 3)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/crosswalk
@@ -135,10 +81,8 @@
 
 /obj/effect/turf_decal/crosswalk/Initialize(mapload)
 	icon_state = "crosswalk[rand(1, 3)]"
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "crosswalk[rand(1, 3)]-snow"
+	if(is_snowed(src))
+		icon_state = "crosswalk[rand(1, 3)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/stock
@@ -160,10 +104,8 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
 /obj/effect/turf_decal/bordur/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/bordur/corner
@@ -189,10 +131,8 @@
 	icon_state = "vampdirt_side"
 
 /obj/effect/turf_decal/darkpack/dirt/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/darkpack/dirt/corner
@@ -202,10 +142,8 @@
 	icon_state = "vampbeach_side"
 
 /obj/effect/turf_decal/darkpack/sand/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/darkpack/sand/corner
@@ -215,10 +153,8 @@
 	icon_state = "vampgrass_side"
 
 /obj/effect/turf_decal/darkpack/grass/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/darkpack/grass/corner
@@ -228,10 +164,8 @@
 	icon_state = "rough_side"
 
 /obj/effect/turf_decal/darkpack/rough/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/darkpack/rough/corner
@@ -241,10 +175,8 @@
 	icon_state = "cave_side"
 
 /obj/effect/turf_decal/darkpack/cave/Initialize(mapload)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 	. = ..()
 
 /obj/effect/turf_decal/darkpack/cave/corner

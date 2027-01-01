@@ -56,10 +56,8 @@
 /obj/machinery/light/floor/lamppost/update_icon_state()
 	.=..()
 	icon_state = initial(icon_state)
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors && icon_exists(icon, "[icon_state]-snow"))
-			icon_state = "[icon_state]-snow"
+	if(is_snowed(src) && icon_exists(icon, "[icon_state]-snow"))
+		icon_state = "[icon_state]-snow"
 
 /obj/machinery/light/floor/lamppost/one
 	icon_state = "one"
@@ -90,10 +88,8 @@
 
 /obj/structure/trafficlight/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/closet/crate/dumpster
 	name = "dumpster"
@@ -110,10 +106,8 @@
 		icon_state = "garbageopen"
 	. = ..()
 	//Letting you clear the snow by opening and closing it is acctually pretty flavor
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[base_icon_state]-snow"
+	if(is_snowed(src))
+		icon_state = "[base_icon_state]-snow"
 
 /obj/structure/closet/crate/dumpster/PopulateContents()
 	if(prob(internal_trash_chance))
@@ -157,10 +151,8 @@
 
 /obj/structure/hotelbanner/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/arc
 	name = "chinatown arc"
@@ -172,10 +164,8 @@
 
 /obj/structure/arc/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/arc/add
 	icon_state = "ark2"
@@ -224,10 +214,8 @@
 
 /obj/structure/hydrant/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/hydrant/mouse_drop_receive(atom/dropped, mob/user, params)
 	if(HAS_TRAIT(user, TRAIT_DWARF)) //Only lean on the fire hydrant if we are smol

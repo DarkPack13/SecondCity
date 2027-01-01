@@ -7561,6 +7561,7 @@
 #include "modular_darkpack\modules\decor\code\signs_city.dm"
 #include "modular_darkpack\modules\decor\code\sleeping_bag.dm"
 #include "modular_darkpack\modules\decor\code\smallcontainers.dm"
+#include "modular_darkpack\modules\decor\code\snow.dm"
 #include "modular_darkpack\modules\decor\code\stick.dm"
 #include "modular_darkpack\modules\decor\code\swaying.dm"
 #include "modular_darkpack\modules\decor\code\tables.dm"
