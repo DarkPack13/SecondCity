@@ -153,6 +153,7 @@
 		smoothing_flags = null
 		smoothing_groups = null
 		canSmoothWith = null
+		icon_state = "tape_tile_0"
 	. = ..()
 	AddElement(/datum/element/contextual_screentip_bare_hands, lmb_text = "Lift", lmb_text_combat_mode = "Tear")
 
