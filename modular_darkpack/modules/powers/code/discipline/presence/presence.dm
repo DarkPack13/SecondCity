@@ -282,17 +282,22 @@
 	level = 4
 	check_flags = DISC_CHECK_CAPABLE | DISC_CHECK_SPEAK
 	range = 7
+	frenzy_usable = FALSE
 	multi_activate = TRUE
 	cooldown_length = 10 MINUTES
 	duration_length = 5 SECONDS
 	vitae_cost = 1
 	var/successes = 0
 	var/mob/living/carbon/human/summon_target
-	frenzy_usable = FALSE
+
+/datum/discipline_power/presence/summon/Destroy(force)
+	summon_target?.remove_overlay(POWERS_LAYER)
+	summon_target = null
+	return ..()
 
 /datum/discipline_power/presence/summon/pre_activation_checks(mob/living/target)
-	var/mob/living/summon_target = owner?.mind?.guestbook.pick_known_guy(owner)
-	if(!istype(summon_target))
+	summon_target = owner?.mind?.guestbook.pick_known_guy(owner)
+	if(!istype(summon_target) || summon_target == owner)
 		return FALSE
 
 	//this ability has a difficulty of 4 or 5 or something for people the summoner has met, and 8 for those they've only met briefly.
@@ -307,7 +312,7 @@
 /datum/discipline_power/presence/summon/activate(mob/living/carbon/human/target)
 	. = ..()
 	if(!. || !summon_target)
-		to_chat(owner, span_warning("Your summons failed to reach [summon_target ? summon_target.real_name : "your target"]."))
+		to_chat(owner, span_warning("Your summons failed to reach [summon_target ? GET_GUESTBOOK_NAME(owner, summon_target) : "your target"]."))
 		return
 
 	apply_presence_overlay(summon_target, 5 MINUTES)
@@ -328,12 +333,13 @@
 	var/flavor_index = clamp(successes, 1, 5)
 	to_chat(summon_target, span_yellowteamradio(flavor_texts[flavor_index]))
 	to_chat(summon_target, span_info("Summon only affects targets who have reasonably met the summoner. If you believe your character would reasonably have never met the summoner, this power is ineffective."))
-	to_chat(owner, span_warning("You've successfully summoned [summon_target.real_name] to your presence! ([successes] success\s)"))
+	to_chat(owner, span_warning("You've successfully summoned [GET_GUESTBOOK_NAME(owner, summon_target)] to your presence! ([successes] success\s)"))
 	summon_target.do_jitter_animation(3 SECONDS)
 
 /datum/discipline_power/presence/summon/deactivate(mob/living/carbon/human/target)
 	. = ..()
 	summon_target?.remove_overlay(POWERS_LAYER)
+	summon_target = null
 
 // MAJESTY
 /datum/discipline_power/presence/majesty
