@@ -44,6 +44,6 @@
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	r_pocket = /obj/item/storage/wallet/darkpack
 	l_pocket = /obj/item/smartphone/bruiser
-	r_hand = /obj/item/melee/baseball_bat/vamp
+	belt = /obj/item/melee/baseball_bat/vamp
 	backpack_contents = list(/obj/item/vampire_stake=3)
 	wallet_contents = list(/obj/item/vamp/keys/hack=1, /obj/item/vamp/keys/anarch, /obj/item/card/credit = 1)
