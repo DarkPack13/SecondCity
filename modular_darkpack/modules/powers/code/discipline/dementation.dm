@@ -509,9 +509,6 @@ Methuselah.”
 						else if (target.is_clan(/datum/subsplat/vampire_clan/malkavian))
 							var/malk_stage = target?.client?.prefs.read_preference(/datum/preference/choiced/malkavian_development)
 							message = "Evidently, one of our own, [target] seems to be currently stuck as a [malk_stage]."
-						else if (target.is_clan(/datum/subsplat/vampire_clan/malkavian))
-							var/malk_stage = target?.client?.prefs.read_preference(/datum/preference/choiced/malkavian_development)
-							message = "Evidently, one of our own, [target] seems to be currently stuck as a [malk_stage]."
 						else if (target_kindred)
 							message = "Blood is thicker than water in this world; the [target.get_clan()] lineage seems to have made [target] their own."
 					if (OPTION_TRIBE) // NOTE - Potentially expand to a unique message for all tribes
