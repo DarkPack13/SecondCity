@@ -75,9 +75,6 @@
 	SIGNAL_HANDLER
 	SHOULD_CALL_PARENT(TRUE)
 
-	if(subsplat_keys && check_doors_for_keys && key_has_matching_door(subsplat_keys))
-		joining.put_in_r_hand(new subsplat_keys(joining))
-
 	UnregisterSignal(joining, COMSIG_MOB_LOGIN)
 
 /**
@@ -90,6 +87,10 @@
 /datum/subsplat/proc/apply_after_setup(mob/living/carbon/human/source)
 	SIGNAL_HANDLER
 	SHOULD_CALL_PARENT(TRUE)
+
+	if(subsplat_keys && (!check_doors_for_keys || key_has_matching_door(subsplat_keys)))
+		var/obj/item/keys = new subsplat_keys(source.drop_location())
+		source.put_in_hands(keys)
 
 	UnregisterSignal(source, COMSIG_HUMAN_CHARACTER_SETUP_FINISHED)
 
