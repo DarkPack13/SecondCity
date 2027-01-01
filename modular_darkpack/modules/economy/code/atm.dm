@@ -23,6 +23,7 @@
 	. = ..()
 	if(mapload)
 		total_stored_cash = rand(1000, 10000)
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
 
 /obj/machinery/atm/on_deconstruction(disassembled)
 	dump_cash()

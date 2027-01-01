@@ -49,6 +49,7 @@ GLOBAL_LIST_EMPTY(cargo_landing_spots)
 	if (isnull(landingzone))
 		WARNING("[src] couldnt find a Quartermaster/Storage (aka cargobay) area on the station, and as such it has set the supplypod landingzone to the area it resides in.")
 		landingzone = get_area(src)
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY) // DARKPACK EDIT ADD
 
 /obj/machinery/computer/cargo/express/Destroy()
 	if(beacon)

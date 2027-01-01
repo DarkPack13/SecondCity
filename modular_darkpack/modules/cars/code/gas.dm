@@ -147,6 +147,10 @@
 	resistance_flags = INDESTRUCTIBLE | LAVA_PROOF | FIRE_PROOF | UNACIDABLE | ACID_PROOF | FREEZE_PROOF
 	var/stored_money = 0
 
+/obj/structure/fuelstation/Initialize(mapload)
+	. = ..()
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
+
 /obj/structure/fuelstation/click_alt(mob/user)
 	if(stored_money > 0)
 		say("Money refunded.")

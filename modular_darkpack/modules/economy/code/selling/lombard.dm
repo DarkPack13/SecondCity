@@ -33,6 +33,7 @@
 			break
 	if(owner)
 		RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(cleanup_owner))
+	REGISTER_REQUIRED_MAP_ITEM(1, INFINITY)
 
 /obj/lombard/proc/cleanup_owner()
 	SIGNAL_HANDLER

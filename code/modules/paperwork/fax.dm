@@ -77,9 +77,11 @@ GLOBAL_VAR_INIT(fax_autoprinting, FALSE)
 /obj/machinery/fax/heads
 	abstract_type = /obj/machinery/fax/heads
 
+/* // DARKPACK EDIT REMOVAL
 /obj/machinery/fax/heads/Initialize(mapload)
 	. = ..()
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+*/
 
 /obj/machinery/fax/heads/captain
 	name = "Captain's Fax Machine"
