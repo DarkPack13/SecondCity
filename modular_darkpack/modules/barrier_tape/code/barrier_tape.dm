@@ -112,7 +112,7 @@
 	tether = null // ensures tether is nulled when deleted by an ebeam effect
 	update_appearance(UPDATE_OVERLAYS)
 	if(ismob(loc))
-		balloon_alert(loc, "[src] snags on something and snaps!")
+		balloon_alert(loc, "[src] snags and snaps!")
 
 /obj/effect/ebeam/reacting/barrier
 	name = "tape barrier"
@@ -185,13 +185,13 @@
 		return TRUE
 
 	if(!openable)
-		balloon_alert(user, "unable!")
+		balloon_alert(user, "unable to open!")
 		return
 	if(!COOLDOWN_FINISHED(src, cooldown_open))
-		balloon_alert(user, "wait!")
+		balloon_alert(user, "on cooldown!")
 		return
 	if(!density)
-		balloon_alert(user, "open already!")
+		balloon_alert(user, "already open!")
 		return
 
 	user.visible_message(span_notice("[user] lifts [src], allowing for passage through nearby tape."))
