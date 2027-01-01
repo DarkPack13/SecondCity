@@ -16,6 +16,8 @@
 
 	var/show_area_name = TRUE // AREAS
 
+	var/force_snow = FALSE
+
 /area/Initialize(mapload)
 	// START - AMBIENCE
 	if(!musictracks)

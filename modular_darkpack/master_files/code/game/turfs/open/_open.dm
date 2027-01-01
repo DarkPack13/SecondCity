@@ -8,6 +8,5 @@
 /turf/open/Initialize(mapload)
 	. = ..()
 	// DECOR
-	var/area/my_area = astype(loc)
-	if(snow_overlay && my_area?.outdoors && check_holidays(FESTIVE_SEASON))
+	if(snow_overlay && is_snowed(src))
 		new snow_overlay(src) // MERRRRRRRRRRY CHRISTMAS

@@ -31,10 +31,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/hotel, 0)
 /obj/structure/sign/city/hotel/Initialize(mapload)
 	. = ..()
 	set_light(3, 3, "#8e509e")
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/sign/city/millenium
 	name = "sign"
@@ -62,10 +60,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/hotel, 0)
 /obj/structure/sign/city/anarch/Initialize(mapload)
 	. = ..()
 	set_light(3, 3, "#ffffff")
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/sign/city/chinese
 	name = "sign"
@@ -78,10 +74,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/city/chinese, 0)
 
 /obj/structure/sign/city/chinese/Initialize(mapload)
 	. = ..()
-	if(check_holidays(FESTIVE_SEASON))
-		var/area/my_area = get_area(src)
-		if(istype(my_area) && my_area.outdoors)
-			icon_state = "[initial(icon_state)]-snow"
+	if(is_snowed(src))
+		icon_state = "[initial(icon_state)]-snow"
 
 /obj/structure/sign/city/chinese/alt
 	icon_state = "chinese2"

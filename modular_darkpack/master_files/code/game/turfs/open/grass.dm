@@ -15,7 +15,7 @@
 /turf/open/misc/grass/Initialize(mapload)
 	. = ..()
 	var/area/my_area = loc
-	if(my_area.outdoors && check_holidays(FESTIVE_SEASON))
+	if(is_snowed(src))
 		layer = LOW_FLOOR_LAYER
 		smoothing_flags = null
 		smoothing_groups = null
