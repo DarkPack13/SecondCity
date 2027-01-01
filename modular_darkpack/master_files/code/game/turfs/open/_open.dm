@@ -8,5 +8,5 @@
 /turf/open/Initialize(mapload)
 	. = ..()
 	// DECOR
-	if(snow_overlay && is_snowed(src))
+	if(mapload && snow_overlay && is_snowed(src))
 		new snow_overlay(src) // MERRRRRRRRRRY CHRISTMAS
