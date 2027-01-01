@@ -49,6 +49,7 @@ GLOBAL_LIST_INIT(malkavian_stages, list(
 	if((value == STAGE_LUNATIC) || (value == STAGE_FOOL_AGAIN))
 		var/datum/action/cooldown/malk_hivemind/hivemind = new(target)
 		hivemind.Grant(target)
+	malkavian_clan.malkavian_development_stage = value
 
 /datum/preference/choiced/malkavian_development/is_accessible(datum/preferences/preferences)
 	var/clan_value = preferences.read_preference(/datum/preference/choiced/subsplat/vampire_clan)
