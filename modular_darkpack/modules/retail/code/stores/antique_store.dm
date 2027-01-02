@@ -17,7 +17,7 @@
 		new /datum/data/vending_product("gold doubloon", /obj/item/coin/gold/doubloon, 100),
 		new /datum/data/vending_product("silver doubloon", /obj/item/coin/silver/doubloon, 50),
 		new /datum/data/vending_product("two-headed coin", /obj/item/coin/twoheaded, 100),
-		new /datum/data/vending_product("iron longsword", /obj/item/claymore/longsword/iron, amount = 7, chance = 50),
+		new /datum/data/vending_product("iron longsword", /obj/item/claymore/longsword/iron, 2000, amount = 7, chance = 50),
 		new /datum/data/vending_product("silver spear", /obj/item/darkpack/spear/silver, 3000, amount = 3, chance = 25),
 		new /datum/data/vending_product("golden spear", /obj/item/darkpack/spear/gold, 10000, amount = 1, chance = 15),	//Gold is expensive
 		new /datum/data/vending_product("silver knife", /obj/item/knife/vamp/silver, 300),
