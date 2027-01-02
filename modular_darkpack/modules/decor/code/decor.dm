@@ -13,8 +13,16 @@
 /obj/structure/vampfence/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
 
+/obj/structure/vampfence/corner/rich/atom_deconstruct(disassembled)	//Code taken from railing deconstruction
+	var/obj/post = new /obj/item/melee/fencepost(drop_location(), 5)
+	transfer_fingerprints_to(post)
+
 /obj/structure/vampfence/corner/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
+
+/obj/structure/vampfence/corner/rich/atom_deconstruct(disassembled)
+	var/obj/post = new /obj/item/melee/fencepost(drop_location(), 3)
+	transfer_fingerprints_to(post)
 
 /obj/structure/vampfence/Initialize(mapload)
 	.=..()

@@ -164,6 +164,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_FERA_FLIGHT "fera_flight"
 #define TRAIT_SILVER_WEAKNESS "silver_weakness"
 #define TRAIT_GOLD_WEAKNESS "gold_weakness"
+#define TRAIT_COLD_IRON_WEAKNESS "cold_iron_weakness"
 // Delirium is effectivly two levels weaker
 #define TRAIT_WEAK_DELIRIUM "weak_delirium"
 // Massivly boosts the range of your howl emote.

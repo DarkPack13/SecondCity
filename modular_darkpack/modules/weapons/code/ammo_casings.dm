@@ -133,6 +133,14 @@
 	pellets = 8
 	variance = 25
 
+/obj/item/ammo_casing/vampire/c12g/buck/gold
+	name = "12g gold shell casing"
+	desc = "A 12g gold shell casing (birdshot)."
+	icon_state = "g12"
+	base_icon_state = "g12"
+	projectile_type = /obj/projectile/bullet/darkpack/shotpellet/gold
+	pellets = 12
+
 /obj/item/ammo_casing/vampire/c12g/rubber
 	desc = "A 12g shell casing."
 	projectile_type = /obj/projectile/bullet/darkpack/rubber
@@ -164,6 +172,11 @@
 	icon = 'modular_darkpack/modules/weapons/icons/ammo.dmi'
 	ONFLOOR_ICON_HELPER('modular_darkpack/modules/weapons/icons/ammo_onfloor.dmi')
 	harmful = TRUE
+
+/obj/item/ammo_casing/caseless/bolt/iron
+	name = "wrought iron bolt"
+	desc = "Welcome to the Iron Age!"
+	projectile_type = /obj/projectile/bullet/crossbow_bolt/iron
 
 // 7.62x51mm NATO
 /obj/item/ammo_casing/vampire/c762x51mm // DARKPACK TODO: can you believe these never had a sprite? tfn...

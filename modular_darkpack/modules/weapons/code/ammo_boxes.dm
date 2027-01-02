@@ -123,6 +123,12 @@
 	ammo_type = /obj/item/ammo_casing/vampire/c12g/silver
 	max_ammo = 30
 
+/obj/item/ammo_box/darkpack/c12g/gold
+	name = "golden birdshot box (12g)"
+	icon_state = "12box_gold"
+	ammo_type = /obj/item/ammo_casing/vampire/c12g/buck/gold
+	max_ammo = 30
+
 /obj/item/ammo_box/darkpack/c12g/buck
 	name = "ammo box (12g, 00 buck)"
 	icon_state = "12box_buck"
@@ -155,6 +161,10 @@
 	icon_state = "arrows"
 	ammo_type = /obj/item/ammo_casing/caseless/bolt
 	max_ammo = 30
+
+/obj/item/ammo_box/darkpack/arrows/iron
+	name = "ammo box (iron arrows)"
+	ammo_type = /obj/item/ammo_casing/caseless/bolt/iron
 
 // 7.62x51mm NATO
 /obj/item/ammo_box/darkpack/c762x51mm

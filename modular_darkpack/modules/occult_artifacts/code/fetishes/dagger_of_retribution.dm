@@ -137,6 +137,10 @@
 		SpinAnimation(5, -1)
 		spinning = TRUE
 
+/obj/item/occult_artifact/werewolf/dagger_of_retribution/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 2, WEAKNESS_IRON, 0)
+
 /obj/item/occult_artifact/werewolf/dagger_of_retribution/proc/point_to_target()
 	if(iscarbon(loc))
 		var/mob/living/carbon/C = loc
