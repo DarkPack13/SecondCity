@@ -175,7 +175,7 @@
 
 /obj/item/melee/fencepost/Initialize(mapload)	//Scrap value
 	. = ..()
-	AddComponent(/datum/component/selling, 40, "iron fence post", FALSE)
+	AddComponent(/datum/component/selling, 50, "iron fence post", FALSE)
 
 /obj/item/melee/fencepost/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
 	. = ..()

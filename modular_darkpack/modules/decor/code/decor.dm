@@ -12,11 +12,11 @@
 
 /obj/structure/vampfence/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
-	custom_materials = list(/obj/item/melee/fencepost * 5)
+	custom_materials = list(/obj/item/melee/fencepost)
 
 /obj/structure/vampfence/corner/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
-	custom_materials = list(/obj/item/melee/fencepost * 3)
+	custom_materials = list(/obj/item/melee/fencepost)
 
 /obj/structure/vampfence/Initialize(mapload)
 	.=..()
