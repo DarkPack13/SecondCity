@@ -61,7 +61,7 @@
 			if(!HAS_TRAIT(target, TRAIT_COLD_IRON_WEAKNESS))
 				return
 			else if(target.is_clan(/datum/subsplat/vampire_clan/kiasyd))
-				target.trigger_kindred_frenzy(flavor_text = "cold iron")
+				target.trigger_kindred_frenzy(flavor_text = "iron")
 		else
 			return
 
