@@ -14,7 +14,7 @@
 	if(!price)
 		src.price = item.custom_price || item.custom_premium_price
 
-	if prob(chance)
+	if(prob(chance))
 		src.amount = range(1, amount)
 	else
 		src.amount = 0
