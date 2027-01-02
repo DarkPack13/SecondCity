@@ -174,7 +174,7 @@
 	harmful = TRUE
 
 /obj/item/ammo_casing/caseless/bolt/iron
-	name = "iron bolt"
+	name = "wrought iron bolt"
 	desc = "Welcome to the Iron Age!"
 	projectile_type = /obj/projectile/bullet/crossbow_bolt/iron
 

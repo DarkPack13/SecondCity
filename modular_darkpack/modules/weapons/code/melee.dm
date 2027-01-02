@@ -152,7 +152,7 @@
 
 /obj/item/claymore/longsword/iron
 	name = "iron longsword"
-	desc = "The iron edge makes you feel like reenacting classical era empires."
+	desc = "The wrought iron edge makes you feel like reenacting classical era empires."
 	force = 1.8 LETHAL_TTRPG_DAMAGE	//Not as good as steel but not a joke to use like silver or gold.
 
 /obj/item/claymore/longsword/iron/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
