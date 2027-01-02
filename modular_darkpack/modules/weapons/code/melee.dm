@@ -159,6 +159,28 @@
 	. = ..()
 	metal_weakness_damage(target, 5, WEAKNESS_IRON)
 
+/obj/item/melee/fencepost
+	name = "iron fence post"
+	desc = "A wrought iron fence post. Likely stolen from some rich estate."
+	icon = 'modular_darkpack/modules/weapons/icons/weapons.dmi'
+	icon_state = "fencepost"
+	lefthand_file = 'modular_darkpack/modules/weapons/icons/melee_lefthand.dmi'
+	righthand_file = 'modular_darkpack/modules/weapons/icons/melee_righthand.dmi'
+	force = 1 LETHAL_TTRPG_DAMAGE	//It's a fence post. I'm going to be generous and assume it's sharp.
+	attack_difficulty = 6
+	sharpness = SHARP_POINTY
+	attack_verb_continuous = list("stabs", "pokes")
+	attack_verb_simple = list("stab", "poke")
+	resistance_flags = FIRE_PROOF
+
+/obj/item/melee/fencepost/Initialize(mapload)	//Scrap value
+	. = ..()
+	AddComponent(/datum/component/selling, 50, "iron fence post", FALSE)
+
+/obj/item/melee/fencepost/afterattack(atom/target, mob/user, list/modifiers, list/attack_modifiers)
+	. = ..()
+	metal_weakness_damage(target, 3, WEAKNESS_IRON)
+
 /obj/item/claymore/machete
 	name = "machete"
 	desc = "A certified chopper fit for the jungles...but you don't see any vines around. Well-weighted enough to be thrown."

@@ -12,9 +12,11 @@
 
 /obj/structure/vampfence/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
+	item_deconstruct = /obj/item/melee/fencepost
 
 /obj/structure/vampfence/corner/rich
 	icon = 'modular_darkpack/modules/deprecated/icons/32x48.dmi'
+	item_deconstruct = /obj/item/melee/fencepost
 
 /obj/structure/vampfence/Initialize(mapload)
 	.=..()
